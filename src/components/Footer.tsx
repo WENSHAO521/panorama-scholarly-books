@@ -6,6 +6,8 @@ import { ArrowRight, ArrowUp, EnvelopeSimple } from "@phosphor-icons/react/dist/
 import { getLocaleFromPathname, localeHref, stripLocalePrefix, type Locale } from "@/lib/locale";
 import { series } from "@/data/series";
 import RssIcon from "@/components/RssIcon";
+import SocialIcon from "@/components/SocialIcon";
+import { socialAccounts } from "@/data/social";
 
 type L = Record<Locale, string>;
 type FooterLink = { href: string; label: L; external?: boolean; hardNav?: boolean; rss?: boolean };
@@ -141,7 +143,7 @@ export default function Footer() {
   const showClose = !NO_CLOSE.some((r) => path === r || path.startsWith(`${r}/`));
 
   return (
-    <footer className="band-ink mt-24 lg:mt-32">
+    <footer className="band-ink mt-[clamp(4rem,2.5rem+6vw,8rem)]">
       {showClose && (
         <div className="site-container pt-16 pb-14 lg:pt-24 lg:pb-20 border-b border-footer-line">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8 items-end">
@@ -210,9 +212,16 @@ export default function Footer() {
           <p>
             &copy; {year} Panorama Scholarly Group Limited{locale === "en" ? `, ${t.publisher}. ` : `${t.publisher}。`}{t.rights}</p>
           <div className="flex flex-wrap items-center gap-4">
+            <div className="flex items-center gap-1">
             <a href="/feed.xml" type="application/rss+xml" title={t.rss} aria-label={t.rss} className="inline-flex items-center justify-center w-11 h-11 rounded-md transition-transform hover:-translate-y-0.5">
               <RssIcon size={20} />
             </a>
+            {socialAccounts.map((s) => (
+              <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer me" title={s.label[locale]} aria-label={s.label[locale]} className="inline-flex items-center justify-center w-11 h-11 rounded-md transition-transform hover:-translate-y-0.5">
+                <SocialIcon id={s.id} size={20} />
+              </a>
+            ))}
+            </div>
             <a href="#main" className="inline-flex items-center gap-1.5 min-h-[44px] px-2 hover:text-on-footer">
               <ArrowUp size={14} aria-hidden="true" />
               {t.top}

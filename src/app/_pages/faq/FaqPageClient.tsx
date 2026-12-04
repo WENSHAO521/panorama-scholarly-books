@@ -15,7 +15,7 @@ export default function FaqPageClient({ locale }: { locale: Locale }) {
   const t = copy[locale];
   return (
     <>
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.lede} aside={<Photo name="books-lamps" ratio="4 / 3" priority />} />
+      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.lede} aside={<Photo name="portugal-reading-room" ratio="4 / 3" priority />} />
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-10 pt-6 lg:pt-10">
           <nav aria-label={t.eyebrow} className="hidden lg:block lg:col-span-3">

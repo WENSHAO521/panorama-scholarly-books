@@ -674,6 +674,14 @@ html[lang="zh-Hant"] {
     transition: border-color 150ms var(--ease-quiet), box-shadow 150ms var(--ease-quiet);
   }
   .field::placeholder { color: var(--color-ink-3); }
+  .field-select {
+    appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 256 256'%3E%3Cpath d='M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z' fill='%235f6168'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1rem;
+  }
   .field:hover { border-color: var(--color-ink-3); }
   .field:focus-visible {
     outline: none;
@@ -763,7 +771,9 @@ html[lang="zh-Hant"] {
 @layer components {
   .section { padding-block: clamp(4rem, 2.5rem + 6vw, 8rem); }
   .section-sm { padding-block: clamp(3rem, 2rem + 4vw, 5.5rem); }
-  .section + .section:not(.band-ink):not(.band-stone) { padding-top: 0; }
+  .section:not(.band-ink):not(.band-stone) + .section:not(.band-ink):not(.band-stone) { padding-top: 0; }
+  /* The footer brings its own top margin, so a plain closing section adds none below. */
+  .section:not(.band-ink):not(.band-stone):last-child { padding-bottom: 0; }
 
   .section-head {
     display: flex;

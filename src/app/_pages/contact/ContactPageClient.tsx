@@ -74,7 +74,7 @@ export default function ContactPageClient({ locale }: { locale: Locale }) {
               <div>
                 <dt className="eyebrow mb-2">{t.email}</dt>
                 <dd>
-                  <a href="mailto:books@panorama-sg.com" className="link font-serif text-lead break-all">
+                  <a href="mailto:books@panorama-sg.com" className="link font-medium break-all">
                     books@panorama-sg.com
                   </a>
                   <p className="font-sans text-meta text-ink-3 mt-1">{t.allInquiries}</p>
