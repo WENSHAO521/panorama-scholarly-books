@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Container from "@/components/Container";
 import BookCover from "@/components/BookCover";
+import ShareButton from "@/components/ShareButton";
 import BookCard, { volumeCountLabel } from "@/components/BookCard";
 import CoverSwitcher from "@/components/CoverSwitcher";
 import TableOfContents from "@/components/TableOfContents";
@@ -238,7 +239,7 @@ type SectionId = (typeof sections)[number];
 const FORMAT_KEY: Record<string, string> = { pdf: "PDF eBook", epub: "EPUB", hardcover: "Hardcover", paperback: "Paperback", other: "Other" };
 
 function SectionHeading({ id, children }: { id: string; children: React.ReactNode }) {
-  return <h2 id={`h-${id}`} className="type-h3 mb-6 border-t border-ink pt-5">{children}</h2>;
+  return <h2 id={`h-${id}`} className="type-h2 mb-6">{children}</h2>;
 }
 
 /** Label/value list used for facts in the overview and per volume. */
@@ -418,7 +419,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
               </p>
             )}
             {locale === "en" && book.titleTranslation && (
-              <p className="font-serif text-body text-ink-3 mt-3">[{book.titleTranslation}]</p>
+              <p className="text-body text-ink-3 mt-3">[{book.titleTranslation}]</p>
             )}
 
             <p className="font-sans text-ui text-ink-2 mt-6">
@@ -451,14 +452,14 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                 altPrefix={t.coverOf}
               />
             ) : (
-              <div className="bg-stone px-[12%] py-[12%]">
+              <div className="bg-stone rounded-[var(--radius-xl)] px-[14%] py-[14%]">
                 <BookCover book={book} alt={coverAlt} eager />
               </div>
             )}
           </div>
 
-          <aside className="bo-access min-w-0" aria-labelledby="h-access">
-            <h2 id="h-access" className="eyebrow !text-ink-2 mb-4 border-t border-line pt-5">{t.editionsAccess}</h2>
+          <aside className="bo-access min-w-0 self-start rounded-[var(--radius-lg)] bg-surface border border-line-soft p-5 lg:p-6" aria-labelledby="h-access">
+            <h2 id="h-access" className="font-sans font-medium text-ui text-ink mb-4">{t.editionsAccess}</h2>
 
             {editionLabel && <p className="font-sans text-ui text-ink mb-4">{editionLabel}</p>}
 
@@ -470,7 +471,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                       <Link
                         href={localeHref(`/books/${nav.setSlug}`, locale)}
                         aria-current={isSet ? "page" : undefined}
-                        className={`inline-flex items-center min-h-[36px] px-3 font-sans text-meta border rounded-sm ${isSet ? "border-ink bg-ink text-paper" : "border-line text-ink-2 hover:border-ink hover:text-ink"}`}
+                        className={`inline-flex items-center min-h-[36px] px-3 font-sans text-meta border rounded-full ${isSet ? "border-ink bg-ink text-paper" : "border-line text-ink-2 hover:border-ink hover:text-ink"}`}
                       >
                         {t.completeSet}
                       </Link>
@@ -483,7 +484,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                         <Link
                           href={localeHref(`/books/${v.slug}`, locale)}
                           aria-current={current ? "page" : undefined}
-                          className={`inline-flex items-center min-h-[36px] px-3 font-sans text-meta border rounded-sm ${current ? "border-ink bg-ink text-paper" : "border-line text-ink-2 hover:border-ink hover:text-ink"}`}
+                          className={`inline-flex items-center min-h-[36px] px-3 font-sans text-meta border rounded-full ${current ? "border-ink bg-ink text-paper" : "border-line text-ink-2 hover:border-ink hover:text-ink"}`}
                         >
                           {volumeLabel(v)}
                         </Link>
@@ -523,6 +524,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                   <Quotes size={16} aria-hidden="true" /> {t.citeThisBook}
                 </a>
               )}
+              <ShareButton locale={locale} title={book.title} />
               {minorActions.length > 0 && (
                 <span className="flex flex-wrap items-center gap-x-6 gap-y-2 font-sans text-ui">
                   {minorActions.map((a) => (
@@ -711,7 +713,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
 
             {show.related && (
               <section id="related" aria-labelledby="h-related" className="scroll-mt-28">
-                <h2 id="h-related" className="type-h3 mb-8 border-t border-ink pt-5">{t.related}</h2>
+                <h2 id="h-related" className="type-h2 mb-8">{t.related}</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10">
                   {related.map((b) => (
                     <BookCard key={b.slug} book={b} locale={locale} />

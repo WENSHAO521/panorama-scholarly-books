@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Container from "@/components/Container";
+import PageHeader, { Photo } from "@/components/PageHeader";
 import { localeHref, type Locale } from "@/lib/locale";
 
 export const policies = [
@@ -105,22 +106,10 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <section className="pt-10 pb-2 lg:pt-16 lg:pb-4">
-        <Container>
-          <p className="rubric mb-4">
-            {t.eyebrow}
-          </p>
-          <h1 className="type-h1 mb-4">
-            {t.heading}
-          </h1>
-          <p className="lede max-w-[62ch]">
-            {t.subheading}
-          </p>
-        </Container>
-      </section>
+      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="finland-shelves" ratio="4 / 3" priority />} />
 
       <Container>
-        <div className="pt-12 pb-12 lg:pt-16 lg:pb-16">
+        <div className="pt-6 pb-8 lg:pt-10">
           <p className="font-serif text-lead text-ink-2 leading-relaxed max-w-[40em] mb-10 lg:mb-12">
             {t.intro}
           </p>
@@ -138,7 +127,7 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
                   <p className="font-serif text-h4 text-ink font-semibold leading-snug mb-3 group-hover:text-brand transition-colors">
                     {policy.title[locale]}
                   </p>
-                  <p className="font-serif text-body text-ink-2 leading-relaxed mb-6">
+                  <p className="text-body text-ink-2 leading-relaxed mb-6">
                     {policy.desc[locale]}
                   </p>
                   <span className="mt-auto flex items-center justify-between gap-4 border-t border-line pt-4">
@@ -152,8 +141,8 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
             ))}
           </ul>
 
-          <div className="bg-stone-soft p-6 md:p-8 mt-12 lg:mt-16">
-            <p className="font-serif text-body text-ink-2 leading-relaxed max-w-[48em]">
+          <div className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 mt-12 lg:mt-16">
+            <p className="text-body text-ink-2 leading-relaxed max-w-[48em]">
               {t.contactPrefix}{" "}
               <a href="mailto:books@panorama-sg.com?subject=Policy Inquiry" className="link">
                 books@panorama-sg.com

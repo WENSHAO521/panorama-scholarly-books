@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Container from "@/components/Container";
+import PageHeader, { Photo } from "@/components/PageHeader";
 import { localeHref, type Locale } from "@/lib/locale";
 import { series, seriesTypeLabel } from "@/data/series";
 import { getSeriesBooks } from "@/data/books";
@@ -54,25 +55,13 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <section className="pt-10 pb-2 lg:pt-16 lg:pb-4">
-        <Container>
-          <p className="rubric mb-4">
-            {t.eyebrow}
-          </p>
-          <h1 className="type-h1 mb-4">
-            {t.heading}
-          </h1>
-          <p className="lede max-w-[62ch]">
-            {t.subheading}
-          </p>
-        </Container>
-      </section>
+      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="ut-reading-room" ratio="4 / 3" priority />} />
 
       <Container>
-        <div className="py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-10">
+        <div className="pb-4 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-10">
           {/* Index of series, like a press's list of imprints */}
           <nav aria-label={t.heading} className="hidden lg:block lg:col-span-3">
-            <ol className="sticky top-28 border-t border-ink pt-5 grid gap-1">
+            <ol className="sticky top-24 grid gap-1 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft">
               {series.map((s, i) => (
                 <li key={s.id}>
                   <a href={`#${s.id}`} className="grid grid-cols-[2rem_1fr] py-1.5 font-sans text-ui text-ink-2 hover:text-brand transition-colors">
@@ -86,14 +75,14 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
 
           <div className="lg:col-span-9 grid gap-6">
             {series.map((s, i) => (
-              <article key={s.id} id={s.id} className="scroll-mt-24 border border-line p-6 sm:p-8 grid grid-cols-1 md:grid-cols-[3rem_1fr] gap-x-6 gap-y-4">
-                <span className="font-serif text-h3 text-ink-3 tabular-nums leading-none">{String(i + 1).padStart(2, "0")}</span>
+              <article key={s.id} id={s.id} className="scroll-mt-24 card p-6 sm:p-8 grid grid-cols-1 md:grid-cols-[3rem_1fr] gap-x-6 gap-y-4">
+                <span className="step-no">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <p className="font-sans text-meta text-ink-3">
                     {s.status[locale]} · {t.titles(getSeriesBooks(s.id).length)}
                   </p>
-                  <h2 className="type-h3 font-semibold mt-1">
-                    <Link href={localeHref(`/book-series/${s.id}`, locale)} className="hover:text-brand transition-colors">
+                  <h2 className="type-h2 mt-2">
+                    <Link href={localeHref(`/book-series/${s.id}`, locale)} className="draw">
                       {s.title[locale]}
                     </Link>
                   </h2>
@@ -123,14 +112,14 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
             ))}
 
           {/* Note */}
-          <div className="bg-stone-soft p-6 md:p-8 mt-6">
+          <div className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 mt-6">
             <h2 className="type-h3 mb-3">
               {t.note}
             </h2>
-            <p className="font-serif text-body text-ink-2 leading-relaxed mb-3">
+            <p className="text-ink-2 leading-relaxed mb-3">
               {t.noteP1}
             </p>
-            <p className="font-serif text-body text-ink-2 leading-relaxed">
+            <p className="text-ink-2 leading-relaxed">
               {t.noteP2Prefix}{" "}
               <a
                 href="mailto:books@panorama-sg.com?subject=New Series Proposal"

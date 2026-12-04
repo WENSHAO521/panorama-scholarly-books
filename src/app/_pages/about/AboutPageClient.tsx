@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Container from "@/components/Container";
+import PageHeader, { Photo } from "@/components/PageHeader";
 import { localeHref, type Locale } from "@/lib/locale";
 
 const copy = {
@@ -151,8 +152,9 @@ const copy = {
   },
 } as const;
 
-const h2 = "type-h3 mb-6 border-t border-ink pt-5 scroll-mt-6";
-const para = "font-serif text-body text-ink-2 leading-relaxed";
+const h2 = "type-h2 mb-6 scroll-mt-24";
+
+const para = "text-body text-ink-2 leading-relaxed";
 
 export default function AboutPageClient({ locale }: { locale: Locale }) {
   const t = copy[locale];
@@ -167,23 +169,17 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <section className="pt-10 pb-2 lg:pt-16 lg:pb-4">
-        <Container>
-          <p className="rubric mb-4">{t.eyebrow}</p>
-          <h1 className="type-h1 mb-4">{t.heading}</h1>
-          <p className="lede max-w-[44em]">{t.subheading}</p>
-        </Container>
-      </section>
+      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="ut-reading-room" ratio="4 / 3" priority />} />
 
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 pt-12 pb-12 lg:pt-16 lg:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 pt-6 pb-8 lg:pt-10">
           <aside className="hidden lg:block lg:col-span-3">
-            <div className="sticky top-28 border-t border-ink pt-5">
+            <div className="sticky top-24 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft">
               <p className="eyebrow mb-4">{t.onThisPage}</p>
               <ul className="flex flex-col gap-2">
                 {sections.map((s) => (
                   <li key={s.id}>
-                    <a href={`#${s.id}`} className="font-serif text-body text-ink-2 hover:text-seal transition-colors">
+                    <a href={`#${s.id}`} className="text-body text-ink-2 hover:text-seal transition-colors">
                       {s.label}
                     </a>
                   </li>
@@ -215,7 +211,7 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
                 {t.publisherInfo.map(([label, value]) => (
                   <div key={label} className="grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-1 border-b border-line py-4">
                     <dt className="font-sans text-meta text-ink-3 sm:pt-0.5">{label}</dt>
-                    <dd className="font-serif text-body text-ink sm:col-span-2 break-words">{value}</dd>
+                    <dd className="text-body text-ink sm:col-span-2 break-words">{value}</dd>
                   </div>
                 ))}
               </dl>
@@ -238,7 +234,7 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
 
             <section>
               <h2 id="contact" className={h2}>{t.contactHeading}</h2>
-              <div className="bg-stone-soft p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <p className="font-sans text-meta text-ink-3 mb-1">{t.booksDepartment}</p>
                   <a href="mailto:books@panorama-sg.com" className="link font-serif text-lead break-all">

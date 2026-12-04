@@ -1,28 +1,27 @@
 import {
-  Source_Serif_4,
-  Source_Sans_3,
+  Fraunces,
+  Figtree,
   Noto_Serif_SC,
   Noto_Serif_TC,
   Noto_Sans_SC,
   Noto_Sans_TC,
 } from "next/font/google";
 
-// Source Serif 4: a sturdy transitional serif with an optical-size axis, the
-// face the University of Chicago Press uses on its site. Headings use 600,
-// as most press sites set titles with real weight. Source Sans 3 is its
-// matched sans for interface text. Both cover Latin Extended.
-const sourceSerif = Source_Serif_4({
+// Fraunces: a soft old-style display serif with an optical-size axis; used
+// for titles and headings at regular weight. Figtree: a plain geometric sans
+// for interface text, metadata and reading text in English.
+const fraunces = Fraunces({
   subsets: ["latin", "latin-ext"],
   style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-source-serif",
+  axes: ["opsz", "SOFT"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-const sourceSans = Source_Sans_3({
+const figtree = Figtree({
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600"],
-  variable: "--font-source-sans",
+  variable: "--font-figtree",
   display: "swap",
 });
 
@@ -56,4 +55,4 @@ const notoSansTC = Noto_Sans_TC({
   display: "swap",
 });
 
-export const fontVariables = `${sourceSerif.variable} ${sourceSans.variable} ${notoSerifSC.variable} ${notoSerifTC.variable} ${notoSansSC.variable} ${notoSansTC.variable}`;
+export const fontVariables = `${fraunces.variable} ${figtree.variable} ${notoSerifSC.variable} ${notoSerifTC.variable} ${notoSansSC.variable} ${notoSansTC.variable}`;

@@ -13,7 +13,7 @@ export default function CoverSwitcher({ volumes, labels, groupLabel, altPrefix }
   const current = volumes[i];
   return (
     <div>
-      <div className="bg-stone px-[12%] py-[12%]">
+      <div className="bg-stone rounded-[var(--radius-xl)] px-[14%] py-[14%]">
         <BookCover book={current} alt={`${altPrefix}${current.title}`} eager />
       </div>
       <div role="group" aria-label={groupLabel} className="flex flex-wrap gap-2 mt-3">
@@ -23,7 +23,7 @@ export default function CoverSwitcher({ volumes, labels, groupLabel, altPrefix }
             type="button"
             aria-pressed={k === i}
             onClick={() => setI(k)}
-            className={`min-h-[36px] px-3 font-sans text-meta border rounded-sm ${
+            className={`min-h-[36px] px-3 font-sans text-meta border rounded-full ${
               k === i ? "border-ink bg-ink text-paper" : "border-line text-ink-2 hover:border-ink hover:text-ink"
             }`}
           >

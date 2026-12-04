@@ -41,7 +41,7 @@ export default function PolicyLayout({ content, locale }: { content: PolicyConte
           <Link href={localeHref("/policies", locale)} className="font-sans text-meta text-ink-2 hover:text-seal transition-colors inline-flex items-center gap-2 mb-8 lg:mb-10">
             <ArrowLeft size={14} weight="regular" /> {c.allPolicies}
           </Link>
-          <p className="rubric mb-4">{c.policy}</p>
+          <p className="kicker mb-4">{c.policy}</p>
           <h1 className="type-h1 mb-3">{content.title[locale]}</h1>
           <p className="font-sans text-meta text-ink-3">{c.lastUpdated} {content.updated[locale]}</p>
         </Container>
@@ -49,7 +49,7 @@ export default function PolicyLayout({ content, locale }: { content: PolicyConte
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 pt-12 pb-12 lg:pt-16 lg:pb-16">
           <aside className="hidden lg:block lg:col-span-3">
-            <div className="sticky top-28 border-t border-ink pt-5">
+            <div className="sticky top-24 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft">
               <p className="eyebrow mb-4">{c.others}</p>
               <ul className="flex flex-col gap-2">
                 {policies.map((p) => {
@@ -59,7 +59,7 @@ export default function PolicyLayout({ content, locale }: { content: PolicyConte
                       <Link
                         href={localeHref(p.href, locale)}
                         aria-current={active ? "page" : undefined}
-                        className={`font-serif text-body transition-colors ${active ? "text-brand font-semibold" : "text-ink-2 hover:text-seal"}`}
+                        className={`text-body transition-colors ${active ? "text-brand font-semibold" : "text-ink-2 hover:text-seal"}`}
                       >
                         {p.title[locale]}
                       </Link>
@@ -69,10 +69,10 @@ export default function PolicyLayout({ content, locale }: { content: PolicyConte
               </ul>
             </div>
           </aside>
-          <main className="lg:col-span-8 lg:col-start-5 font-serif text-body text-ink-2 leading-relaxed flex flex-col gap-12">
+          <main className="lg:col-span-8 lg:col-start-5 text-body text-ink-2 leading-relaxed flex flex-col gap-12">
             {content.sections.map((s, i) => (
               <section key={i}>
-                <h2 className="type-h3 mb-5 border-t border-ink pt-5">{s.heading[locale]}</h2>
+                <h2 className="type-h2 mb-5">{s.heading[locale]}</h2>
                 {s.blocks.map((b, j) =>
                   b.type === "p" ? (
                     <p key={j} className="mb-4 last:mb-0">

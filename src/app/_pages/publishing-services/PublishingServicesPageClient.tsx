@@ -1,6 +1,7 @@
 "use client";
 
 import Container from "@/components/Container";
+import PageHeader, { Photo } from "@/components/PageHeader";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import type { Locale } from "@/lib/locale";
 
@@ -424,7 +425,7 @@ const declinePoints: Bi[] = [
 
 function TableWrapper({ children }: { children: React.ReactNode }) {
   return (
-    <div className="overflow-x-auto border-t border-ink">
+    <div className="overflow-x-auto border-t border-line">
       <table className="w-full border-collapse min-w-[640px]">{children}</table>
     </div>
   );
@@ -440,7 +441,7 @@ function Th({ children }: { children: React.ReactNode }) {
 
 function Td({ children }: { children: React.ReactNode }) {
   return (
-    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink-2 align-top">
+    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top">
       {children}
     </td>
   );
@@ -793,22 +794,9 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
     <>
       <AnnouncementBanner locale={locale} />
       {/* Page header */}
-      <section className="pt-10 pb-2 lg:pt-16 lg:pb-4">
-        <Container>
-          <p className="rubric mb-4">
-            {t.eyebrow}
-          </p>
-          <h1 className="type-h1 mb-4">
-            {t.heading}
-          </h1>
-          <p className="font-serif text-body text-ink-2 max-w-[70ch] leading-relaxed mb-4">
-            {t.intro1}
-          </p>
-          <p className="font-serif text-body text-ink-2 max-w-[70ch] leading-relaxed">
-            {t.intro2}
-          </p>
-        </Container>
-      </section>
+      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.intro1} aside={<Photo name="old-books" ratio="4 / 3" priority />}>
+        <p className="text-ink-2 max-w-[40em] mt-4">{t.intro2}</p>
+      </PageHeader>
 
       <nav aria-label={t.heading} className="border-b border-line">
         <Container>
@@ -829,10 +817,10 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
           {/* ───────────── 1. Core Packages ───────────── */}
           <section id="packages" className="mb-16 scroll-mt-6">
-            <h2 className="type-h3 mb-3 border-t border-ink pt-5">
+            <h2 className="type-h2 mb-3">
               {t.coreHeading}
             </h2>
-            <p className="font-serif text-body text-ink-2 mb-8 max-w-[70ch]">
+            <p className="text-body text-ink-2 mb-8 max-w-[70ch]">
               {t.packagesIntro}
             </p>
 
@@ -860,7 +848,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
                     <p className="font-sans text-meta text-ink-3 mt-1">{L(pkg.unit)}</p>
                   </div>
 
-                  <p className="font-serif text-body text-ink-2 leading-relaxed mb-6">
+                  <p className="text-body text-ink-2 leading-relaxed mb-6">
                     {L(pkg.desc)}
                   </p>
 
@@ -868,7 +856,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
                     {pkg.includes.map((item) => (
                       <li
                         key={item.en}
-                        className="font-serif text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2 last:border-0"
+                        className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2 last:border-0"
                       >
                         <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
                         {L(item)}
@@ -901,7 +889,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
             </div>
 
             <div className="border-y border-line py-5 mt-5">
-              <p className="font-serif text-body text-ink-2 leading-relaxed">
+              <p className="text-body text-ink-2 leading-relaxed">
                 <strong className="text-ink font-medium">{t.standardScopeLabel}</strong> {t.standardScopeBody}
               </p>
             </div>
@@ -922,7 +910,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
               <tbody>
                 {comparisonRows.map(([label, ...vals]) => (
                   <tr key={label.en}>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink font-medium align-top">
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top">
                       {L(label)}
                     </td>
                     {vals.map((v, i) => (
@@ -937,7 +925,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
             <h3 className="type-h3 mt-12 mb-3">
               {t.bundleHeading}
             </h3>
-            <p className="font-serif text-body text-ink-2 mb-6 max-w-[70ch]">
+            <p className="text-body text-ink-2 mb-6 max-w-[70ch]">
               {t.bundleIntro}
             </p>
             <TableWrapper>
@@ -951,11 +939,11 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
               <tbody>
                 {printBundles.map((b) => (
                   <tr key={b.name}>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink font-medium align-top">
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top">
                       {b.name}
                     </td>
                     <Td>{L(b.includes)}</Td>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink font-medium align-top whitespace-nowrap">
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">
                       {b.price}
                     </td>
                   </tr>
@@ -970,12 +958,12 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
             <h3 className="type-h3 mt-12 mb-3">
               {t.timelineHeading}
             </h3>
-            <p className="font-serif text-body text-ink-2 mb-4 max-w-[70ch]">
+            <p className="text-body text-ink-2 mb-4 max-w-[70ch]">
               {t.timelineIntro}
             </p>
             <ul className="flex flex-col gap-2 mb-6">
               {timelinePreconditions.map((item) => (
-                <li key={item.en} className="font-serif text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
+                <li key={item.en} className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
                   <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
                   {L(item)}
                 </li>
@@ -991,7 +979,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
               <tbody>
                 {timelineRows.map(([pkg, target]) => (
                   <tr key={pkg.en}>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink font-medium align-top whitespace-nowrap">
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">
                       {L(pkg)}
                     </td>
                     <Td>{L(target)}</Td>
@@ -1006,7 +994,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
           {/* ───────────── 2. Physical Publication & Deposit ───────────── */}
           <section id="print" className="mb-16 scroll-mt-6">
-            <h2 className="type-h3 mb-6 border-t border-ink pt-5">
+            <h2 className="type-h2 mb-6">
               {t.physicalHeading}
             </h2>
 
@@ -1015,10 +1003,10 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
                 <h3 className="font-serif text-lead text-ink font-medium">{t.physicalPackName}</h3>
                 <span className="type-h3">{t.physicalPackPrice}</span>
               </div>
-              <p className="font-serif text-body text-ink-2 mb-4">{t.physicalPackIntro}</p>
+              <p className="text-body text-ink-2 mb-4">{t.physicalPackIntro}</p>
               <ul className="flex flex-col gap-2 mb-4">
                 {physicalPackIncludes.map((item) => (
-                  <li key={item.en} className="font-serif text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2 last:border-0">
+                  <li key={item.en} className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2 last:border-0">
                     <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
                     {L(item)}
                   </li>
@@ -1029,7 +1017,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
               </p>
             </div>
 
-            <h3 className="font-serif text-body text-ink font-medium mt-8 mb-3">{t.pageSurchargeHeading}</h3>
+            <h3 className="text-body text-ink font-medium mt-8 mb-3">{t.pageSurchargeHeading}</h3>
             <TableWrapper>
               <thead>
                 <tr>
@@ -1041,11 +1029,11 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
               <tbody>
                 {pageSurchargeRows.map(([range, surcharge, total]) => (
                   <tr key={range.en}>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink font-medium align-top whitespace-nowrap">
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">
                       {L(range)}
                     </td>
                     <Td>{L(surcharge)}</Td>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink-2 align-top whitespace-nowrap">
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">
                       {total || L(surcharge)}
                     </td>
                   </tr>
@@ -1053,7 +1041,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
               </tbody>
             </TableWrapper>
 
-            <h3 className="font-serif text-body text-ink font-medium mt-10 mb-3">{t.standaloneHeading}</h3>
+            <h3 className="text-body text-ink font-medium mt-10 mb-3">{t.standaloneHeading}</h3>
             <TableWrapper>
               <thead>
                 <tr>
@@ -1065,17 +1053,17 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
                 {standaloneServices.map(([service, fee]) => (
                   <tr key={service.en}>
                     <Td><span className="text-ink">{L(service)}</span></Td>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink-2 align-top whitespace-nowrap">{fee}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{fee}</td>
                   </tr>
                 ))}
               </tbody>
             </TableWrapper>
             <div className="border-y border-line py-5 mt-3">
-              <p className="font-serif text-body text-ink-2 leading-relaxed">{t.standaloneFootnote}</p>
+              <p className="text-body text-ink-2 leading-relaxed">{t.standaloneFootnote}</p>
             </div>
 
-            <h3 className="font-serif text-body text-ink font-medium mt-10 mb-3">{t.additionalCopiesHeading}</h3>
-            <p className="font-serif text-body text-ink-2 mb-4">{t.additionalCopiesIntro}</p>
+            <h3 className="text-body text-ink font-medium mt-10 mb-3">{t.additionalCopiesHeading}</h3>
+            <p className="text-body text-ink-2 mb-4">{t.additionalCopiesIntro}</p>
             <TableWrapper>
               <thead>
                 <tr>
@@ -1086,15 +1074,15 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
               <tbody>
                 {additionalCopyRows.map(([qty, fee]) => (
                   <tr key={qty}>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink font-medium align-top">{qty}</td>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink-2 align-top whitespace-nowrap">{fee}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top">{qty}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{fee}</td>
                   </tr>
                 ))}
               </tbody>
             </TableWrapper>
             <p className="font-serif text-meta text-ink-3 leading-relaxed mt-3">{t.additionalCopiesFootnote}</p>
 
-            <h3 className="font-serif text-body text-ink font-medium mt-10 mb-3">{t.printUpgradesHeading}</h3>
+            <h3 className="text-body text-ink font-medium mt-10 mb-3">{t.printUpgradesHeading}</h3>
             <TableWrapper>
               <thead>
                 <tr>
@@ -1106,22 +1094,22 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
                 {printUpgrades.map(([item, fee]) => (
                   <tr key={item.en}>
                     <Td><span className="text-ink">{L(item)}</span></Td>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
                   </tr>
                 ))}
               </tbody>
             </TableWrapper>
             <p className="font-serif text-meta text-ink-3 leading-relaxed mt-3">{t.printUpgradesFootnote}</p>
 
-            <h3 className="font-serif text-body text-ink font-medium mt-10 mb-3">{t.logisticsHeading}</h3>
-            <p className="font-serif text-body text-ink-2 mb-4">{t.logisticsIntro}</p>
+            <h3 className="text-body text-ink font-medium mt-10 mb-3">{t.logisticsHeading}</h3>
+            <p className="text-body text-ink-2 mb-4">{t.logisticsIntro}</p>
             <div className="border border-line p-5 mb-4 bg-stone-soft rounded-lg">
               <p className="eyebrow mb-1">{t.logisticsFormulaLabel}</p>
-              <p className="font-serif text-body text-ink mb-3">{t.logisticsFormula}</p>
+              <p className="text-body text-ink mb-3">{t.logisticsFormula}</p>
               <p className="eyebrow mb-1">{t.logisticsMinimumLabel}</p>
-              <p className="font-serif text-body text-ink">{t.logisticsMinimum}</p>
+              <p className="text-body text-ink">{t.logisticsMinimum}</p>
             </div>
-            <h4 className="font-serif text-body text-ink font-medium mb-3">{t.logisticsOtherHeading}</h4>
+            <h4 className="text-body text-ink font-medium mb-3">{t.logisticsOtherHeading}</h4>
             <TableWrapper>
               <thead>
                 <tr>
@@ -1133,7 +1121,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
                 {logisticsExtraRows.map(([item, fee]) => (
                   <tr key={item.en}>
                     <Td><span className="text-ink">{L(item)}</span></Td>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -1143,7 +1131,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
           {/* ───────────── 3. Rush Tiers ───────────── */}
           <section id="expedited" className="mb-16 scroll-mt-6">
-            <h2 className="type-h3 mb-6 border-t border-ink pt-5">
+            <h2 className="type-h2 mb-6">
               {t.rushHeading}
             </h2>
 
@@ -1159,9 +1147,9 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
               <tbody>
                 {assessmentTiers.map(([level, time, price]) => (
                   <tr key={level.en}>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink font-medium align-top whitespace-nowrap">{L(level)}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">{L(level)}</td>
                     <Td>{L(time)}</Td>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink-2 align-top whitespace-nowrap">{L(price)}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{L(price)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -1178,9 +1166,9 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
               <tbody>
                 {rushPackageA.map(([level, time, price]) => (
                   <tr key={level.en}>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink font-medium align-top whitespace-nowrap">{L(level)}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">{L(level)}</td>
                     <Td>{L(time)}</Td>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink-2 align-top whitespace-nowrap">{price}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{price}</td>
                   </tr>
                 ))}
               </tbody>
@@ -1195,9 +1183,9 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
               <tbody>
                 {rushPackageB.map(([level, time, price]) => (
                   <tr key={level.en}>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink font-medium align-top whitespace-nowrap">{L(level)}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">{L(level)}</td>
                     <Td>{L(time)}</Td>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink-2 align-top whitespace-nowrap">{price}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{price}</td>
                   </tr>
                 ))}
               </tbody>
@@ -1212,7 +1200,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
               <tbody>
                 {rushPackageC.map(([level, price]) => (
                   <tr key={level.en}>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink font-medium align-top whitespace-nowrap">{L(level)}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">{L(level)}</td>
                     <Td>{L(price)}</Td>
                   </tr>
                 ))}
@@ -1220,10 +1208,10 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
             </TableWrapper>
             <p className="font-serif text-meta text-ink-3 leading-relaxed mt-2">{t.rushPackageCFootnote}</p>
 
-            <h3 className="font-serif text-body text-ink font-medium mt-10 mb-3">{t.rushRulesHeading}</h3>
+            <h3 className="text-body text-ink font-medium mt-10 mb-3">{t.rushRulesHeading}</h3>
             <ul className="flex flex-col gap-2 mb-4">
               {rushRules.map((item) => (
-                <li key={item.en} className="font-serif text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
+                <li key={item.en} className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
                   <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
                   {L(item)}
                 </li>
@@ -1231,7 +1219,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
             </ul>
 
             <h3 className="font-serif text-lead text-ink font-medium mt-10 mb-3">{t.printingRushHeading}</h3>
-            <p className="font-serif text-body text-ink-2 mb-4">{t.printingRushIntro}</p>
+            <p className="text-body text-ink-2 mb-4">{t.printingRushIntro}</p>
             <TableWrapper>
               <thead>
                 <tr><Th>{t.level}</Th><Th>{t.targetTime}</Th><Th>{t.fee}</Th></tr>
@@ -1239,9 +1227,9 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
               <tbody>
                 {printingRushRows.map(([level, time, fee]) => (
                   <tr key={level.en}>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink font-medium align-top whitespace-nowrap">{L(level)}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">{L(level)}</td>
                     <Td>{L(time)}</Td>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -1258,7 +1246,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
           {/* ───────────── 4. Additional Services ───────────── */}
           <section id="additional" className="mb-16 scroll-mt-6">
-            <h2 className="type-h3 mb-6 border-t border-ink pt-5">
+            <h2 className="type-h2 mb-6">
               {t.additionalHeading}
             </h2>
 
@@ -1271,7 +1259,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
                 {editingServices.map(([service, fee]) => (
                   <tr key={service.en}>
                     <Td><span className="text-ink">{L(service)}</span></Td>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -1279,7 +1267,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
             <p className="font-serif text-meta text-ink-3 leading-relaxed mt-3 max-w-[70ch]">{t.editingFootnote}</p>
 
             <h3 className="font-serif text-lead text-ink font-medium mt-10 mb-3">{t.additionalFormatsHeading}</h3>
-            <p className="font-serif text-body text-ink-2 mb-6 max-w-[70ch]">{t.additionalFormatsIntro}</p>
+            <p className="text-body text-ink-2 mb-6 max-w-[70ch]">{t.additionalFormatsIntro}</p>
             <TableWrapper>
               <thead>
                 <tr><Th>{t.additionalService}</Th><Th>{t.fee}</Th></tr>
@@ -1288,14 +1276,14 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
                 {additionalFormatServices.map(([service, fee]) => (
                   <tr key={service.en}>
                     <Td><span className="text-ink">{L(service)}</span></Td>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
                   </tr>
                 ))}
               </tbody>
             </TableWrapper>
 
             <h3 className="font-serif text-lead text-ink font-medium mt-10 mb-3">{t.institutionalHeading}</h3>
-            <p className="font-serif text-body text-ink-2 mb-6 max-w-[70ch]">{t.institutionalIntro}</p>
+            <p className="text-body text-ink-2 mb-6 max-w-[70ch]">{t.institutionalIntro}</p>
             <TableWrapper>
               <thead>
                 <tr><Th>{t.projectType}</Th><Th>{t.typicalServices}</Th><Th>{t.fee}</Th></tr>
@@ -1303,16 +1291,16 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
               <tbody>
                 {institutionalRows.map(([type, services, fee]) => (
                   <tr key={type.en}>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink font-medium align-top whitespace-nowrap">{L(type)}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">{L(type)}</td>
                     <Td>{L(services)}</Td>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
                   </tr>
                 ))}
               </tbody>
             </TableWrapper>
 
             <h3 className="font-serif text-lead text-ink font-medium mt-10 mb-3">{t.distributionHeading}</h3>
-            <p className="font-serif text-body text-ink-2 mb-6 max-w-[70ch]">{t.distributionIntro}</p>
+            <p className="text-body text-ink-2 mb-6 max-w-[70ch]">{t.distributionIntro}</p>
             <TableWrapper>
               <thead>
                 <tr><Th>{t.distributionService}</Th><Th>{t.fee}</Th></tr>
@@ -1321,35 +1309,35 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
                 {distributionRows.map(([service, fee]) => (
                   <tr key={service.en}>
                     <Td><span className="text-ink">{L(service)}</span></Td>
-                    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink-2 align-top">{L(fee)}</td>
+                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top">{L(fee)}</td>
                   </tr>
                 ))}
               </tbody>
             </TableWrapper>
             <div className="border-y border-line py-5 mt-5">
-              <p className="font-serif text-body text-ink-2 leading-relaxed">
+              <p className="text-body text-ink-2 leading-relaxed">
                 <strong className="text-ink font-medium">{t.importantNoticeLabel}</strong> {t.importantNoticeBody}
               </p>
             </div>
 
             <h3 className="font-serif text-lead text-ink font-medium mt-10 mb-3">{t.isbnHeading}</h3>
-            <p className="font-serif text-body text-ink-2 mb-4 max-w-[70ch]">{t.isbnIntro}</p>
+            <p className="text-body text-ink-2 mb-4 max-w-[70ch]">{t.isbnIntro}</p>
             <ul className="flex flex-col gap-2 mb-6">
               {isbnRequirements.map((item) => (
-                <li key={item.en} className="font-serif text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
+                <li key={item.en} className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
                   <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
                   {L(item)}
                 </li>
               ))}
             </ul>
             <div className="border-y border-line py-5 mb-5">
-              <p className="font-serif text-body text-ink-2 leading-relaxed mb-3">{t.isbnBody1}</p>
-              <p className="font-serif text-body text-ink-2 leading-relaxed">{t.isbnBody2}</p>
+              <p className="text-body text-ink-2 leading-relaxed mb-3">{t.isbnBody1}</p>
+              <p className="text-body text-ink-2 leading-relaxed">{t.isbnBody2}</p>
             </div>
-            <p className="font-serif text-body text-ink-2 leading-relaxed max-w-[70ch] mb-2">{t.isbnNotConstituteIntro}</p>
+            <p className="text-body text-ink-2 leading-relaxed max-w-[70ch] mb-2">{t.isbnNotConstituteIntro}</p>
             <ul className="flex flex-col gap-1.5">
               {isbnNotConstitute.map((item) => (
-                <li key={item.en} className="font-serif text-body text-ink-2 flex gap-3">
+                <li key={item.en} className="text-body text-ink-2 flex gap-3">
                   <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
                   {L(item)}
                 </li>
@@ -1359,12 +1347,12 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
           {/* ───────────── 5. Payment & Quotation Rules ───────────── */}
           <section id="payment" className="mb-16 scroll-mt-6">
-            <h2 className="type-h3 mb-6 border-t border-ink pt-5">
+            <h2 className="type-h2 mb-6">
               {t.paymentHeading}
             </h2>
             <ul className="flex flex-col gap-2 mb-4">
               {paymentRules.map((item, i) => (
-                <li key={item.en} className="font-serif text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
+                <li key={item.en} className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
                   <span className="text-line-strong shrink-0 tabular-nums text-caption pt-0.5">{String(i + 1).padStart(2, "0")}</span>
                   {L(item)}
                 </li>
@@ -1374,15 +1362,15 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
           {/* Cancellation and refund */}
           <section className="mb-16">
-            <h2 className="type-h3 mb-4 border-t border-ink pt-5">
+            <h2 className="type-h2 mb-4">
               {t.cancellationHeading}
             </h2>
-            <p className="font-serif text-body text-ink-2 mb-5 leading-relaxed max-w-[70ch]">
+            <p className="text-body text-ink-2 mb-5 leading-relaxed max-w-[70ch]">
               {t.cancellationIntro}
             </p>
             <ul className="flex flex-col gap-2 mb-5">
               {cancellationPoints.map((item) => (
-                <li key={item.en} className="font-serif text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
+                <li key={item.en} className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
                   <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
                   {L(item)}
                 </li>
@@ -1395,22 +1383,22 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
           {/* Manuscript review notice */}
           <section className="mb-16">
-            <h2 className="type-h3 mb-4 border-t border-ink pt-5">
+            <h2 className="type-h2 mb-4">
               {t.declineHeading}
             </h2>
-            <p className="font-serif text-body text-ink-2 mb-5 leading-relaxed max-w-[70ch]">
+            <p className="text-body text-ink-2 mb-5 leading-relaxed max-w-[70ch]">
               {t.declineIntro}
             </p>
             <ul className="flex flex-col gap-2 mb-5">
               {declinePoints.map((item) => (
-                <li key={item.en} className="font-serif text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
+                <li key={item.en} className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
                   <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
                   {L(item)}
                 </li>
               ))}
             </ul>
             <div className="border-y border-line py-5">
-              <p className="font-serif text-body text-ink-2 leading-relaxed">
+              <p className="text-body text-ink-2 leading-relaxed">
                 {t.declineFootnote}
               </p>
             </div>
@@ -1419,7 +1407,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
           {/* CTA */}
           <div className="bg-stone p-8 md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <h2 className="type-h3 mb-3 border-t border-ink pt-5">
+              <h2 className="type-h2 mb-3">
                 {t.ctaHeading}
               </h2>
               <p className="text-ink-2 leading-relaxed max-w-[60ch]">

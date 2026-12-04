@@ -24,6 +24,8 @@ const staticRoutes = [
   "/policies/plagiarism",
   "/policies/publishing-ethics",
   "/publishing-services",
+  "/faq",
+  "/news",
   ...series.map((s) => `/book-series/${s.id}`),
 ];
 

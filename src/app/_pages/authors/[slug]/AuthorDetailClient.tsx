@@ -37,7 +37,7 @@ export default function AuthorDetailClient({ author, locale }: { author: AuthorS
 
   return (
     <>
-      <div className="bg-stone-soft pt-6">
+      <div className="pt-6 lg:pt-8">
         <Container>
           <Link
             href={localeHref("/authors", locale)}
@@ -56,7 +56,7 @@ export default function AuthorDetailClient({ author, locale }: { author: AuthorS
               <Monogram name={name} size="lg" />
             </div>
             <div className="md:col-span-9">
-              <p className="rubric mb-3">{author.roles.map((r) => roleLabel(r, locale)).join(locale === "en" ? " · " : "、")}</p>
+              <p className="kicker mb-3">{author.roles.map((r) => roleLabel(r, locale)).join(locale === "en" ? " · " : "、")}</p>
               <h1 className="type-h1">{name}</h1>
               {locale === "en" && author.romanizedName && author.romanizedName !== name && (
                 <p className="lede mt-2">{author.romanizedName}</p>
@@ -87,7 +87,7 @@ export default function AuthorDetailClient({ author, locale }: { author: AuthorS
 
       <Container>
         <div className="py-12 lg:py-16">
-          <h2 className="type-h3 mb-8 border-t border-ink pt-5">
+          <h2 className="type-h2 mb-8">
             {author.books.length === 1 ? t.title : t.titles}
           </h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 sm:gap-x-8 gap-y-12">
