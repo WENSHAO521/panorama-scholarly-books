@@ -54,7 +54,7 @@ const copy = {
     addressLabel: "Registered address",
     email: "Books Division",
     rights: "All rights reserved.",
-    legal: "Panorama Scholarly Group Limited is the legal publisher of the Panorama Scholarly Books imprint and is responsible for publishing agreements, ISBN use and all publication under the imprint.",
+    publisher: "legal publisher of Panorama Scholarly Books",
   },
   "zh-Hant": {
     statement: "Panorama Scholarly Group Limited 旗下學術圖書出版品牌。",
@@ -62,7 +62,7 @@ const copy = {
     addressLabel: "註冊地址",
     email: "圖書出版部",
     rights: "版權所有。",
-    legal: "Panorama Scholarly Group Limited 為 Panorama Scholarly Books 品牌的法定出版者，負責出版協議之訂立、國際標準書號（ISBN）之使用及以該品牌出版之一切事宜。",
+    publisher: "（本品牌法定出版者）",
   },
   "zh-Hans": {
     statement: "Panorama Scholarly Group Limited 旗下学术图书出版品牌。",
@@ -70,7 +70,7 @@ const copy = {
     addressLabel: "注册地址",
     email: "图书出版部",
     rights: "版权所有。",
-    legal: "Panorama Scholarly Group Limited 为 Panorama Scholarly Books 品牌的法定出版者，负责出版协议的订立、国际标准书号（ISBN）的使用及以该品牌出版的一切事宜。",
+    publisher: "（本品牌法定出版者）",
   },
 } as const;
 
@@ -88,7 +88,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 gap-x-8 gap-y-12">
           <div className="col-span-2 md:col-span-4 lg:col-span-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/books-logo-light-trimmed.svg" alt="Panorama Scholarly Books" width={250} height={300} className="block w-[112px] h-auto -ml-3" />
+            <img src="/brand/books-logo-light-trimmed.svg" alt="Panorama Scholarly Books" width={250} height={300} className="block w-[80px] h-auto -ml-2" />
             <p className="font-serif text-body text-on-footer-2 leading-relaxed max-w-[34ch] mt-3">{t.statement}</p>
             <dl className="mt-8 space-y-4 font-sans text-ui">
               <div>
@@ -134,11 +134,10 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-16 pt-6 border-t border-footer-line flex flex-col md:flex-row md:items-start md:justify-between gap-3 font-sans text-caption text-on-footer-2">
+        <div className="mt-16 pt-6 border-t border-footer-line font-sans text-caption text-on-footer-2">
           <p>
-            &copy; {year} Panorama Scholarly Group Limited. {t.rights}
+            &copy; {year} Panorama Scholarly Group Limited{locale === "en" ? `, ${t.publisher}. ` : `${t.publisher}。`}{t.rights}
           </p>
-          <p className="max-w-[70ch] md:text-right">{t.legal}</p>
         </div>
       </div>
     </footer>
