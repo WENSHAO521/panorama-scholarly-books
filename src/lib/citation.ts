@@ -37,7 +37,7 @@ export function apaCitation(book: Book): string {
   const who = joinApa(names) + (book.isEdited ? (names.length === 1 ? " (Ed.)." : " (Eds.).") : "");
   const sep = who.endsWith(".") ? " " : ". ";
   const doi = book.doi ? ` https://doi.org/${book.doi}` : "";
-  const date = isForthcoming(book) ? "in press" : String(book.publicationYear);
+  const date = isForthcoming(book) ? "in press" : book.publicationYear ? String(book.publicationYear) : "n.d.";
   return `${who}${sep}(${date}). ${fullTitle(book)}. ${PUBLISHER}.${doi}`;
 }
 
@@ -62,7 +62,7 @@ function formatPSGAuthorList(names: string[]): string {
 export function psgCitation(book: Book): string {
   const names = book.isEdited ? book.editors : book.authors;
   const list = formatPSGAuthorList(names) + (book.isEdited ? (names.length === 1 ? ", ed." : ", eds.") : "");
-  const date = isForthcoming(book) ? "Forthcoming" : String(book.publicationYear);
+  const date = isForthcoming(book) ? "Forthcoming" : book.publicationYear ? String(book.publicationYear) : "n.d.";
   return `${list.replace(/\.$/, "")}. ${date}. ${fullTitle(book)}. ${book.placeOfPublication}: ${PUBLISHER}.${book.doi ? ` https://doi.org/${book.doi}` : ""}`;
 }
 
@@ -75,13 +75,13 @@ export function bibtexCitation(book: Book): string {
   const slugWords = book.slug.split("-");
   const titleWord = slugWords.find((w) => !/^(the|a|an|of|and|in|on|for|cn)$/.test(w)) ?? "";
   const volume = slugWords.find((w) => /^vol\d+$/.test(w)) ?? "";
-  const key = `${keyName}${isForthcoming(book) ? "forthcoming" : book.publicationYear}${titleWord}${volume}`;
+  const key = `${keyName}${isForthcoming(book) ? "forthcoming" : book.publicationYear ?? "nd"}${titleWord}${volume}`;
   const lines = [
     `  ${book.isEdited ? "editor" : "author"} = {${names.join(" and ")}}`,
     `  title = {${book.title}${book.subtitle ? `: ${book.subtitle}` : ""}}`,
     `  publisher = {${PUBLISHER}}`,
     `  address = {${book.placeOfPublication}}`,
-    isForthcoming(book) ? `  year = {forthcoming}` : `  year = {${book.publicationYear}}`,
+    ...(isForthcoming(book) ? [`  year = {forthcoming}`] : book.publicationYear ? [`  year = {${book.publicationYear}}`] : []),
     ...(/^\d/.test(book.isbn) ? [`  isbn = {${book.isbn}}`] : []),
     ...(book.doi ? [`  doi = {${book.doi}}`] : []),
   ];

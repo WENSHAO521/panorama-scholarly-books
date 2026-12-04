@@ -140,7 +140,7 @@ export default function SearchDialog({
                       {book.title}
                     </p>
                     <p className="meta mt-0.5">
-                      <span lang={bookLangTag(book)}>{bookCredit(book)}</span> · {book.publicationYear} ·{" "}
+                      <span lang={bookLangTag(book)}>{bookCredit(book)}</span>{book.publicationYear ? ` · ${book.publicationYear}` : ""} ·{" "}
                       {bookTypeLabel(book.bookType, locale)}
                     </p>
                   </div>

@@ -46,18 +46,26 @@ export function validatePublicationSet(set: PublicationSet, opts: ValidateOption
   const subjects = new Set(set.subjects.map((s) => s.id));
   const seriesIds = new Set(set.seriesIds);
 
-  // Page slugs: works and volumes share /books/{slug}/. A single-volume
-  // work's only volume reuses the work slug; anything else is a clash.
+  // Page slugs: works and volumes share /books/{slug}/. Each slug names one
+  // page. The only allowed overlap is a single-volume edition's volume
+  // reusing its own work's slug (the work and its only volume are one page).
   const slugOwner = new Map<string, string>();
-  const claim = (slug: string, ref: string, workId: string) => {
+  const claim = (slug: string, ref: string) => {
     const prev = slugOwner.get(slug);
-    if (prev && prev !== workId) err("duplicate-slug", ref, `Slug "${slug}" is already used by work "${prev}".`);
-    slugOwner.set(slug, workId);
+    if (prev) err("duplicate-slug", ref, `Slug "${slug}" is already used by ${prev}.`);
+    else slugOwner.set(slug, ref);
   };
-  for (const w of set.works) claim(w.slug, `work:${w.id}`, w.id);
+  for (const w of set.works) claim(w.slug, `work:${w.id}`);
+  const aliased = new Set<string>();
   for (const v of set.volumes) {
-    const workId = editions.get(v.editionId)?.workId ?? `?${v.id}`;
-    claim(v.slug, `volume:${v.id}`, workId);
+    const workId = editions.get(v.editionId)?.workId;
+    const work = workId ? works.get(workId) : undefined;
+    const onlyVolume = set.volumes.filter((x) => x.editionId === v.editionId).length === 1;
+    if (work && v.slug === work.slug && onlyVolume && !aliased.has(work.id)) {
+      aliased.add(work.id);
+      continue;
+    }
+    claim(v.slug, `volume:${v.id}`);
   }
   const contributorSlugs = new Set<string>();
   for (const c of set.contributors) {

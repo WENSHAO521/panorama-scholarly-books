@@ -199,8 +199,8 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
         sort === "title"
           ? a.title.localeCompare(b.title, locale)
           : sort === "oldest"
-            ? a.publicationYear - b.publicationYear
-            : b.publicationYear - a.publicationYear
+            ? (a.publicationYear ?? 0) - (b.publicationYear ?? 0)
+            : (b.publicationYear ?? 0) - (a.publicationYear ?? 0)
       );
     }
     return list;

@@ -137,7 +137,7 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
                 <p className="font-sans text-ui text-ink mt-6">
                   <span className="text-ink-3">{u.by} </span>
                   <span lang={lang}>{roman ?? author}</span>
-                  <span className="text-ink-3"> · {bookTypeLabel(book.bookType, locale)} · <span className="tabular-nums">{book.publicationYear}</span></span>
+                  <span className="text-ink-3"> · {bookTypeLabel(book.bookType, locale)}{book.publicationYear && <> · <span className="tabular-nums">{book.publicationYear}</span></>}</span>
                 </p>
                 <p className="text-ink mt-6 max-w-[34em]">{firstSentence(pickLocale(book.abstract, book.abstractZh, book.abstractZhHans, locale))}</p>
                 <Link href={bookHref} className="link-arrow mt-7">
