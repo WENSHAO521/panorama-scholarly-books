@@ -4,6 +4,7 @@ import Link from "next/link";
 import Container from "@/components/Container";
 import { localeHref, type Locale } from "@/lib/locale";
 import { series, seriesTypeLabel } from "@/data/series";
+import { getSeriesBooks } from "@/data/books";
 
 const copy = {
   en: {
@@ -14,6 +15,8 @@ const copy = {
     aimsScope: "Aims and scope",
     submitToSeries: "Submit a proposal to this series",
     authorGuidelines: "Author guidelines",
+    viewSeries: "Series page",
+    titles: (n: number) => (n === 0 ? "No titles yet" : n === 1 ? "1 title" : `${n} titles`),
     note: "Note",
     noteP1: "Books may be proposed for inclusion in a named series or as standalone titles under the Panorama Scholarly Books imprint. Inclusion in a series is determined during editorial review.",
     noteP2Prefix: "Proposals for new series and expressions of interest in serving as a series editor may be addressed to",
@@ -25,6 +28,8 @@ const copy = {
     aimsScope: "宗旨與範疇",
     submitToSeries: "投稿至本書系",
     authorGuidelines: "作者投稿指南",
+    viewSeries: "書系頁面",
+    titles: (n: number) => (n === 0 ? "暫無書目" : `${n} 種書目`),
     note: "說明",
     noteP1: "書稿可申請納入指定書系出版，亦可作為 Panorama Scholarly Books 品牌下的單行本出版。是否納入書系，於審稿過程中確定。",
     noteP2Prefix: "如擬申請設立新書系或擔任書系主編，請聯絡",
@@ -36,6 +41,8 @@ const copy = {
     aimsScope: "宗旨与范畴",
     submitToSeries: "投稿至本书系",
     authorGuidelines: "作者投稿指南",
+    viewSeries: "书系页面",
+    titles: (n: number) => (n === 0 ? "暂无书目" : `${n} 种书目`),
     note: "说明",
     noteP1: "书稿可申请纳入指定书系出版，也可作为 Panorama Scholarly Books 品牌下的单行本出版。是否纳入书系，于审稿过程中确定。",
     noteP2Prefix: "如拟申请设立新书系或担任书系主编，请联系",
@@ -82,8 +89,14 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
               <article key={s.id} id={s.id} className="scroll-mt-24 border border-line p-6 sm:p-8 grid grid-cols-1 md:grid-cols-[3rem_1fr] gap-x-6 gap-y-4">
                 <span className="font-serif text-h3 text-ink-3 tabular-nums leading-none">{String(i + 1).padStart(2, "0")}</span>
                 <div>
-                  <p className="font-sans text-meta text-ink-3">{s.status[locale]}</p>
-                  <h2 className="type-h3 font-semibold mt-1">{s.title[locale]}</h2>
+                  <p className="font-sans text-meta text-ink-3">
+                    {s.status[locale]} · {t.titles(getSeriesBooks(s.id).length)}
+                  </p>
+                  <h2 className="type-h3 font-semibold mt-1">
+                    <Link href={localeHref(`/book-series/${s.id}`, locale)} className="hover:text-brand transition-colors">
+                      {s.title[locale]}
+                    </Link>
+                  </h2>
                   <dl className="mt-5 grid gap-4">
                     <div>
                       <dt className="meta">{t.aimsScope}</dt>
@@ -98,6 +111,9 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
                     <a href={`mailto:books@panorama-sg.com?subject=Book Proposal: ${s.title.en}`} className="btn btn-secondary">
                       {t.submitToSeries}
                     </a>
+                    <Link href={localeHref(`/book-series/${s.id}`, locale)} className="link font-sans text-ui">
+                      {t.viewSeries}
+                    </Link>
                     <Link href={localeHref("/for-authors", locale)} className="link font-sans text-ui">
                       {t.authorGuidelines}
                     </Link>

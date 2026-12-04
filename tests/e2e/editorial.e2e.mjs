@@ -96,3 +96,32 @@ test("mobile order: title, cover, editions & access, then facts; no overflow", a
     assert.equal(await overflow(p), 0, `overflow at ${w}`);
   }
 });
+
+// ─── Stage 4: series pages ──────────────────────────────────────────────────
+
+test("series overview links to every series page; each page renders in three languages", async () => {
+  for (const loc of ["", "/zh-hant", "/zh-hans"]) {
+    const p = await page(390);
+    await p.goto(`${BASE}${loc}/book-series/`, { waitUntil: "networkidle" });
+    const hrefs = await p.$$eval("main h2 a", (as) => as.map((a) => a.getAttribute("href")));
+    assert.equal(hrefs.length, 7, `${loc} overview`);
+    for (const href of hrefs) {
+      assert.match(href, new RegExp(`^${loc}/book-series/[a-z0-9-]+/$`));
+      const r = await p.goto(`${BASE}${href}`, { waitUntil: "networkidle" });
+      assert.equal(r.status(), 200, href);
+      assert.equal(await p.locator("h1").count(), 1, href);
+      assert.ok(await p.locator('a[href^="mailto:"]').count(), `${href} proposal link`);
+      assert.ok((await overflow(p)) <= 0, `${href} overflow at 390`);
+      const ld = await p.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => JSON.parse(x.textContent)));
+      assert.ok(ld.flat().some((x) => x["@type"] === "BookSeries"), `${href} JSON-LD`);
+    }
+    assert.deepEqual(p.errors, []);
+  }
+});
+
+test("old series anchors still land on the overview", async () => {
+  const p = await page();
+  const r = await p.goto(`${BASE}/book-series/#panorama-studies-education`, { waitUntil: "networkidle" });
+  assert.equal(r.status(), 200);
+  assert.equal(await p.locator("#panorama-studies-education").count(), 1);
+});

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { bookPages, getAllAuthors } from "@/data/books";
 import { LOCALES } from "@/lib/locale";
+import { series } from "@/data/series";
 import { urlFor, localeAlternates } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -22,6 +23,7 @@ const staticRoutes = [
   "/policies/plagiarism",
   "/policies/publishing-ethics",
   "/publishing-services",
+  ...series.map((s) => `/book-series/${s.id}`),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

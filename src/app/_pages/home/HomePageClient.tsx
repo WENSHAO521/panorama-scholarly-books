@@ -268,7 +268,7 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
             {series.map((s) => (
               <li key={s.id} className="border-b border-line">
                 <Link
-                  href={`${localeHref("/book-series", locale)}#${s.id}`}
+                  href={localeHref(`/book-series/${s.id}`, locale)}
                   className="block py-3.5 font-serif text-ink hover:text-brand transition-colors"
                 >
                   {s.title[locale]}

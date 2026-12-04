@@ -10,7 +10,8 @@ import CiteBlock from "@/components/CiteBlock";
 import Monogram from "@/components/Monogram";
 import { ArrowLeft, ArrowSquareOut, DownloadSimple, EnvelopeSimple, Quotes } from "@phosphor-icons/react/dist/ssr";
 import type { Book } from "@/data/books";
-import { slugifyName, bookLangTag, getBookBySlug, getRelatedBooks, getSetVolumes, nameRomanizations } from "@/data/books";
+import { slugifyName, bookLangTag, getBookBySlug, getBookSeriesId, getRelatedBooks, getSetVolumes, nameRomanizations } from "@/data/books";
+import { getSeries } from "@/data/series";
 import { pickLocale, localeHref, type Locale } from "@/lib/locale";
 import { availabilityName, formatName } from "@/lib/publicationLabels";
 import { bookTypeLabel, statusLabel, metadataFieldLabel, commonLabel, licenseLabel, subjectLabel } from "@/lib/i18nLabels";
@@ -325,6 +326,8 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
   };
   const visibleSections = sections.filter((id) => show[id]);
 
+  const seriesId = getBookSeriesId(book);
+  const bookSeries = seriesId ? getSeries(seriesId) : undefined;
   const keyFacts: [string, React.ReactNode][] = [
     ...(book.publicationYear ? [[isForthcoming ? t.expected : t.published, `${book.publicationYear}`] as [string, React.ReactNode]] : []),
     ...(book.isbn ? [[metadataFieldLabel("ISBN", locale), <span key="isbn" className="tabular-nums">{book.isbn}</span>] as [string, React.ReactNode]] : []),
@@ -347,6 +350,9 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
     [metadataFieldLabel("Type", locale), bookTypeLabel(book.bookType, locale)],
     [metadataFieldLabel("Status", locale), statusLabel(book.status, locale)],
     [metadataFieldLabel("Subject Area", locale), book.subjectArea.map((x) => subjectLabel(x, locale)).join(joiner)],
+    ...(bookSeries
+      ? [[locale === "en" ? "Series" : locale === "zh-Hant" ? "書系" : "书系", <Link key="series" href={localeHref(`/book-series/${bookSeries.id}`, locale)} className="link">{bookSeries.title[locale]}</Link>] as [string, React.ReactNode]]
+      : []),
   ];
 
   const contributorNames = (book.isEdited ? book.editors : book.authors).map((name) => ({
