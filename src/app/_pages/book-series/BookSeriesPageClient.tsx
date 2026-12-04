@@ -47,9 +47,10 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <section className="border-b border-line pt-16 pb-12">
+      <section className="pt-10 pb-12 lg:pt-16 lg:pb-16">
         <Container>
-          <p className="eyebrow mb-4">
+          <span className="rule-ww mb-8 lg:mb-10" aria-hidden="true" />
+          <p className="rubric mb-4">
             {t.eyebrow}
           </p>
           <h1 className="type-h1 mb-4">
@@ -92,7 +93,7 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
 
                 {/* Scope + CTA */}
                 <div className="lg:col-span-2">
-                  <p className="font-serif text-sm text-ink-3 mb-2">
+                  <p className="font-serif text-[16px] text-ink-2 mb-2">
                     {t.aimsScope}
                   </p>
                   <p className="font-serif text-base text-ink-2 leading-relaxed mb-6">
@@ -107,7 +108,7 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
                     </a>
                     <Link
                       href={localeHref("/for-authors", locale)}
-                      className="font-serif text-sm text-ink-3 hover:text-brand transition-colors self-center"
+                      className="font-serif text-[16px] text-ink-2 hover:text-seal transition-colors self-center"
                     >
                       {t.authorGuidelines}
                     </Link>
@@ -122,10 +123,10 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
             <p className="eyebrow mb-3">
               {t.note}
             </p>
-            <p className="font-serif text-sm text-ink-2 leading-relaxed mb-3">
+            <p className="font-serif text-[16px] text-ink-2 leading-relaxed mb-3">
               {t.noteP1}
             </p>
-            <p className="font-serif text-sm text-ink-2 leading-relaxed">
+            <p className="font-serif text-[16px] text-ink-2 leading-relaxed">
               {t.noteP2Prefix}{" "}
               <a
                 href="mailto:books@panorama-sg.com?subject=New Series Proposal"

@@ -64,9 +64,10 @@ export default function ContactPageClient({ locale }: { locale: Locale }) {
   return (
     <>
       <AnnouncementBanner locale={locale} />
-      <section className="border-b border-line pt-16 pb-12">
+      <section className="pt-10 pb-12 lg:pt-16 lg:pb-16">
         <Container>
-          <p className="eyebrow mb-4">
+          <span className="rule-ww mb-8 lg:mb-10" aria-hidden="true" />
+          <p className="rubric mb-4">
             {t.eyebrow}
           </p>
           <h1 className="type-h1 mb-4">
@@ -90,11 +91,11 @@ export default function ContactPageClient({ locale }: { locale: Locale }) {
                 </p>
                 <a
                   href="mailto:books@panorama-sg.com"
-                  className="font-serif text-base text-ink hover:text-brand transition-colors block"
+                  className="font-serif text-base text-ink hover:text-seal transition-colors block"
                 >
                   books@panorama-sg.com
                 </a>
-                <p className="font-serif text-xs text-ink-3 mt-1">
+                <p className="font-serif text-[14px] text-ink-3 mt-1">
                   {t.allInquiries}
                 </p>
               </div>
@@ -103,7 +104,7 @@ export default function ContactPageClient({ locale }: { locale: Locale }) {
                 <p className="eyebrow mb-4">
                   {t.location}
                 </p>
-                <p className="font-serif text-sm text-ink-2 leading-relaxed">
+                <p className="font-serif text-[16px] text-ink-2 leading-relaxed">
                   {t.address}
                 </p>
               </div>
@@ -112,7 +113,7 @@ export default function ContactPageClient({ locale }: { locale: Locale }) {
                 <p className="eyebrow mb-4">
                   {t.responseTime}
                 </p>
-                <p className="font-serif text-sm text-ink-3 leading-relaxed">
+                <p className="font-serif text-[16px] text-ink-2 leading-relaxed">
                   {t.responseTimeText}
                 </p>
               </div>

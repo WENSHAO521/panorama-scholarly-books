@@ -35,16 +35,17 @@ export default function PolicyLayout({ content, locale }: { content: PolicyConte
     <>
       <div className="border-b border-line py-4">
         <Container>
-          <Link href={localeHref("/policies", locale)} className="font-serif text-sm text-ink-3 hover:text-brand transition-colors flex items-center gap-2">
+          <Link href={localeHref("/policies", locale)} className="font-serif text-[16px] text-ink-2 hover:text-seal transition-colors flex items-center gap-2">
             <ArrowLeft size={14} weight="light" /> {c.allPolicies}
           </Link>
         </Container>
       </div>
-      <section className="border-b border-line pt-12 pb-10">
+      <section className="pt-10 pb-10 lg:pt-14">
         <Container narrow>
-          <p className="eyebrow mb-4">{c.policy}</p>
+          <span className="rule-ww mb-8" aria-hidden="true" />
+          <p className="rubric mb-4">{c.policy}</p>
           <h1 className="type-h1 mb-3">{content.title[locale]}</h1>
-          <p className="font-serif text-sm text-ink-3">{c.lastUpdated} {content.updated[locale]}</p>
+          <p className="font-serif text-[16px] text-ink-2">{c.lastUpdated} {content.updated[locale]}</p>
         </Container>
       </section>
       <Container narrow>

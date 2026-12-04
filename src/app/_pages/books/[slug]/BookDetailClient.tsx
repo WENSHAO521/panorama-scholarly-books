@@ -11,7 +11,7 @@ import { ArrowLeft, DownloadSimple, EnvelopeSimple, Quotes } from "@phosphor-ico
 import type { Book } from "@/data/books";
 import { slugifyName, bookLangTag, getRelatedBooks, nameRomanizations } from "@/data/books";
 import { pickLocale, pickLocaleList, localeHref, type Locale } from "@/lib/locale";
-import { bookTypeLabel, statusLabel, metadataFieldLabel, commonLabel, licenseLabel } from "@/lib/i18nLabels";
+import { bookTypeLabel, statusLabel, metadataFieldLabel, commonLabel, licenseLabel, subjectLabel } from "@/lib/i18nLabels";
 import { apaCitation, bibtexCitation } from "@/lib/citation";
 
 const formatLabels: Record<string, { zhHant: string; zhHans: string }> = {
@@ -236,7 +236,7 @@ export default function BookDetailClient({
     [metadataFieldLabel("Format", locale), book.format.map((f) => formatLabel(f, locale)).join(", ")],
     [metadataFieldLabel("Type", locale), bookTypeLabel(book.bookType, locale)],
     [metadataFieldLabel("Status", locale), statusLabel(book.status, locale)],
-    [metadataFieldLabel("Subject Area", locale), book.subjectArea.join(" · ")],
+    [metadataFieldLabel("Subject Area", locale), book.subjectArea.map((x) => subjectLabel(x, locale)).join(locale === "en" ? " · " : "、")],
   ];
 
   const contributorNames = (book.isEdited ? book.editors : book.authors).map((name) => ({
@@ -251,7 +251,7 @@ export default function BookDetailClient({
         <nav aria-label={t.breadcrumb} className="pt-6 lg:pt-8">
           <ol className="flex items-center gap-2 font-sans text-[14px] text-ink-3 min-w-0">
             <li>
-              <Link href={localeHref("/books", locale)} className="inline-flex items-center gap-1.5 hover:text-brand hover:underline underline-offset-4">
+              <Link href={localeHref("/books", locale)} className="inline-flex items-center gap-1.5 hover:text-seal hover:underline underline-offset-4">
                 <ArrowLeft size={14} aria-hidden="true" />
                 {t.books}
               </Link>
@@ -339,7 +339,7 @@ export default function BookDetailClient({
 
             <ul className="flex flex-wrap gap-1.5 mt-5" aria-label={metadataFieldLabel("Subject Area", locale)}>
               {book.subjectArea.map((s) => (
-                <li key={s} className="tag !bg-transparent">{s}</li>
+                <li key={s} className="tag">{subjectLabel(s, locale)}</li>
               ))}
             </ul>
 
@@ -374,11 +374,11 @@ export default function BookDetailClient({
               <a href="#cite" className="btn btn-secondary">
                 <Quotes size={16} aria-hidden="true" /> {t.citeThisBook}
               </a>
-              {book.hasSampleChapter && (
-                <a href={mail("Sample Chapter Request")} className="btn btn-quiet">{t.requestSample}</a>
-              )}
-              {!isRestricted && (
-                <a href={mail("Order Inquiry")} className="btn btn-quiet">{t.orderInquiry}</a>
+              {(book.hasSampleChapter || !isRestricted) && (
+                <span className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:ml-3 font-sans text-[15px]">
+                  {book.hasSampleChapter && <a href={mail("Sample Chapter Request")} className="link">{t.requestSample}</a>}
+                  {!isRestricted && <a href={mail("Order Inquiry")} className="link">{t.orderInquiry}</a>}
+                </span>
               )}
             </div>
           </div>
@@ -396,7 +396,7 @@ export default function BookDetailClient({
                   <li key={id} className="shrink-0">
                     <a
                       href={`#${id}`}
-                      className="block whitespace-nowrap lg:whitespace-normal px-3 py-2 lg:py-1.5 lg:-ml-px lg:border-l-2 border-transparent font-sans text-[15px] text-ink-2 hover:text-brand hover:border-brand rounded-full lg:rounded-none bg-stone-soft lg:bg-transparent"
+                      className="block whitespace-nowrap lg:whitespace-normal px-3 py-2 lg:py-1.5 lg:-ml-px lg:border-l-2 border-transparent font-sans text-[15px] text-ink-2 hover:text-seal hover:border-seal rounded-sm lg:rounded-none bg-stone-soft lg:bg-transparent"
                     >
                       {sectionLabel[id]}
                     </a>
@@ -470,7 +470,7 @@ export default function BookDetailClient({
               </dl>
 
               <h3 className="type-h3 mt-10 mb-4">{t.copyrightLicensing}</h3>
-              <div className="border-l-2 border-accent pl-5 prose-reading !text-[16px]">
+              <div className="border-y border-line py-5 prose-reading">
                 {isOpenAccess ? (
                   <>
                     <p className="font-medium text-ink">{t.ccTitle}</p>

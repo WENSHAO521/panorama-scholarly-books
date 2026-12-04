@@ -135,9 +135,10 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
   return (
     <>
       {/* Page header */}
-      <section className="border-b border-line pt-16 pb-12">
+      <section className="pt-10 pb-12 lg:pt-16 lg:pb-16">
         <Container>
-          <p className="eyebrow mb-4">
+          <span className="rule-ww mb-8 lg:mb-10" aria-hidden="true" />
+          <p className="rubric mb-4">
             {t.eyebrow}
           </p>
           <h1 className="type-h1 mb-4">
@@ -163,14 +164,14 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
               </p>
               <ul className="flex flex-col gap-2">
                 {t.currentStatusItems.map((item) => (
-                  <li key={item} className="font-serif text-sm text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
+                  <li key={item} className="font-serif text-[16px] text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
                     <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
                     {item}
                   </li>
                 ))}
               </ul>
             </div>
-            <p className="font-serif text-sm text-ink-3 leading-relaxed">
+            <p className="font-serif text-[16px] text-ink-2 leading-relaxed">
               {t.currentStatusNote}
             </p>
           </section>
@@ -187,10 +188,10 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
             </p>
             <div className="border border-line p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-lg">
               <div>
-                <p className="font-serif text-sm text-ink-3 mb-1">{t.booksDepartment}</p>
+                <p className="font-serif text-[16px] text-ink-2 mb-1">{t.booksDepartment}</p>
                 <a
                   href="mailto:books@panorama-sg.com?subject=Book Order Inquiry"
-                  className="font-serif text-base text-ink hover:text-brand transition-colors"
+                  className="font-serif text-base text-ink hover:text-seal transition-colors"
                 >
                   books@panorama-sg.com
                 </a>
@@ -214,7 +215,7 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
             <p className="font-serif text-base text-ink-2 leading-relaxed mb-4">
               {t.podBody1}
             </p>
-            <p className="font-serif text-sm text-ink-3 leading-relaxed">
+            <p className="font-serif text-[16px] text-ink-2 leading-relaxed">
               {t.podBody2}
             </p>
           </section>
@@ -229,7 +230,7 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
             <p className="font-serif text-base text-ink-2 leading-relaxed mb-4">
               {t.ebookBody1}
             </p>
-            <p className="font-serif text-sm text-ink-3 leading-relaxed">
+            <p className="font-serif text-[16px] text-ink-2 leading-relaxed">
               {t.ebookBody2}
             </p>
           </section>
@@ -264,7 +265,7 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
             </p>
             <ul className="flex flex-col gap-2">
               {t.futureItems.map((item) => (
-                <li key={item} className="font-serif text-sm text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
+                <li key={item} className="font-serif text-[16px] text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
                   <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
                   {item}
                 </li>
@@ -277,10 +278,10 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
             <p className="eyebrow mb-4">
               {t.noticeHeading}
             </p>
-            <p className="font-serif text-sm text-ink-2 leading-relaxed mb-3">
+            <p className="font-serif text-[16px] text-ink-2 leading-relaxed mb-3">
               {t.noticeP1}
             </p>
-            <p className="font-serif text-sm text-ink-2 leading-relaxed">
+            <p className="font-serif text-[16px] text-ink-2 leading-relaxed">
               {t.noticeP2}
             </p>
           </div>

@@ -105,9 +105,10 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <section className="border-b border-line pt-16 pb-12">
+      <section className="pt-10 pb-12 lg:pt-16 lg:pb-16">
         <Container>
-          <p className="eyebrow mb-4">
+          <span className="rule-ww mb-8 lg:mb-10" aria-hidden="true" />
+          <p className="rubric mb-4">
             {t.eyebrow}
           </p>
           <h1 className="type-h1 mb-4">
@@ -136,15 +137,15 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
                   <p className="type-h3 mb-2 group-hover:underline underline-offset-4">
                     {policy.title[locale]}
                   </p>
-                  <p className="font-serif text-sm text-ink-3 leading-relaxed">
+                  <p className="font-serif text-[16px] text-ink-2 leading-relaxed">
                     {policy.desc[locale]}
                   </p>
                 </div>
                 <div className="sm:col-span-1 flex sm:flex-col sm:items-end justify-between sm:justify-start gap-2">
-                  <span className="font-serif text-xs text-ink-3">
+                  <span className="font-serif text-[14px] text-ink-3">
                     {t.updated} {policy.updated}
                   </span>
-                  <span className="font-serif text-xs text-ink group-hover:underline underline-offset-2">
+                  <span className="font-serif text-[14px] text-ink group-hover:underline underline-offset-2">
                     {t.readPolicy}
                   </span>
                 </div>
@@ -153,7 +154,7 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
           </div>
 
           <div className="border border-line bg-stone-soft p-6 mt-12 rounded-lg">
-            <p className="font-serif text-sm text-ink-2 leading-relaxed">
+            <p className="font-serif text-[16px] text-ink-2 leading-relaxed">
               {t.contactPrefix}{" "}
               <a
                 href="mailto:books@panorama-sg.com?subject=Policy Inquiry"

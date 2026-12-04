@@ -9,7 +9,7 @@ import { bookTypeLabel, licenseLabel, statusLabel } from "@/lib/i18nLabels";
 function Flags({ book, locale }: { book: Book; locale: Locale }) {
   return (
     <>
-      {book.status === "Forthcoming" && <span className="tag">{statusLabel("Forthcoming", locale)}</span>}
+      {book.status === "Forthcoming" && <span className="font-sans text-[14px] text-seal">{statusLabel("Forthcoming", locale)}</span>}
       {book.license === "CC BY-NC-ND 4.0" && <span className="tag">{licenseLabel("Open Access", locale)}</span>}
       <SampleBadge book={book} />
     </>
@@ -21,7 +21,7 @@ export default function BookCard({ book, locale }: { book: Book; locale: Locale 
   const lang = bookLangTag(book);
   return (
     <Link href={localeHref(`/books/${book.slug}`, locale)} className="group flex flex-col rounded-sm">
-      <div className="aspect-[4/5] flex items-end justify-center bg-stone rounded-sm px-[14%] pt-[12%] pb-[9%]">
+      <div className="aspect-[4/5] flex items-end justify-center px-[8%] border-b-[8px] border-stone shadow-[0_1px_0_var(--color-line-strong)]">
         <div className="w-full">
           <BookCover book={book} />
         </div>
@@ -30,7 +30,7 @@ export default function BookCard({ book, locale }: { book: Book; locale: Locale 
         <p className="meta">
           {bookTypeLabel(book.bookType, locale)} · {book.publicationYear}
         </p>
-        <h3 className="font-serif text-[19px] leading-snug text-ink mt-1.5 group-hover:text-brand group-hover:underline underline-offset-4 decoration-1 decoration-line-strong" lang={lang}>
+        <h3 className="font-serif text-[20px] leading-snug text-ink mt-1.5 group-hover:underline underline-offset-4 decoration-1 decoration-line-strong" lang={lang}>
           {book.title}
         </h3>
         <p className="font-sans text-[15px] text-ink-2 mt-1.5" lang={lang}>{bookCredit(book)}</p>
@@ -70,7 +70,7 @@ export function BookEntry({
           <Flags book={book} locale={locale} />
         </div>
         <H className="font-serif text-[clamp(1.375rem,1.1rem+1.2vw,2rem)] leading-tight text-ink mt-3" lang={lang}>
-          <Link href={href} className="hover:text-brand hover:underline underline-offset-4 decoration-1 decoration-line-strong">
+          <Link href={href} className="hover:underline underline-offset-4 decoration-1 decoration-line-strong">
             {book.title}
           </Link>
         </H>

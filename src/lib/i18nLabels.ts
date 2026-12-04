@@ -73,6 +73,20 @@ const common: BiDict = {
   "Copyright and Licensing": { zhHant: "版權與授權", zhHans: "版权与授权" },
 };
 
+// Subject areas of the real catalogue. Keys stay as stored on the book record
+// (also used for citation_keywords); Chinese pages show these terms.
+const subject: BiDict = {
+  "Chan Buddhism": { zhHant: "禪宗", zhHans: "禅宗" },
+  "Buddhist Studies": { zhHant: "佛教研究", zhHans: "佛教研究" },
+  "Sinicization of Buddhism": { zhHant: "佛教中國化", zhHans: "佛教中国化" },
+  "Development Studies": { zhHant: "發展研究", zhHans: "发展研究" },
+  "Public Policy": { zhHant: "公共政策", zhHans: "公共政策" },
+  "Institutional Reform": { zhHant: "制度改革", zhHans: "制度改革" },
+  "Higher Education": { zhHant: "高等教育", zhHans: "高等教育" },
+  "Organizational Communication": { zhHant: "組織傳播", zhHans: "组织传播" },
+  "Public Administration": { zhHant: "公共行政", zhHans: "公共行政" },
+};
+
 // English keys are written in Title Case so they read as stable identifiers;
 // on screen every label is sentence case. Acronyms (ISBN, DOI, CC) keep caps.
 function sentenceCase(key: string): string {
@@ -90,3 +104,6 @@ export const statusLabel = (key: string, locale: Locale) => lookup(status, key, 
 export const licenseLabel = (key: string, locale: Locale) => lookup(license, key, locale);
 export const metadataFieldLabel = (key: string, locale: Locale) => lookup(metadataField, key, locale);
 export const commonLabel = (key: string, locale: Locale) => lookup(common, key, locale);
+// Subject names are proper terms in English, so they keep their own casing.
+export const subjectLabel = (key: string, locale: Locale) =>
+  locale === "zh-Hant" ? subject[key]?.zhHant ?? key : locale === "zh-Hans" ? subject[key]?.zhHans ?? key : key;

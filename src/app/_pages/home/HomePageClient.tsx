@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { catalogue, bookLangTag, nameRomanizations, type Book } from "@/data/books";
+import { catalogue, bookCredit, bookLangTag, nameRomanizations, type Book } from "@/data/books";
 import { series, seriesTypeLabel } from "@/data/series";
-import BookCard from "@/components/BookCard";
 import Container from "@/components/Container";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import { bookTypeLabel, metadataFieldLabel } from "@/lib/i18nLabels";
@@ -24,6 +23,11 @@ const formatNames: Record<string, L> = {
 
 const copy = {
   en: {
+    kicker: "Academic book publishing, Hong Kong",
+    onShelf: "Published and forthcoming",
+    forthcoming: "Forthcoming",
+    seriesRubric: "Book series",
+    authorsRubric: "For authors",
     headline: ["Publish your scholarly", "monograph in Hong Kong"],
     lede: "An academic book imprint for the humanities, social sciences and emerging interdisciplinary fields.",
     browse: "Browse books",
@@ -48,6 +52,11 @@ const copy = {
     guidelines: "Read the author guidelines",
   },
   "zh-Hant": {
+    kicker: "學術圖書出版 · 香港",
+    onShelf: "已出版及即將出版",
+    forthcoming: "即將出版",
+    seriesRubric: "書系",
+    authorsRubric: "作者投稿",
     headline: ["在香港出版", "您的學術專著"],
     lede: "人文學科、社會科學及新興交叉學科的學術圖書出版品牌。",
     browse: "瀏覽書目",
@@ -72,6 +81,11 @@ const copy = {
     guidelines: "閱讀作者投稿指南",
   },
   "zh-Hans": {
+    kicker: "学术图书出版 · 香港",
+    onShelf: "已出版及即将出版",
+    forthcoming: "即将出版",
+    seriesRubric: "书系",
+    authorsRubric: "作者投稿",
     headline: ["在香港出版", "您的学术专著"],
     lede: "人文学科、社会科学及新兴交叉学科的学术图书出版品牌。",
     browse: "浏览书目",
@@ -154,37 +168,67 @@ const PLACES: Record<string, L> = {
   "Hong Kong": { en: "Hong Kong", "zh-Hant": "香港", "zh-Hans": "香港" },
 };
 
-/** The one rich moment on the page: the latest cover at its true ratio. */
-function HeroBook({ book, locale, label }: { book: Book; locale: Locale; label: string }) {
+/** The moment: the list itself, every real cover standing on one shelf at
+    its true ratio. All covers share one height, so the ledge is one line. */
+function Shelf({ books, locale }: { books: Book[]; locale: Locale }) {
   const t = copy[locale];
-  const lang = bookLangTag(book);
-  const author = book.authors[0] ?? book.editors[0] ?? "";
-  const roman = locale === "en" ? nameRomanizations[author] : undefined;
-  const [w, h] = book.coverSize ?? [800, 1200];
+  const shelved = books.filter((b) => b.coverImage);
+  if (shelved.length === 0) return null;
   return (
-    <figure className="grid gap-4 w-[min(300px,72vw)] lg:w-[min(420px,100%)]">
-      <Link
-        href={localeHref(`/books/${book.slug}`, locale)}
-        className="hero-cover block"
-        aria-label={locale === "en" && book.titleTranslation ? book.titleTranslation : book.title}
-      >
-        {book.coverImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={book.coverImage} width={w} height={h} alt="" fetchPriority="high" />
-        ) : (
-          <span className="block aspect-[2/3] bg-brand" />
-        )}
-      </Link>
-      <figcaption className="font-sans text-[14px] leading-relaxed text-ink-3">
-        {label}
-        {locale === "en" ? ": " : "："}
-        <Link href={`#latest`} className="link" lang={lang}>{book.title}</Link>
-        {locale === "en" ? ", " : "，"}
-        {t.authoredBy(roman ?? author)}
-        {locale === "en" ? ", " : "，"}
-        <span className="tabular-nums">{book.publicationYear}{locale === "en" ? "" : "年"}</span>
-      </figcaption>
-    </figure>
+    <div className="shelf-wrap -mx-5 px-5 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar">
+      <ul className="shelf-row">
+        {shelved.map((b, i) => {
+          const lang = bookLangTag(b);
+          const [w, h] = b.coverSize ?? [800, 1200];
+          const credit = bookCredit(b);
+          return (
+            <li key={b.slug} className="shelf-book" style={{ "--ratio": w / h } as React.CSSProperties}>
+              <Link href={localeHref(`/books/${b.slug}`, locale)} className="group block">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={b.coverImage}
+                  width={w}
+                  height={h}
+                  alt=""
+                  loading={i < 4 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : undefined}
+                />
+                <span className="block">
+                  <span className="block meta">
+                    {b.status === "Forthcoming" ? (
+                      <span className="text-seal">{t.forthcoming}</span>
+                    ) : (
+                      bookTypeLabel(b.bookType, locale)
+                    )}
+                    <span className="tabular-nums"> · {b.publicationYear}</span>
+                  </span>
+                  <span lang={lang} className="block font-serif text-[18px] leading-snug text-ink mt-1.5 group-hover:underline underline-offset-4 decoration-1 decoration-line-strong">
+                    {b.title}
+                  </span>
+                  <span lang={lang} className="block font-sans text-[14px] leading-snug text-ink-3 mt-1 line-clamp-2">{credit}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/** Section opening: the double rule, a cinnabar rubric, the heading. */
+function SectionHead({ rubric, title, aside, id, lang }: { rubric: string; title: string; aside?: React.ReactNode; id?: string; lang?: string }) {
+  return (
+    <div className="mb-12 lg:mb-16">
+      <span className="rule-ww" aria-hidden="true" />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-4 pt-6 lg:pt-8 items-end">
+        <div className="lg:col-span-7">
+          <p className="rubric mb-3">{rubric}</p>
+          <h2 id={id} lang={lang} className="type-section">{title}</h2>
+        </div>
+        {aside && <div className="lg:col-span-4 lg:col-start-9 text-ink-2">{aside}</div>}
+      </div>
+    </div>
   );
 }
 
@@ -226,87 +270,89 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const books = catalogue;
   const book = books[0];
-  const more = books.slice(1, 5);
   const list = locale === "en" ? ", " : "、";
+  const lang = book ? bookLangTag(book) : undefined;
+  const [cw, ch] = book?.coverSize ?? [800, 1200];
 
   return (
     <>
       <AnnouncementBanner locale={locale} />
 
-      {/* ── Hero: the headline rests at the base, the latest cover beside it ── */}
-      <section className="home-hero">
+      {/* ── Opening: the imprint's line, then its list on one shelf ───── */}
+      <section className="pt-8 lg:pt-12">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-x-24 gap-y-10 py-12 lg:py-16 lg:min-h-[min(820px,calc(100dvh-76px))]">
-            <div className="lg:self-end grid gap-6 enter">
+          <span className="rule-ww" aria-hidden="true" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8 pt-8 lg:pt-12 enter">
+            <div className="lg:col-span-8">
+              <p className="rubric mb-5">{t.kicker}</p>
               <h1 className="type-hero">
                 {t.headline[0]}
                 {locale === "en" ? " " : <br />}
                 {t.headline[1]}
               </h1>
-              <p className="lede max-w-[34em]">{t.lede}</p>
-              <div className="flex flex-col sm:flex-row gap-3 mt-2">
+            </div>
+            <div className="lg:col-span-4 lg:self-end grid gap-6">
+              <p className="lede">{t.lede}</p>
+              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
                 <Link href={localeHref("/for-authors", locale)} className="btn btn-primary btn-lg">{t.submit}</Link>
                 <Link href={localeHref("/books", locale)} className="btn btn-secondary btn-lg">{t.browse}</Link>
               </div>
             </div>
-            {book && (
-              <div className="lg:self-center lg:justify-self-center row-start-2 lg:row-start-auto enter-2">
-                <HeroBook book={book} locale={locale} label={t.latest} />
-              </div>
-            )}
+          </div>
+
+          <div className="mt-16 lg:mt-20 enter-2">
+            <div className="flex items-baseline justify-between gap-6 mb-6">
+              <p className="meta">{t.onShelf}</p>
+              <Link href={localeHref("/books", locale)} className="link font-sans text-[15px]">{t.allBooks}</Link>
+            </div>
+            <Shelf books={books} locale={locale} />
           </div>
         </Container>
       </section>
 
-      {/* ── Latest publication: the catalogue record ─────────────────── */}
+      {/* ── Latest publication: cover, jacket copy and catalogue record ── */}
       {book && (
-        <section id="latest" className="pt-20 lg:pt-36 scroll-mt-24">
+        <section id="latest" className="pt-24 lg:pt-36 scroll-mt-24">
           <Container>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-12 border-t border-ink pt-10">
-              <div className="lg:col-span-7 grid gap-4 content-start">
-                <p className="meta">
-                  {bookTypeLabel(book.bookType, locale)}
-                  <span aria-hidden="true">{"　"}</span>
-                  <span className="tabular-nums">{book.publicationYear}{locale === "en" ? "" : "年"}</span>
-                </p>
-                <h2 lang={bookLangTag(book)} className="type-record">
-                  <Link href={localeHref(`/books/${book.slug}`, locale)} className="hover:text-brand transition-colors">{book.title}</Link>
-                </h2>
-                {book.subtitle && <p lang={bookLangTag(book)} className="font-serif text-[clamp(1.125rem,1rem+0.35vw,1.375rem)] leading-[1.6] text-ink-2">{book.subtitle}</p>}
+            <SectionHead rubric={t.latest} title={book.title} lang={lang} />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-12 -mt-4">
+              <Link
+                href={localeHref(`/books/${book.slug}`, locale)}
+                className="hero-cover block w-[min(240px,60vw)] lg:w-auto lg:col-span-3"
+                aria-label={locale === "en" && book.titleTranslation ? book.titleTranslation : book.title}
+              >
+                {book.coverImage ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={book.coverImage} width={cw} height={ch} alt="" loading="lazy" />
+                ) : (
+                  <span className="block aspect-[2/3] bg-brand" />
+                )}
+              </Link>
+
+              <div className="lg:col-span-5 grid gap-4 content-start">
+                {book.subtitle && <p lang={lang} className="font-serif text-[clamp(1.25rem,1.1rem+0.4vw,1.5rem)] leading-[1.5] text-ink">{book.subtitle}</p>}
                 {locale === "en" && book.titleTranslation && <p className="meta">{book.titleTranslation}</p>}
-                <p className="prose-reading mt-2 max-w-[34em]">{firstSentence(pickLocale(book.abstract, book.abstractZh, book.abstractZhHans, locale))}</p>
-                <Link href={localeHref(`/books/${book.slug}`, locale)} className="link justify-self-start mt-2 font-sans font-semibold">{t.viewBook}</Link>
+                <p className="text-ink-2 mt-2">{firstSentence(pickLocale(book.abstract, book.abstractZh, book.abstractZhHans, locale))}</p>
+                <Link href={localeHref(`/books/${book.slug}`, locale)} className="btn btn-secondary justify-self-start mt-4">{t.viewBook}</Link>
               </div>
 
-              <aside className="lg:col-span-4 lg:col-start-9">
+              <aside className="lg:col-span-4">
                 <Colophon book={book} locale={locale} />
               </aside>
 
               {book.tableOfContents.length > 1 && (
-                <div className="lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-4 border-t border-line pt-10">
-                  <h3 className="lg:col-span-3 type-h3">{t.contents}</h3>
-                  <ol className="lg:col-span-9 sm:columns-2 gap-x-8">
+                <div className="lg:col-span-9 lg:col-start-4 grid gap-4 pt-2">
+                  <h3 className="meta">{t.contents}</h3>
+                  <ol className="border-t border-ink">
                     {pickLocaleList(book.tableOfContents, book.tableOfContentsZh, book.tableOfContentsZhHans, locale)
                       .slice(1, 7)
                       .map((c, i) => (
-                        <li key={c} className="break-inside-avoid grid grid-cols-[2rem_1fr] gap-2 py-3 border-b border-line font-sans text-[16px] leading-normal">
-                          <span className="tabular-nums text-ink-3 text-[14px] pt-[2px]">{i + 1}</span>
-                          <span className="text-ink">{c}</span>
+                        <li key={c} className="grid grid-cols-[2.5rem_1fr] gap-2 py-3 border-b border-line">
+                          <span className="tabular-nums text-ink-3 font-sans text-[14px] pt-[3px]">{i + 1}</span>
+                          <span className="font-serif text-[17px] leading-normal text-ink">{c}</span>
                         </li>
                       ))}
                   </ol>
-                </div>
-              )}
-
-              {more.length > 0 && (
-                <div className="lg:col-span-12 border-t border-line pt-10">
-                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-4 mb-10">
-                    <h3 className="type-h3">{t.pubHeading}</h3>
-                    <Link href={localeHref("/books", locale)} className="link">{t.allBooks}</Link>
-                  </div>
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 sm:gap-x-8 gap-y-12">
-                    {more.map((b) => <BookCard key={b.slug} book={b} locale={locale} />)}
-                  </div>
                 </div>
               )}
             </div>
@@ -314,37 +360,11 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
         </section>
       )}
 
-      {/* ── Questions authors ask ────────────────────────────────────── */}
-      <section className="pt-24 lg:pt-36">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10">
-            <div className="lg:col-span-4 lg:sticky lg:top-28 self-start grid gap-4">
-              <h2 className="type-section">{t.faqHeading}</h2>
-              <p className="text-ink-2 max-w-[30em]">{t.faqBody}</p>
-            </div>
-            <ol className="lg:col-span-7 lg:col-start-6 border-t border-ink">
-              {questions.map((item) => (
-                <li key={item.q.en} className="grid gap-3 py-8 lg:py-10 border-b border-line">
-                  <h3 className="type-question">{item.q[locale]}</h3>
-                  <p className="text-ink-2 max-w-[36em]">{item.a[locale]}</p>
-                  {item.href && item.link && (
-                    <Link href={localeHref(item.href, locale)} className="link justify-self-start font-sans text-[15px] font-semibold">{item.link[locale]}</Link>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Container>
-      </section>
-
       {/* ── Series index ─────────────────────────────────────────────── */}
       <section className="pt-24 lg:pt-36">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-4 items-end mb-12 lg:mb-16">
-            <h2 className="lg:col-span-7 type-section">{t.seriesHeading}</h2>
-            <p className="lg:col-span-5 text-ink-2 max-w-[30em]">{t.seriesBody}</p>
-          </div>
-          <table className="series-index w-full">
+          <SectionHead rubric={t.seriesRubric} title={t.seriesHeading} aside={<p>{t.seriesBody}</p>} />
+          <table className="series-index w-full -mt-4">
             <thead>
               <tr>
                 <th scope="col">{t.seriesCol}</th>
@@ -352,9 +372,10 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
               </tr>
             </thead>
             <tbody>
-              {series.map((s) => (
+              {series.map((s, i) => (
                 <tr key={s.id}>
                   <td>
+                    <span className="series-no">{String(i + 1).padStart(2, "0")}</span>
                     <Link href={`${localeHref("/book-series", locale)}#${s.id}`}>{s.title[locale]}</Link>
                   </td>
                   <td>
@@ -369,15 +390,36 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
         </Container>
       </section>
 
-      {/* ── Close: send the proposal ─────────────────────────────────── */}
-      <section className="mt-24 lg:mt-36 bg-stone border-t border-line py-20 lg:py-28">
+      {/* ── Questions authors ask ────────────────────────────────────── */}
+      <section className="pt-24 lg:pt-36">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8">
-            <h2 className="lg:col-span-8 type-section">{t.sendHeading}</h2>
-            <p className="lg:col-span-6 text-ink-2 mt-5">{t.sendBody}</p>
-            <div className="lg:col-span-12 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-6 sm:gap-10 mt-12 pt-10 border-t border-line-strong/50">
-              <a href="mailto:books@panorama-sg.com" className="send-mail" lang="en">books@panorama-sg.com</a>
-              <Link href={localeHref("/for-authors", locale)} className="btn btn-primary btn-lg sm:ml-auto">{t.guidelines}</Link>
+          <SectionHead rubric={t.authorsRubric} title={t.faqHeading} aside={<p>{t.faqBody}</p>} />
+          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 lg:gap-x-12 -mt-4">
+            {questions.map((item, i) => (
+              <li key={item.q.en} className="grid gap-3 content-start py-8 border-t border-line">
+                <span className="font-sans text-[14px] text-ink-3 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="type-question">{item.q[locale]}</h3>
+                <p className="text-ink-2">{item.a[locale]}</p>
+                {item.href && item.link && (
+                  <Link href={localeHref(item.href, locale)} className="link justify-self-start font-sans text-[15px]">{item.link[locale]}</Link>
+                )}
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      {/* ── Close: send the proposal ─────────────────────────────────── */}
+      <section className="mt-24 lg:mt-36">
+        <Container>
+          <div className="bg-stone px-6 py-14 sm:px-12 lg:px-16 lg:py-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8">
+              <h2 className="lg:col-span-8 type-section">{t.sendHeading}</h2>
+              <p className="lg:col-span-6 text-ink-2 mt-5">{t.sendBody}</p>
+              <div className="lg:col-span-12 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-6 sm:gap-10 mt-12 pt-10 border-t border-ink">
+                <a href="mailto:books@panorama-sg.com" className="send-mail" lang="en">books@panorama-sg.com</a>
+                <Link href={localeHref("/for-authors", locale)} className="btn btn-primary btn-lg sm:ml-auto">{t.guidelines}</Link>
+              </div>
             </div>
           </div>
         </Container>

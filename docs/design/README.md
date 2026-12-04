@@ -158,3 +158,16 @@ The homepage is now organised around the questions authors ask before sending a 
 - **Series index:** the seven series as a table of name and accepted book types (`.series-index`).
 - **Close:** a stone band with the books editorial office email (`.send-mail`) and the author guidelines.
 - Removed from the homepage: the subject-areas row, the four "pillars" and the news list (their facts now sit in the questions and the series index; `data/news.ts` is kept).
+
+## H. Publisher redesign (December 2026)
+
+A full redesign with the unslop process (Damir Sokolovsky, CC BY 4.0), asked for as "make it look like a book publisher's website". It replaces the palette and Latin type of sections C and E; the logo, content and page structure are kept.
+
+- **Direction.** Character: learned, steady, bookish. World: the printed book, its paper, ink and the cinnabar seal on a Chinese colophon.
+- **Palette.** Uncoated paper `#f7f5ef`, warm black ink `#1e1c19` for text and actions, and one accent, cinnabar `seal #a3321e`, used only for rubrics, the current nav item, forthcoming status and link hover. The green is retired; the footer is set in ink.
+- **Type.** EB Garamond for Latin headings and reading text (body 18px), Noto Serif TC/SC for Chinese, Source Sans 3 for interface text and metadata.
+- **Signature.** The 文武線 (`.rule-ww`), the thick-and-thin double rule of traditionally printed Chinese books, opens every page header and homepage section, and the footer. Section labels above it are cinnabar rubrics (`.rubric`).
+- **Moment.** The homepage opens with the whole list on one shelf (`.shelf-row`): every real cover at one height and its true ratio, standing on a ledge, published and forthcoming together.
+- **Homepage order.** Opening line and shelf, latest publication (cover, jacket copy, colophon, contents), book series, five questions authors ask, proposal close.
+- **Inner pages.** Square corners (controls 4px), secondary buttons outlined in ink, pricing packages as ruled columns with no highlighted card or badge, tables without zebra stripes or boxes, side-stripe notices replaced by ruled notes, manuscript requirements as a ruled list, small grey serif text raised to 16–18px in `ink-2`.
+- **Book detail.** One filled action, citation as an outlined button, sample chapter and order enquiry as text links. Subject areas are translated on Chinese pages (`subjectLabel` in `lib/i18nLabels.ts`).

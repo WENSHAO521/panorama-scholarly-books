@@ -84,10 +84,11 @@ export default function Footer() {
 
   return (
     <footer className="bg-footer text-on-footer mt-24 lg:mt-32">
-      <div className="site-container pt-16 pb-10 lg:pt-20">
+      <div className="site-container pt-10 pb-10 lg:pt-14">
+        <span className="rule-ww on-dark mb-12 lg:mb-16" aria-hidden="true" />
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 gap-x-8 gap-y-12">
           <div className="col-span-2 md:col-span-4 lg:col-span-4">
-            <p className="font-serif text-[20px] font-medium leading-tight">Panorama Scholarly Books</p>
+            <p className="font-serif text-[28px] leading-tight">Panorama Scholarly Books</p>
             <p className="font-serif text-[16px] text-on-footer-2 leading-relaxed max-w-[34ch] mt-3">{t.statement}</p>
             <dl className="mt-8 space-y-4 font-sans text-[15px]">
               <div>

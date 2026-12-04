@@ -153,9 +153,10 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <section className="border-b border-line pt-16 pb-12">
+      <section className="pt-10 pb-12 lg:pt-16 lg:pb-16">
         <Container>
-          <p className="eyebrow mb-4">
+          <span className="rule-ww mb-8 lg:mb-10" aria-hidden="true" />
+          <p className="rubric mb-4">
             {t.eyebrow}
           </p>
           <h1 className="type-h1 mb-4">
@@ -196,7 +197,7 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-line rounded-lg overflow-hidden border border-line">
               {t.fields.map((field) => (
                 <div key={field} className="bg-surface px-5 py-4">
-                  <p className="font-serif text-sm text-ink-2">{field}</p>
+                  <p className="font-serif text-[16px] text-ink-2">{field}</p>
                 </div>
               ))}
             </div>
@@ -215,8 +216,8 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
                   key={label}
                   className="grid grid-cols-2 border-b border-line py-4"
                 >
-                  <span className="font-serif text-sm text-ink-3">{label}</span>
-                  <span className="font-serif text-sm text-ink-2">{value}</span>
+                  <span className="font-serif text-[16px] text-ink-2">{label}</span>
+                  <span className="font-serif text-[16px] text-ink-2">{value}</span>
                 </div>
               ))}
             </div>
@@ -267,10 +268,10 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
             </h2>
             <div className="border border-line p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-lg">
               <div>
-                <p className="font-serif text-sm text-ink-3 mb-1">{t.booksDepartment}</p>
+                <p className="font-serif text-[16px] text-ink-2 mb-1">{t.booksDepartment}</p>
                 <a
                   href="mailto:books@panorama-sg.com"
-                  className="font-serif text-base text-ink hover:text-brand transition-colors"
+                  className="font-serif text-base text-ink hover:text-seal transition-colors"
                 >
                   books@panorama-sg.com
                 </a>

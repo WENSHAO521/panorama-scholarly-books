@@ -85,7 +85,7 @@ export default function Nav() {
       <a href="#main" className="skip-link">{t.skip}</a>
       <header
         className={`sticky top-0 z-40 bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85 border-b transition-colors duration-200 ${
-          scrolled || menuOpen ? "border-line" : "border-transparent"
+          scrolled || menuOpen ? "border-line-strong/60" : "border-line"
         }`}
       >
         <div className="site-container">
@@ -96,7 +96,7 @@ export default function Nav() {
               aria-label="Panorama Scholarly Books — Home"
             >
               <LogoMark height={28} />
-              <span className="font-serif text-[17px] lg:text-[18px] font-medium leading-none text-ink">
+              <span className="font-serif text-[19px] lg:text-[21px] leading-none text-ink">
                 Panorama Scholarly Books
               </span>
             </Link>
@@ -113,7 +113,7 @@ export default function Nav() {
                         current={active}
                         className={`relative inline-flex items-center h-10 px-3 font-sans text-[15px] whitespace-nowrap transition-colors rounded-sm after:absolute after:left-3 after:right-3 after:-bottom-[1px] after:h-[2px] after:transition-colors ${
                           active
-                            ? "text-ink after:bg-brand"
+                            ? "text-ink after:bg-seal"
                             : "text-ink-2 hover:text-ink after:bg-transparent"
                         }`}
                       >
@@ -192,7 +192,7 @@ export default function Nav() {
                     item={item}
                     href={localeHref(item.href, locale)}
                     current={isActive(item, path)}
-                    className="flex items-center min-h-[44px] font-sans text-[16px] text-ink-2 hover:text-brand aria-[current=page]:text-ink"
+                    className="flex items-center min-h-[44px] font-sans text-[16px] text-ink-2 hover:text-seal aria-[current=page]:text-ink"
                   >
                     {item.label[locale]}
                   </NavLink>
