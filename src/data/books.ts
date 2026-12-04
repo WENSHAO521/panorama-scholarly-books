@@ -25,11 +25,13 @@ export interface Book {
   publisher: string;
   placeOfPublication: string;
   publicationYear: number;
+  /** Empty until an ISBN is assigned (forthcoming titles); hidden when empty. */
   isbn: string;
   eisbn?: string;
   doi?: string;
   language: string;
-  pages: number;
+  /** Omitted until the page extent is final. */
+  pages?: number;
   format: string[];
   subjectArea: string[];
   bookType: BookType;
@@ -1068,6 +1070,101 @@ export const books: Book[] = [
     citationEligible: true,
     license: "Restricted — Not for Sale",
   },
+  {
+    slug: "china-development-strategy-policy-practice-vol1-cn",
+    title: "中国发展战略与政策实践（上册）",
+    titleTranslation: "China's Development Strategy and Policy Practice, Volume 1",
+    subtitle: "“十五五”时期的体制机制改革与现代化路径探索",
+    authors: [],
+    editors: ["宋成文", "吴梦舟", "王昕萌", "徐荣利", "陈霏霏"],
+    isEdited: true,
+    publisher: "Panorama Scholarly Group Limited",
+    placeOfPublication: "Hong Kong",
+    publicationYear: 2027,
+    isbn: "",
+    language: "Chinese (Simplified)",
+    format: ["Paperback"],
+    subjectArea: ["Development Studies", "Public Policy", "Institutional Reform"],
+    bookType: "Edited Volume",
+    status: "Forthcoming",
+    abstract:
+      "China's Development Strategy and Policy Practice, edited by Chengwen Song, Mengzhou Wu, Xinmeng Wang, Rongli Xu and Feifei Chen, examines institutional and systemic reform and paths to modernization during the 15th Five-Year Plan period. The work is published in two volumes; this is Volume 1.",
+    abstractZh:
+      "《中國發展戰略與政策實踐》由宋成文、吳夢舟、王昕萌、徐榮利、陳霏霏編著，探討「十五五」時期的體制機制改革與現代化路徑。全書分上、下兩冊，本冊為上冊。",
+    abstractZhHans:
+      "《中国发展战略与政策实践》由宋成文、吴梦舟、王昕萌、徐荣利、陈霏霏编著，探讨“十五五”时期的体制机制改革与现代化路径。全书分上、下两册，本册为上册。",
+    tableOfContents: [],
+    authorBio: [],
+    hasSampleChapter: false,
+    coverTone: "white",
+    coverImage: "https://image.panorama-sg.com/image/china-dev-strategy-policy-vol1.jpg",
+    coverSize: [2400, 3388],
+    citationEligible: true,
+    license: "All Rights Reserved",
+  },
+  {
+    slug: "china-development-strategy-policy-practice-vol2-cn",
+    title: "中国发展战略与政策实践（下册）",
+    titleTranslation: "China's Development Strategy and Policy Practice, Volume 2",
+    subtitle: "“十五五”时期的体制机制改革与现代化路径探索",
+    authors: [],
+    editors: ["宋成文", "吴梦舟", "王昕萌", "徐荣利", "陈霏霏"],
+    isEdited: true,
+    publisher: "Panorama Scholarly Group Limited",
+    placeOfPublication: "Hong Kong",
+    publicationYear: 2027,
+    isbn: "",
+    language: "Chinese (Simplified)",
+    format: ["Paperback"],
+    subjectArea: ["Development Studies", "Public Policy", "Institutional Reform"],
+    bookType: "Edited Volume",
+    status: "Forthcoming",
+    abstract:
+      "China's Development Strategy and Policy Practice, edited by Chengwen Song, Mengzhou Wu, Xinmeng Wang, Rongli Xu and Feifei Chen, examines institutional and systemic reform and paths to modernization during the 15th Five-Year Plan period. The work is published in two volumes; this is Volume 2.",
+    abstractZh:
+      "《中國發展戰略與政策實踐》由宋成文、吳夢舟、王昕萌、徐榮利、陳霏霏編著，探討「十五五」時期的體制機制改革與現代化路徑。全書分上、下兩冊，本冊為下冊。",
+    abstractZhHans:
+      "《中国发展战略与政策实践》由宋成文、吴梦舟、王昕萌、徐荣利、陈霏霏编著，探讨“十五五”时期的体制机制改革与现代化路径。全书分上、下两册，本册为下册。",
+    tableOfContents: [],
+    authorBio: [],
+    hasSampleChapter: false,
+    coverTone: "white",
+    coverImage: "https://image.panorama-sg.com/image/china-dev-strategy-policy-vol2.jpg",
+    coverSize: [2400, 3388],
+    citationEligible: true,
+    license: "All Rights Reserved",
+  },
+  {
+    slug: "weight-of-institutions",
+    title: "The Weight of Institutions",
+    subtitle: "Formalism, Organizational Communication, and Work Attitudes in Chinese Universities",
+    authors: ["Chengwen Song"],
+    editors: [],
+    isEdited: false,
+    publisher: "Panorama Scholarly Group Limited",
+    placeOfPublication: "Hong Kong",
+    publicationYear: 2027,
+    isbn: "",
+    language: "English",
+    format: ["Paperback"],
+    subjectArea: ["Higher Education", "Organizational Communication", "Public Administration"],
+    bookType: "Monograph",
+    status: "Forthcoming",
+    abstract:
+      "The Weight of Institutions by Chengwen Song is a study of formalism, organizational communication and work attitudes in Chinese universities.",
+    abstractZh:
+      "宋成文所著《The Weight of Institutions》研究中國高校中的形式主義、組織傳播與工作態度。",
+    abstractZhHans:
+      "宋成文所著《The Weight of Institutions》研究中国高校中的形式主义、组织传播与工作态度。",
+    tableOfContents: [],
+    authorBio: [],
+    hasSampleChapter: false,
+    coverTone: "light",
+    coverImage: "https://image.panorama-sg.com/image/weight-of-institutions.jpg",
+    coverSize: [2400, 3291],
+    citationEligible: true,
+    license: "All Rights Reserved",
+  },
 ];
 
 // ─── Public catalogue ───────────────────────────────────────────────────────
@@ -1115,6 +1212,11 @@ export function bookCredit(book: Book): string {
 // author biographies. Shown alongside the original on English pages.
 export const nameRomanizations: Record<string, string> = {
   释延晗: "Shi Yanhan",
+  宋成文: "Chengwen Song",
+  吴梦舟: "Mengzhou Wu",
+  王昕萌: "Xinmeng Wang",
+  徐荣利: "Rongli Xu",
+  陈霏霏: "Feifei Chen",
 };
 
 // BCP 47 tag for the language a book is written in, so titles and abstracts

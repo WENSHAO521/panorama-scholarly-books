@@ -204,9 +204,9 @@ function Colophon({ book, locale }: { book: Book; locale: Locale }) {
     [t.author, <><span lang={lang}>{author}</span>{roman && <span className="text-ink-3"> ({roman})</span>}</>],
     [metadataFieldLabel("Publisher", locale), book.publisher],
     [t.placeYear, `${PLACES[book.placeOfPublication]?.[locale] ?? book.placeOfPublication}, ${book.publicationYear}`],
-    ["ISBN", book.isbn],
+    ...(book.isbn ? [["ISBN", book.isbn] as [string, React.ReactNode]] : []),
     ...(book.eisbn ? [[metadataFieldLabel("eISBN", locale), book.eisbn] as [string, React.ReactNode]] : []),
-    [metadataFieldLabel("Pages", locale), t.pages(book.pages)],
+    ...(book.pages ? [[metadataFieldLabel("Pages", locale), t.pages(book.pages)] as [string, React.ReactNode]] : []),
     [metadataFieldLabel("Format", locale), book.format.map((f) => formatNames[f]?.[locale] ?? f).join(locale === "en" ? ", " : "、")],
     [metadataFieldLabel("Language", locale), languageNames[book.language]?.[locale] ?? book.language],
   ];

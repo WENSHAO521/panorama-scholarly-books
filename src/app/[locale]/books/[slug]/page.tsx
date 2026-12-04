@@ -89,7 +89,7 @@ export default async function LocaleBookDetailPage({
   const citationAuthorList =
     formatPSGAuthorList(citationNames) +
     (book.isEdited ? (book.editors.length === 1 ? ", ed." : ", eds.") : "");
-  const citationPSG = `${citationAuthorList}. ${book.publicationYear}. ${book.title}${book.subtitle ? `: ${book.subtitle}` : ""}. ${book.placeOfPublication}: Panorama Scholarly Group Limited.${book.doi ? ` https://doi.org/${book.doi}` : ""}`;
+  const citationPSG = `${citationAuthorList.replace(/\.$/, "")}. ${book.publicationYear}. ${book.title}${book.subtitle ? `: ${book.subtitle}` : ""}. ${book.placeOfPublication}: Panorama Scholarly Group Limited.${book.doi ? ` https://doi.org/${book.doi}` : ""}`;
 
   const jsonLd = book.citationEligible
     ? {
