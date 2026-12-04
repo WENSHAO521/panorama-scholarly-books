@@ -6,12 +6,14 @@ import BookCover from "@/components/BookCover";
 import BookCard from "@/components/BookCard";
 import CiteBlock from "@/components/CiteBlock";
 import Monogram from "@/components/Monogram";
-import { ArrowLeft, DownloadSimple, EnvelopeSimple, Quotes } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, ArrowSquareOut, DownloadSimple, EnvelopeSimple, Quotes } from "@phosphor-icons/react/dist/ssr";
 import type { Book } from "@/data/books";
 import { slugifyName, bookLangTag, getRelatedBooks, nameRomanizations } from "@/data/books";
 import { pickLocale, pickLocaleList, localeHref, type Locale } from "@/lib/locale";
 import { bookTypeLabel, statusLabel, metadataFieldLabel, commonLabel, licenseLabel, subjectLabel } from "@/lib/i18nLabels";
-import { apaCitation, bibtexCitation } from "@/lib/citation";
+import { apaCitation, bibtexCitation, psgCitation } from "@/lib/citation";
+import { getBookPageModel } from "@/lib/catalogue";
+import type { ActionKind, PublicationAction } from "@/domain/publishing/availability";
 
 const formatLabels: Record<string, { zhHant: string; zhHans: string }> = {
   Hardcover: { zhHant: "精裝本", zhHans: "精装本" },
@@ -51,6 +53,7 @@ const copy = {
     restrictedAccess: "Not for sale. This title circulates on a restricted, non-commercial basis; copies may be requested from the Books Division.",
     openAccessNote: "Open access under CC BY-NC-ND 4.0.",
     rightsNote: "Available through order and institutional inquiries.",
+    forthcomingNote: "Forthcoming. Ordering details will be announced on publication.",
     downloadPdf: "Download PDF",
     downloadEpub: "Download EPUB",
     readMore: "Read the full description",
@@ -64,6 +67,10 @@ const copy = {
     orderInquiry: "Order inquiry",
     institutionalInquiry: "Institutional purchase inquiry",
     requestSample: "Request sample chapter",
+    buy: "Buy",
+    preorder: "Pre-order",
+    stockInquiry: "Availability enquiry",
+    publicationInquiry: "Publication enquiry",
     bookDescription: "Book description",
     tableOfContents: "Table of contents",
     aboutAuthor: "About the author",
@@ -95,6 +102,7 @@ const copy = {
     restrictedAccess: "非賣品。本書僅作限量、非商業性流通，可向圖書出版部來信索取。",
     openAccessNote: "依 CC BY-NC-ND 4.0 授權開放獲取。",
     rightsNote: "可透過訂購諮詢或機構採購諮詢取得。",
+    forthcomingNote: "即將出版。訂購資訊將於出版時公布。",
     downloadPdf: "下載 PDF",
     downloadEpub: "下載 EPUB",
     readMore: "閱讀完整簡介",
@@ -108,6 +116,10 @@ const copy = {
     orderInquiry: "訂購諮詢",
     institutionalInquiry: "機構採購諮詢",
     requestSample: "索取樣章",
+    buy: "購買",
+    preorder: "預訂",
+    stockInquiry: "到貨諮詢",
+    publicationInquiry: "出版諮詢",
     bookDescription: "內容簡介",
     tableOfContents: "目錄",
     aboutAuthor: "作者簡介",
@@ -139,6 +151,7 @@ const copy = {
     restrictedAccess: "非卖品。本书仅作限量、非商业性流通，可向图书出版部来信索取。",
     openAccessNote: "依据 CC BY-NC-ND 4.0 许可开放获取。",
     rightsNote: "可通过订购咨询或机构采购咨询获取。",
+    forthcomingNote: "即将出版。订购信息将于出版时公布。",
     downloadPdf: "下载 PDF",
     downloadEpub: "下载 EPUB",
     readMore: "阅读完整简介",
@@ -152,6 +165,10 @@ const copy = {
     orderInquiry: "订购咨询",
     institutionalInquiry: "机构采购咨询",
     requestSample: "索取样章",
+    buy: "购买",
+    preorder: "预订",
+    stockInquiry: "到货咨询",
+    publicationInquiry: "出版咨询",
     bookDescription: "内容简介",
     tableOfContents: "目录",
     aboutAuthor: "作者简介",
@@ -183,26 +200,44 @@ function firstSentences(text: string, max = 280): string {
 const sections = ["description", "contents", "contributors", "details", "cite", "related"] as const;
 type SectionId = (typeof sections)[number];
 
-export default function BookDetailClient({
-  book,
-  credit,
-  citationPSG,
-  locale,
-}: {
-  book: Book;
-  credit: string;
-  citationNames: string[];
-  citationPSG: string;
-  locale: Locale;
-}) {
+const FORMAT_KEY: Record<string, string> = { pdf: "PDF eBook", epub: "EPUB", hardcover: "Hardcover", paperback: "Paperback", other: "Other" };
+
+export default function BookDetailClient({ book, locale }: { book: Book; locale: Locale }) {
   const t = copy[locale];
+  const model = getBookPageModel(book.slug);
+  const actions = model?.actions;
+  const isForthcoming = book.status === "Forthcoming";
+  const credit = book.isEdited
+    ? book.editors.join(", ") + (book.editors.length === 1 ? " (Ed.)" : " (Eds.)")
+    : book.authors.join(", ");
+  const citationPSG = psgCitation(book);
+  const actionLabel = (a: PublicationAction): string => {
+    const labels: Record<ActionKind, string> = {
+      download: a.format === "epub" ? t.downloadEpub : t.downloadPdf,
+      buy: `${t.buy}${a.format ? ` · ${formatLabel(FORMAT_KEY[a.format], locale)}` : ""}`,
+      preorder: t.preorder,
+      "request-copy": t.requestCopy,
+      "order-inquiry": t.orderInquiry,
+      "stock-inquiry": t.stockInquiry,
+      "publication-inquiry": t.publicationInquiry,
+      "sample-chapter": t.requestSample,
+      cite: t.citeThisBook,
+      rights: t.copyrightLicensing,
+    };
+    return labels[a.kind];
+  };
+  const actionIcon = (a: PublicationAction) =>
+    a.kind === "download" ? <DownloadSimple size={16} aria-hidden="true" /> : a.external ? <ArrowSquareOut size={16} aria-hidden="true" /> : <EnvelopeSimple size={16} aria-hidden="true" />;
+  const linkProps = (a: PublicationAction) =>
+    a.kind === "download" ? { download: true } : a.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
+  const citeAction = actions?.secondary.find((a) => a.kind === "cite");
+  const minorActions = actions?.secondary.filter((a) => a.kind !== "cite" && a.kind !== "rights") ?? [];
   const lang = bookLangTag(book);
   const abstract = pickLocale(book.abstract, book.abstractZh, book.abstractZhHans, locale);
   const toc = pickLocaleList(book.tableOfContents, book.tableOfContentsZh, book.tableOfContentsZhHans, locale);
   const related = getRelatedBooks(book);
   const isRestricted = book.license === "Restricted — Not for Sale";
   const isOpenAccess = book.license === "CC BY-NC-ND 4.0";
-  const mail = (subject: string) => `mailto:books@panorama-sg.com?subject=${encodeURIComponent(`${subject}: ${book.title}`)}`;
 
   const sectionLabel: Record<SectionId, string> = {
     description: t.description,
@@ -279,22 +314,8 @@ export default function BookDetailClient({
                 {book.format.map((f) => formatLabel(f, locale)).join(locale === "en" ? " · " : "、")}
               </p>
               <p className="meta">
-                {isRestricted ? t.restrictedAccess : isOpenAccess ? t.openAccessNote : t.rightsNote}
+                {isForthcoming ? t.forthcomingNote : isRestricted ? t.restrictedAccess : isOpenAccess ? t.openAccessNote : t.rightsNote}
               </p>
-              {(book.pdfUrl || book.epubUrl) && (
-                <div className="flex flex-wrap gap-2 mt-4">
-                  {book.pdfUrl && (
-                    <a href={book.pdfUrl} download className="btn btn-secondary btn-sm">
-                      <DownloadSimple size={16} aria-hidden="true" /> {t.downloadPdf}
-                    </a>
-                  )}
-                  {book.epubUrl && (
-                    <a href={book.epubUrl} download className="btn btn-secondary btn-sm">
-                      <DownloadSimple size={16} aria-hidden="true" /> {t.downloadEpub}
-                    </a>
-                  )}
-                </div>
-              )}
             </div>
           </div>
 
@@ -354,23 +375,23 @@ export default function BookDetailClient({
               ))}
             </dl>
 
+            {/* Every action comes from the Publication Action Resolver. */}
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mt-10">
-              {book.pdfUrl ? (
-                <a href={book.pdfUrl} download className="btn btn-ink">
-                  <DownloadSimple size={16} aria-hidden="true" /> {t.downloadPdf}
-                </a>
-              ) : (
-                <a href={mail("Request a Copy")} className="btn btn-ink">
-                  <EnvelopeSimple size={16} aria-hidden="true" /> {t.requestCopy}
+              {actions?.primary && (
+                <a href={actions.primary.href} {...linkProps(actions.primary)} className="btn btn-ink">
+                  {actionIcon(actions.primary)} {actionLabel(actions.primary)}
                 </a>
               )}
-              <a href="#cite" className="btn btn-secondary">
-                <Quotes size={16} aria-hidden="true" /> {t.citeThisBook}
-              </a>
-              {(book.hasSampleChapter || !isRestricted) && (
+              {citeAction && (
+                <a href={citeAction.href} className="btn btn-secondary">
+                  <Quotes size={16} aria-hidden="true" /> {t.citeThisBook}
+                </a>
+              )}
+              {minorActions.length > 0 && (
                 <span className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:ml-3 font-sans text-ui">
-                  {book.hasSampleChapter && <a href={mail("Sample Chapter Request")} className="link">{t.requestSample}</a>}
-                  {!isRestricted && <a href={mail("Order Inquiry")} className="link">{t.orderInquiry}</a>}
+                  {minorActions.map((a) => (
+                    <a key={`${a.kind}-${a.href}`} href={a.href} {...linkProps(a)} className="link">{actionLabel(a)}</a>
+                  ))}
                 </span>
               )}
             </div>
@@ -464,7 +485,7 @@ export default function BookDetailClient({
                 ))}
               </dl>
 
-              <h3 className="type-h3 mt-10 mb-4">{t.copyrightLicensing}</h3>
+              <h3 id="rights" className="type-h3 mt-10 mb-4 scroll-mt-28">{t.copyrightLicensing}</h3>
               <div className="border-y border-line py-5 prose-reading">
                 {isOpenAccess ? (
                   <>
@@ -480,7 +501,7 @@ export default function BookDetailClient({
                 ) : (
                   <>
                     <p className="font-medium text-ink">
-                      © {book.publicationYear} <span lang={lang}>{credit}</span>. {t.allRightsReserved}
+                      ©{isForthcoming ? "" : ` ${book.publicationYear}`} <span lang={lang}>{credit}</span>. {t.allRightsReserved}
                     </p>
                     <p>{isRestricted ? t.restrictedBody : t.defaultBody}</p>
                     <p>
