@@ -19,4 +19,8 @@ export const photoSources: PhotoSource[] = [
   { name: "ut-reading-room", source: "https://commons.wikimedia.org/wiki/File:UT_Austin_Main_Building,_Library_Reading_Room,_2025.jpg", licence: "CC0" },
   { name: "book-stack", source: "https://commons.wikimedia.org/wiki/File:Stack_of_multicolored_books_on_a_table.jpg", licence: "CC0" },
   { name: "wolf-law-library", source: "https://commons.wikimedia.org/wiki/File:Wolf_Law_Library_books.jpg", licence: "Public domain" },
+  { name: "rylands-enclave", source: "https://commons.wikimedia.org/wiki/File:The_John_Rylands_Library_Reading_Room_Enclave_(49394581623).jpg", licence: "CC0" },
+  { name: "rylands-hall", source: "https://commons.wikimedia.org/wiki/File:The_John_Rylands_Library_Reading_Room_(50048784892).jpg", licence: "CC0" },
+  { name: "picton-reading-room", source: "https://commons.wikimedia.org/wiki/File:Liverpool_Central_Library_Picton_Reading_Room_(49004383957).jpg", licence: "CC0" },
+  { name: "portugal-reading-room", source: "https://commons.wikimedia.org/wiki/File:20191128_National_Library_Portugal_Reading_Room.jpg", licence: "CC0" },
 ];

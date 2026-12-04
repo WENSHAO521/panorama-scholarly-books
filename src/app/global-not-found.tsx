@@ -31,7 +31,7 @@ export default function GlobalNotFound() {
                   <p lang="zh-Hant" className="type-h2 !text-ink-3 mt-3">找不到頁面</p>
                 </div>
                 <div className="lg:col-span-5 enter-2">
-                  <Photo name="old-books" ratio="4 / 3" priority />
+                  <Photo name="rylands-hall" ratio="4 / 3" priority />
                 </div>
               </div>
             </Container>
