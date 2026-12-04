@@ -110,6 +110,26 @@ test("mobile drawer opens, filters, closes with Escape and returns focus", async
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
 });
 
+test("drawer closes and scrolling returns when the viewport widens to desktop (Codex #22)", async () => {
+  const p = await page(800);
+  await p.goto(`${BASE}/books/`, { waitUntil: "networkidle" });
+  await p.getByRole("button", { name: /^Filter/ }).click();
+  assert.equal(await p.evaluate(() => document.body.style.overflow), "hidden");
+  await p.setViewportSize({ width: 1280, height: 900 });
+  await p.waitForTimeout(100);
+  assert.equal(await p.getByRole("dialog").count(), 0);
+  assert.notEqual(await p.evaluate(() => document.body.style.overflow), "hidden");
+});
+
+test("each search field has its own label; the compact label focuses the visible field (Codex #22)", async () => {
+  const p = await page(390);
+  await p.goto(`${BASE}/books/`, { waitUntil: "networkidle" });
+  assert.equal(await p.locator("#catalogue-search").count(), 1);
+  assert.equal(await p.locator("#catalogue-search-compact").count(), 1);
+  await p.locator('label[for="catalogue-search-compact"]').click();
+  assert.equal(await p.evaluate(() => document.activeElement?.id), "catalogue-search-compact");
+});
+
 test("language switch keeps search and filters", async () => {
   const p = await page();
   await p.goto(`${BASE}/books/?status=forthcoming&q=${encodeURIComponent("宋成文")}`, { waitUntil: "networkidle" });

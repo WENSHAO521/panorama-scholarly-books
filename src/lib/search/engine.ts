@@ -4,7 +4,7 @@
  * in memory; no search server or remote index.
  *
  * Ranking (highest first):
- *   1 ISBN / DOI exact            1000
+ *   1 ISBN / DOI exact            1000 (alone; no term matching needed)
  *   2 official title exact         500
  *   3 contributor name exact       400
  *   4 title partial                200 per term
@@ -103,7 +103,9 @@ export function scoreDocument(doc: SearchDocument, query: string): number {
   if (!q) return 0;
   let score = 0;
 
-  if (looksLikeIdentifier(query) && doc.identifiers.includes(normalizeIdentifier(query))) score += 1000;
+  // An exact ISBN/DOI match stands on its own: a DOI split into free-text
+  // terms ("10", "1234", "abc") must not be required to match elsewhere.
+  if (looksLikeIdentifier(query) && doc.identifiers.includes(normalizeIdentifier(query))) return 1000;
   if (doc.titles.includes(q)) score += 500;
   if (doc.contributorNames.includes(q) || doc.contributorAliases.includes(q)) score += 400;
 

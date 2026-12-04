@@ -353,13 +353,27 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
     };
   }, [drawerOpen]);
 
-  const searchForm = (
+  // Rendered twice (desktop sidebar, mobile header); each copy needs its own id
+  // so its label focuses the visible field.
+  // The drawer only exists below lg. If the viewport widens while it is open
+  // (a tablet rotated to landscape), close it so its scroll lock and key
+  // handler are released.
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const close = () => mq.matches && setDrawerOpen(false);
+    close();
+    mq.addEventListener("change", close);
+    return () => mq.removeEventListener("change", close);
+  }, [drawerOpen]);
+
+  const searchForm = (inputId: string) => (
     <form role="search" onSubmit={(e) => e.preventDefault()}>
-      <label htmlFor="catalogue-search" className="block meta mb-1.5">{t.searchLabel}</label>
+      <label htmlFor={inputId} className="block meta mb-1.5">{t.searchLabel}</label>
       <div className="relative">
         <MagnifyingGlass size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3 pointer-events-none" aria-hidden="true" />
         <input
-          id="catalogue-search"
+          id={inputId}
           type="search"
           value={query.q}
           onChange={(e) => commit({ ...query, q: e.target.value }, "replace")}
@@ -422,7 +436,7 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
           {/* Desktop: search and filters on the left. */}
           <aside className="hidden lg:block lg:col-span-3" aria-label={t.filtersHeading}>
             <div className="grid gap-6 pb-4">
-              {searchForm}
+              {searchForm("catalogue-search")}
               <div className="border-t border-line pt-5">
                 <FilterGroups locale={locale} query={query} toggle={toggle} idPrefix="side" />
               </div>
@@ -432,7 +446,7 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
           <div className="lg:col-span-9 min-w-0">
             {/* Mobile and tablet: compact search and a filter button. */}
             <div className="lg:hidden grid gap-3 mb-6">
-              {searchForm}
+              {searchForm("catalogue-search-compact")}
               <div>
                 <button
                   ref={openerRef}

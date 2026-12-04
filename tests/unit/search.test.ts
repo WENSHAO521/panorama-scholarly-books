@@ -201,3 +201,12 @@ test("default sort is omitted from the URL; an explicit non-default sort is kept
   assert.equal(serializeQuery(q("abc", { sort: "newest" })), "q=abc&sort=newest");
   assert.equal(serializeQuery(q("", { sort: "newest" })), "");
 });
+
+test("an exact DOI finds its book, with or without a resolver prefix (Codex #22)", () => {
+  const s = structuredClone(fixtureSet);
+  s.editions.find((e) => e.id === "fx-oa-ed1")!.doi = "10.1234/ABC";
+  const d = buildSearchDocuments(s);
+  for (const q of ["10.1234/ABC", "10.1234/abc", "https://doi.org/10.1234/ABC", "doi:10.1234/ABC"]) {
+    assert.deepEqual(search(d, q).map((h) => h.slug), ["fx-oa"], q);
+  }
+});
