@@ -87,7 +87,8 @@ export default function Footer() {
       <div className="site-container pt-14 pb-10 lg:pt-20">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 gap-x-8 gap-y-12">
           <div className="col-span-2 md:col-span-4 lg:col-span-4">
-            <p className="font-serif text-h4 leading-tight">Panorama Scholarly Books</p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/books-logo-light-trimmed.svg" alt="Panorama Scholarly Books" width={250} height={300} className="block w-[160px] h-auto -ml-4" />
             <p className="font-serif text-body text-on-footer-2 leading-relaxed max-w-[34ch] mt-3">{t.statement}</p>
             <dl className="mt-8 space-y-4 font-sans text-ui">
               <div>
