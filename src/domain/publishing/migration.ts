@@ -76,6 +76,13 @@ function legacyToc(nodes: TocNode[] | undefined, bookLanguage: string) {
   };
 }
 
+/** Bare DOI ("10.x/Y"), whatever resolver prefix it was entered with.
+    Case is kept as registered (DOIs are case-insensitive, but the official
+    form is shown as entered). */
+function normalizeOptionalDoi(doi: string | undefined): string | undefined {
+  return doi ? doi.trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i, "") : undefined;
+}
+
 function pickText(t: LocalizedText | undefined) {
   return { en: t?.en, zhHant: t?.["zh-Hant"], zhHans: t?.["zh-Hans"] };
 }
@@ -129,10 +136,10 @@ export function toLegacyBooks(set: PublicationSet): Book[] {
             isEdited,
             publisher: edition.publisher,
             placeOfPublication: edition.placeOfPublication ?? "",
-            publicationYear: editionYear(edition) ?? 0,
+            publicationYear: editionYear(edition),
             isbn: print?.isbn ?? "",
             eisbn: digital?.isbn,
-            doi: edition.doi ?? products.find((p) => p.doi)?.doi,
+            doi: normalizeOptionalDoi(edition.doi ?? products.find((p) => p.doi)?.doi),
             language: LEGACY_LANGUAGE[edition.language] ?? edition.language,
             pages: volume.pages,
             format: formats,
@@ -149,7 +156,9 @@ export function toLegacyBooks(set: PublicationSet): Book[] {
             coverImage: volume.coverImage,
             coverSize: volume.coverSize,
             citationEligible: edition.citationEligible,
-            license: (print ?? products[0])?.license ?? "All Rights Reserved",
+            // An open-access product's licence governs the downloadable text,
+            // so it wins over a print product's all-rights-reserved notice.
+            license: (products.find((p) => p.accessModel === "open-access" && p.license) ?? print ?? products[0])?.license ?? "All Rights Reserved",
             pdfUrl: download("pdf"),
             epubUrl: download("epub"),
           }),

@@ -26,7 +26,7 @@ export default function BookCard({ book, locale }: { book: Book; locale: Locale 
       </div>
       <div className="pt-4">
         <p className="meta">
-          {bookTypeLabel(book.bookType, locale)} · {book.publicationYear}
+          {bookTypeLabel(book.bookType, locale)}{book.publicationYear ? ` · ${book.publicationYear}` : ""}
         </p>
         <h3 className="font-serif font-semibold text-lead leading-snug text-ink mt-1.5 group-hover:text-brand group-hover:underline underline-offset-4 decoration-1 decoration-line-strong" lang={lang}>
           {book.title}
@@ -79,7 +79,7 @@ export function BookEntry({
         )}
         <p className="font-sans text-ui text-ink-2 mt-3">
           <span lang={lang}>{bookCredit(book)}</span>
-          <span className="text-ink-3"> · {book.publicationYear}</span>
+          {book.publicationYear && <span className="text-ink-3"> · {book.publicationYear}</span>}
         </p>
       </div>
       <div className="col-span-2 lg:col-span-8 lg:col-start-5 min-w-0">

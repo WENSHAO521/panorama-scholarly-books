@@ -39,7 +39,9 @@ export interface Book {
   isEdited: boolean;
   publisher: string;
   placeOfPublication: string;
-  publicationYear: number;
+  /** Actual year once published, else the announced year. Absent when no
+      year has been announced; never a placeholder. */
+  publicationYear?: number;
   /** Empty until an ISBN is assigned (forthcoming titles); hidden when empty. */
   isbn: string;
   eisbn?: string;
@@ -94,7 +96,7 @@ export function isPublicRecord(book: Book): boolean {
 // Published first, then newest, then by title.
 export const catalogue: Book[] = books.filter(isPublicRecord).sort((a, b) => {
   if (a.status !== b.status) return a.status === "Published" ? -1 : 1;
-  return b.publicationYear - a.publicationYear || a.title.localeCompare(b.title);
+  return (b.publicationYear ?? 0) - (a.publicationYear ?? 0) || a.title.localeCompare(b.title);
 });
 
 export function getBookBySlug(slug: string): Book | undefined {
