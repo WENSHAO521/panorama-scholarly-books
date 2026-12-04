@@ -11,6 +11,7 @@
 /book-series/
 /books/
 /books/chan-buddhism-sinicization-collected-essays-cn/
+/books/china-development-strategy-policy-practice-cn/
 /books/china-development-strategy-policy-practice-vol1-cn/
 /books/china-development-strategy-policy-practice-vol2-cn/
 /books/weight-of-institutions/
@@ -38,6 +39,7 @@
 /zh-hans/book-series/
 /zh-hans/books/
 /zh-hans/books/chan-buddhism-sinicization-collected-essays-cn/
+/zh-hans/books/china-development-strategy-policy-practice-cn/
 /zh-hans/books/china-development-strategy-policy-practice-vol1-cn/
 /zh-hans/books/china-development-strategy-policy-practice-vol2-cn/
 /zh-hans/books/weight-of-institutions/
@@ -65,6 +67,7 @@
 /zh-hant/book-series/
 /zh-hant/books/
 /zh-hant/books/chan-buddhism-sinicization-collected-essays-cn/
+/zh-hant/books/china-development-strategy-policy-practice-cn/
 /zh-hant/books/china-development-strategy-policy-practice-vol1-cn/
 /zh-hant/books/china-development-strategy-policy-practice-vol2-cn/
 /zh-hant/books/weight-of-institutions/

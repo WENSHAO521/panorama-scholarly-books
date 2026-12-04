@@ -8,8 +8,8 @@
  * AND'ed. URL parameters are validated: unknown values are dropped, never
  * thrown on.
  */
-import type { Availability, BookTypeId, ProductFormat, PublicationSet } from "@/domain/publishing/types";
-import { getEditions, getVolumes, getVolumeProducts, editionYear } from "@/domain/publishing/selectors";
+import type { Availability, BookProduct, BookTypeId, ProductFormat, PublicationSet } from "@/domain/publishing/types";
+import { getEditions, getVolumes, getVolumeProducts, getSetProducts, getPrimaryEdition, editionYear } from "@/domain/publishing/selectors";
 import type { SearchDocument } from "@/lib/search/engine";
 import { search } from "@/lib/search/engine";
 
@@ -18,7 +18,10 @@ export type ViewMode = "grid" | "list";
 export type StatusId = "published" | "forthcoming";
 
 export interface CatalogueEntry {
+  /** Page the entry links to: a volume page, or a multi-volume work's set page. */
   slug: string;
+  /** Pages whose search documents count for this entry (its volumes). */
+  memberSlugs: string[];
   workId: string;
   title: string;
   status: StatusId;
@@ -71,29 +74,44 @@ export function effectiveSort(query: CatalogueQuery): SortKey {
 
 // ─── Entries ────────────────────────────────────────────────────────────────
 
-/** One entry per public book page, derived from the publication model. */
+/**
+ * One entry per work as readers browse it: a single-volume book is its page;
+ * a multi-volume work (primary edition) is one entry for its set page, whose
+ * values are the union of its volumes'. Other editions of a work keep one
+ * entry per volume page.
+ */
 export function buildEntries(set: PublicationSet): CatalogueEntry[] {
   const out: CatalogueEntry[] = [];
   for (const work of set.works) {
     if (work.visibility !== "public") continue;
+    const primary = getPrimaryEdition(set, work.id);
     for (const edition of getEditions(set, work.id)) {
       if (edition.publicationStatus === "withdrawn") continue;
-      for (const volume of getVolumes(set, edition.id)) {
-        const products = getVolumeProducts(set, volume.id);
-        out.push({
-          slug: volume.slug,
-          workId: work.id,
-          title: volume.title ?? work.title,
-          status: edition.publicationStatus === "published" ? "published" : "forthcoming",
-          year: editionYear(edition),
-          subjectIds: work.subjectIds,
-          language: edition.language,
-          bookType: work.bookType,
-          seriesId: work.seriesId,
-          formats: Array.from(new Set(products.map((p) => p.format))),
-          openAccess: products.some((p) => p.accessModel === "open-access"),
-          availability: Array.from(new Set(products.map((p) => p.availability))),
-        });
+      const volumes = getVolumes(set, edition.id);
+      const base = {
+        workId: work.id,
+        status: (edition.publicationStatus === "published" ? "published" : "forthcoming") as StatusId,
+        year: editionYear(edition),
+        subjectIds: work.subjectIds,
+        language: edition.language,
+        bookType: work.bookType,
+        seriesId: work.seriesId,
+      };
+      const entry = (slug: string, title: string, memberSlugs: string[], products: BookProduct[]): CatalogueEntry => ({
+        ...base,
+        slug,
+        memberSlugs,
+        title,
+        formats: Array.from(new Set(products.map((p) => p.format))),
+        openAccess: products.some((p) => p.accessModel === "open-access"),
+        availability: Array.from(new Set(products.map((p) => p.availability))),
+      });
+      const grouped = volumes.length > 1 && edition.id === primary?.id && !volumes.some((v) => v.slug === work.slug);
+      if (grouped) {
+        const products = [...getSetProducts(set, edition.id), ...volumes.flatMap((v) => getVolumeProducts(set, v.id))];
+        out.push(entry(work.slug, work.title, volumes.map((v) => v.slug), products));
+      } else {
+        for (const v of volumes) out.push(entry(v.slug, v.title ?? work.title, [v.slug], getVolumeProducts(set, v.id)));
       }
     }
   }
@@ -160,8 +178,14 @@ export function runQuery(
   const scores = new Map<string, number>();
   let list = filtered;
   if (q) {
-    const allowed = new Set(filtered.map((e) => e.slug));
-    for (const hit of search(docs.filter((d) => allowed.has(d.slug)), q)) scores.set(hit.slug, hit.score);
+    // An entry scores as its best-matching page (e.g. a set entry matches
+    // the ISBN of one of its volumes).
+    const owner = new Map<string, string>();
+    for (const e of filtered) for (const m of [e.slug, ...e.memberSlugs]) owner.set(m, e.slug);
+    for (const hit of search(docs.filter((d) => owner.has(d.slug)), q)) {
+      const slug = owner.get(hit.slug)!;
+      scores.set(slug, Math.max(scores.get(slug) ?? 0, hit.score));
+    }
     list = filtered.filter((e) => scores.has(e.slug));
   }
   const byTitle = (a: CatalogueEntry, b: CatalogueEntry) => a.title.localeCompare(b.title, locale) || a.slug.localeCompare(b.slug);

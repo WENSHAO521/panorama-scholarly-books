@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { ListBullets, MagnifyingGlass, SlidersHorizontal, SquaresFour, X } from "@phosphor-icons/react/dist/ssr";
-import { catalogue, type Book } from "@/data/books";
+import { bookPages, type Book } from "@/data/books";
+import { AVAILABILITY_LABELS, FORMAT_LABELS } from "@/lib/publicationLabels";
 import BookCard, { BookEntry } from "@/components/BookCard";
 import Container from "@/components/Container";
 import PageHeader from "@/components/PageHeader";
@@ -144,22 +145,9 @@ const valueLabels: Partial<Record<FilterKey, Record<string, L>>> = {
     "zh-Hans": { en: "Chinese (Simplified)", "zh-Hant": "簡體中文", "zh-Hans": "简体中文" },
     "zh-Hant": { en: "Chinese (Traditional)", "zh-Hant": "繁體中文", "zh-Hans": "繁体中文" },
   },
-  format: {
-    hardcover: { en: "Hardcover", "zh-Hant": "精裝", "zh-Hans": "精装" },
-    paperback: { en: "Paperback", "zh-Hant": "平裝", "zh-Hans": "平装" },
-    pdf: { en: "PDF", "zh-Hant": "PDF", "zh-Hans": "PDF" },
-    epub: { en: "EPUB", "zh-Hant": "EPUB", "zh-Hans": "EPUB" },
-    other: { en: "Other", "zh-Hant": "其他", "zh-Hans": "其他" },
-  },
+  format: FORMAT_LABELS,
   access: { open: { en: "Open access", "zh-Hant": "開放獲取", "zh-Hans": "开放获取" } },
-  availability: {
-    available: { en: "Available", "zh-Hant": "可訂購", "zh-Hans": "可订购" },
-    preorder: { en: "Pre-order", "zh-Hant": "可預訂", "zh-Hans": "可预订" },
-    "out-of-stock": { en: "Out of stock", "zh-Hant": "暫時缺貨", "zh-Hans": "暂时缺货" },
-    "not-for-sale": { en: "Not for sale", "zh-Hant": "非賣品", "zh-Hans": "非卖品" },
-    discontinued: { en: "Discontinued", "zh-Hant": "已停止發行", "zh-Hans": "已停止发行" },
-    "inquiry-only": { en: "By enquiry", "zh-Hant": "諮詢訂購", "zh-Hans": "咨询订购" },
-  },
+  availability: AVAILABILITY_LABELS,
 };
 
 const LEGACY_TYPE_KEY: Record<string, string> = {
@@ -187,7 +175,7 @@ const DIMENSIONS: FilterKey[] = ["status", "subject", "type", "lang", "year", "s
 const HIDDEN_VALUES: Partial<Record<FilterKey, string[]>> = { availability: ["not-released"] };
 
 const VIEW_KEY = "psb.catalogue.view";
-const bySlug = new Map<string, Book>(catalogue.map((b) => [b.slug, b]));
+const bySlug = new Map<string, Book>(bookPages.map((b) => [b.slug, b]));
 const defaultView = (): ViewMode => (catalogueEntries.length <= 12 ? "list" : "grid");
 
 function readStoredView(): ViewMode | undefined {

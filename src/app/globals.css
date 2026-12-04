@@ -713,3 +713,35 @@ html[lang="zh-Hant"] {
 /* Same rule for serif titles set with the font-semibold utility (book cards,
    lists); unlayered so it wins over the utility. */
 .font-serif.font-semibold:lang(zh) { font-weight: 500; }
+
+/* ── Book page overview (P1-06) ─────────────────────────────────────────
+   Phone: title, cover, editions & access, then the facts.
+   Tablet: two zones (cover and access | title and facts).
+   Desktop: cover 3 · bibliographic overview 6 · editions & access 3. */
+.book-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "cover" "access" "facts";
+  row-gap: 2.5rem;
+}
+.book-overview > .bo-head { grid-area: head; }
+.book-overview > .bo-cover { grid-area: cover; width: min(100%, 320px); justify-self: center; }
+.book-overview > .bo-access { grid-area: access; }
+.book-overview > .bo-facts { grid-area: facts; }
+@media (min-width: 768px) {
+  .book-overview {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: "cover head" "cover facts" "access facts";
+    grid-template-rows: auto auto 1fr;
+    column-gap: 2.5rem;
+  }
+  .book-overview > .bo-cover { width: 100%; justify-self: stretch; }
+}
+@media (min-width: 1024px) {
+  .book-overview {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+    grid-template-areas: "cover head access" "cover facts access";
+    grid-template-rows: auto 1fr;
+    column-gap: 3rem;
+  }
+}

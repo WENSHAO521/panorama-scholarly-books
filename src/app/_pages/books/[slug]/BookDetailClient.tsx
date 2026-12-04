@@ -3,16 +3,19 @@
 import Link from "next/link";
 import Container from "@/components/Container";
 import BookCover from "@/components/BookCover";
-import BookCard from "@/components/BookCard";
+import BookCard, { volumeCountLabel } from "@/components/BookCard";
+import CoverSwitcher from "@/components/CoverSwitcher";
+import TableOfContents from "@/components/TableOfContents";
 import CiteBlock from "@/components/CiteBlock";
 import Monogram from "@/components/Monogram";
 import { ArrowLeft, ArrowSquareOut, DownloadSimple, EnvelopeSimple, Quotes } from "@phosphor-icons/react/dist/ssr";
 import type { Book } from "@/data/books";
-import { slugifyName, bookLangTag, getRelatedBooks, nameRomanizations } from "@/data/books";
-import { pickLocale, pickLocaleList, localeHref, type Locale } from "@/lib/locale";
+import { slugifyName, bookLangTag, getBookBySlug, getRelatedBooks, getSetVolumes, nameRomanizations } from "@/data/books";
+import { pickLocale, localeHref, type Locale } from "@/lib/locale";
+import { availabilityName, formatName } from "@/lib/publicationLabels";
 import { bookTypeLabel, statusLabel, metadataFieldLabel, commonLabel, licenseLabel, subjectLabel } from "@/lib/i18nLabels";
 import { apaCitation, bibtexCitation, psgCitation } from "@/lib/citation";
-import { getBookPageModel } from "@/lib/catalogue";
+import { getBookPageModel, getVolumeNav } from "@/lib/catalogue";
 import type { ActionKind, PublicationAction } from "@/domain/publishing/availability";
 
 const formatLabels: Record<string, { zhHant: string; zhHans: string }> = {
@@ -42,6 +45,16 @@ function languageLabel(key: string, locale: Locale) {
 
 const copy = {
   en: {
+    overview: "Overview",
+    editionsAccess: "Editions & access",
+    edition: "Edition",
+    volumesHeading: "Volumes",
+    completeSet: "Complete set",
+    volumeSwitch: "Choose a volume",
+    coverSwitch: "Show the cover of",
+    viewVolume: "View this volume",
+    rightsPermissions: "Rights & permissions",
+    coverOf: "Cover of ",
     books: "Books",
     breadcrumb: "Breadcrumb",
     onThisPage: "On this page",
@@ -91,11 +104,21 @@ const copy = {
     copyrightPolicy: "Copyright and licensing policy",
   },
   "zh-Hant": {
+    overview: "內容簡介",
+    editionsAccess: "版次與取得方式",
+    edition: "版次",
+    volumesHeading: "分冊",
+    completeSet: "整套",
+    volumeSwitch: "選擇分冊",
+    coverSwitch: "顯示封面",
+    viewVolume: "查看本冊",
+    rightsPermissions: "版權與授權",
+    coverOf: "",
     books: "書目",
     breadcrumb: "導覽路徑",
     onThisPage: "本頁內容",
     description: "內容簡介",
-    publicationDetails: "出版資料",
+    publicationDetails: "出版資訊",
     citeThisBook: "引用本書",
     related: "相關出版品",
     accessHeading: "版本與取得方式",
@@ -140,6 +163,16 @@ const copy = {
     copyrightPolicy: "版權與授權政策",
   },
   "zh-Hans": {
+    overview: "内容简介",
+    editionsAccess: "版次与获取方式",
+    edition: "版次",
+    volumesHeading: "分册",
+    completeSet: "整套",
+    volumeSwitch: "选择分册",
+    coverSwitch: "显示封面",
+    viewVolume: "查看本册",
+    rightsPermissions: "版权与授权",
+    coverOf: "",
     books: "书目",
     breadcrumb: "导航路径",
     onThisPage: "本页内容",
@@ -197,15 +230,38 @@ function firstSentences(text: string, max = 280): string {
   return end > 80 ? text.slice(0, end + 1) : `${cut.trimEnd()}…`;
 }
 
-const sections = ["description", "contents", "contributors", "details", "cite", "related"] as const;
+const sections = ["description", "volumes", "contents", "contributors", "details", "rights", "cite", "related"] as const;
 type SectionId = (typeof sections)[number];
 
 const FORMAT_KEY: Record<string, string> = { pdf: "PDF eBook", epub: "EPUB", hardcover: "Hardcover", paperback: "Paperback", other: "Other" };
+
+function SectionHeading({ id, children }: { id: string; children: React.ReactNode }) {
+  return <h2 id={`h-${id}`} className="type-h3 mb-6 border-t border-ink pt-5">{children}</h2>;
+}
+
+/** Label/value list used for facts in the overview and per volume. */
+function Facts({ items, className = "" }: { items: [string, React.ReactNode][]; className?: string }) {
+  if (items.length === 0) return null;
+  return (
+    <dl className={`grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5 ${className}`}>
+      {items.map(([label, value]) => (
+        <div key={label} className="min-w-0">
+          <dt className="meta">{label}</dt>
+          <dd className="font-sans text-ui text-ink mt-0.5 break-words">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 export default function BookDetailClient({ book, locale }: { book: Book; locale: Locale }) {
   const t = copy[locale];
   const model = getBookPageModel(book.slug);
   const actions = model?.actions;
+  const nav = getVolumeNav(book.slug);
+  const isSet = !!book.volumeSlugs?.length;
+  const setVolumes = isSet ? getSetVolumes(book) : [];
+  const setBook = nav?.setSlug && !isSet ? getBookBySlug(nav.setSlug) : undefined;
   const isForthcoming = book.status === "Forthcoming";
   const credit = book.isEdited
     ? book.editors.join(", ") + (book.editors.length === 1 ? " (Ed.)" : " (Eds.)")
@@ -234,34 +290,50 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
   const minorActions = actions?.secondary.filter((a) => a.kind !== "cite" && a.kind !== "rights") ?? [];
   const lang = bookLangTag(book);
   const abstract = pickLocale(book.abstract, book.abstractZh, book.abstractZhHans, locale);
-  const toc = pickLocaleList(book.tableOfContents, book.tableOfContentsZh, book.tableOfContentsZhHans, locale);
+  const toc = model?.volume?.tableOfContents ?? [];
+  const bookLanguage = model?.edition.language ?? lang;
   const related = getRelatedBooks(book);
   const isRestricted = book.license === "Restricted — Not for Sale";
   const isOpenAccess = book.license === "CC BY-NC-ND 4.0";
+  const volumeLabel = (v: { volumeLabel?: Partial<Record<Locale, string>>; volumeNumber?: number }) =>
+    v.volumeLabel?.[locale] ?? v.volumeLabel?.en ?? `${v.volumeNumber ?? ""}`;
+  const editionLabel = model?.edition.editionLabel?.[locale];
+  const joiner = locale === "en" ? " · " : "、";
 
   const sectionLabel: Record<SectionId, string> = {
-    description: t.description,
+    description: t.overview,
+    volumes: t.volumesHeading,
     contents: t.tableOfContents,
     contributors: book.isEdited ? t.aboutEditors : t.aboutAuthor,
     details: t.publicationDetails,
+    rights: t.rightsPermissions,
     cite: t.citeThisBook,
     related: t.related,
   };
   // A short abstract is already shown in full in the overview; repeating it
   // as a section adds nothing.
   const longAbstract = abstract.length > 280;
-  const visibleSections = sections.filter(
-    (id) => (id !== "description" || longAbstract) && (id !== "contents" || toc.length > 0) && (id !== "contributors" || book.authorBio.length > 0) && (id !== "related" || related.length > 0)
-  );
+  const show: Record<SectionId, boolean> = {
+    description: longAbstract,
+    volumes: isSet && setVolumes.length > 0,
+    contents: toc.length > 0,
+    contributors: book.authorBio.length > 0,
+    details: true,
+    rights: true,
+    cite: true,
+    related: related.length > 0,
+  };
+  const visibleSections = sections.filter((id) => show[id]);
 
   const keyFacts: [string, React.ReactNode][] = [
-    ...(book.publicationYear ? [[book.status === "Forthcoming" ? t.expected : t.published, `${book.publicationYear}`] as [string, React.ReactNode]] : []),
+    ...(book.publicationYear ? [[isForthcoming ? t.expected : t.published, `${book.publicationYear}`] as [string, React.ReactNode]] : []),
     ...(book.isbn ? [[metadataFieldLabel("ISBN", locale), <span key="isbn" className="tabular-nums">{book.isbn}</span>] as [string, React.ReactNode]] : []),
     ...(book.eisbn ? [[metadataFieldLabel("eISBN", locale), <span key="eisbn" className="tabular-nums">{book.eisbn}</span>] as [string, React.ReactNode]] : []),
     ...(book.doi
       ? [[metadataFieldLabel("DOI", locale), <a key="doi" href={`https://doi.org/${book.doi}`} className="link break-all">{book.doi}</a>] as [string, React.ReactNode]]
       : []),
     ...(book.pages ? [[metadataFieldLabel("Pages", locale), `${book.pages}`] as [string, React.ReactNode]] : []),
+    ...(isSet ? [[t.volumesHeading, volumeCountLabel(setVolumes.length, locale)] as [string, React.ReactNode]] : []),
     [metadataFieldLabel("Language", locale), languageLabel(book.language, locale)],
   ];
 
@@ -269,11 +341,12 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
     [metadataFieldLabel("Publisher", locale), book.publisher],
     [metadataFieldLabel("Place of Publication", locale), book.placeOfPublication === "Hong Kong" && locale !== "en" ? "香港" : book.placeOfPublication],
     ...(book.publicationYear ? [[metadataFieldLabel("Year", locale), `${book.publicationYear}`] as [string, React.ReactNode]] : []),
+    ...(editionLabel ? [[t.edition, editionLabel] as [string, React.ReactNode]] : []),
     ...keyFacts.slice(book.publicationYear ? 1 : 0),
     [metadataFieldLabel("Format", locale), book.format.map((f) => formatLabel(f, locale)).join(", ")],
     [metadataFieldLabel("Type", locale), bookTypeLabel(book.bookType, locale)],
     [metadataFieldLabel("Status", locale), statusLabel(book.status, locale)],
-    [metadataFieldLabel("Subject Area", locale), book.subjectArea.map((x) => subjectLabel(x, locale)).join(locale === "en" ? " · " : "、")],
+    [metadataFieldLabel("Subject Area", locale), book.subjectArea.map((x) => subjectLabel(x, locale)).join(joiner)],
   ];
 
   const contributorNames = (book.isEdited ? book.editors : book.authors).map((name) => ({
@@ -281,53 +354,57 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
     latin: locale === "en" ? nameRomanizations[name] : undefined,
   }));
 
+  // Formats of this page's products, with their real availability.
+  const productRows = (model?.products ?? []).map((p) => ({
+    id: p.id,
+    format: formatName(p.format, locale),
+    availability: availabilityName(p.availability, locale),
+    price: p.price ? new Intl.NumberFormat(locale === "en" ? "en" : locale, { style: "currency", currency: p.price.currency }).format(p.price.amount) : undefined,
+  }));
+
+  const statusNote = isForthcoming ? t.forthcomingNote : isRestricted ? t.restrictedAccess : isOpenAccess ? t.openAccessNote : t.rightsNote;
+  const coverAlt = `${t.coverOf}${book.title}`;
+
   return (
     <>
       {/* Breadcrumb */}
       <Container>
         <nav aria-label={t.breadcrumb} className="pt-6 lg:pt-8">
           <ol className="flex items-center gap-2 font-sans text-meta text-ink-3 min-w-0">
-            <li>
+            <li className="shrink-0">
               <Link href={localeHref("/books", locale)} className="inline-flex items-center gap-1.5 hover:text-seal hover:underline underline-offset-4">
                 <ArrowLeft size={14} aria-hidden="true" />
                 {t.books}
               </Link>
             </li>
+            {setBook && (
+              <>
+                <li aria-hidden="true">/</li>
+                <li className="min-w-0 truncate">
+                  <Link href={localeHref(`/books/${setBook.slug}`, locale)} className="hover:text-seal hover:underline underline-offset-4" lang={lang}>{setBook.title}</Link>
+                </li>
+              </>
+            )}
             <li aria-hidden="true">/</li>
-            <li className="truncate text-ink-2" aria-current="page" lang={lang}>{book.title}</li>
+            <li className="min-w-0 truncate text-ink-2" aria-current="page" lang={lang}>
+              {setBook && model?.volume ? volumeLabel(model.volume) : book.title}
+            </li>
           </ol>
         </nav>
       </Container>
 
-      {/* ── Overview ─────────────────────────────────────────────────── */}
+      {/* ── Overview: cover · bibliographic overview · editions & access ── */}
       <Container>
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 lg:gap-x-12 gap-y-10 pt-8 pb-16 lg:pt-12 lg:pb-24 border-b border-line">
-          <div className="md:col-span-5 lg:col-span-4">
-            <div className="bg-stone px-[12%] py-[12%]">
-              <BookCover book={book} alt={`${locale === "en" ? "Cover of" : ""} ${book.title}`.trim()} eager />
-            </div>
-
-            {/* Formats & access — reflects the book's real licence. */}
-            <div className="mt-8 border-t border-line pt-5">
-              <h2 className="eyebrow !text-ink-2 mb-3">{t.accessHeading}</h2>
-              <p className="font-sans text-ui text-ink mb-2">
-                {book.format.map((f) => formatLabel(f, locale)).join(locale === "en" ? " · " : "、")}
-              </p>
-              <p className="meta">
-                {isForthcoming ? t.forthcomingNote : isRestricted ? t.restrictedAccess : isOpenAccess ? t.openAccessNote : t.rightsNote}
-              </p>
-            </div>
-          </div>
-
-          <div className="md:col-span-7 lg:col-span-7 lg:col-start-6">
+        <div className="book-overview pt-8 pb-16 lg:pt-12 lg:pb-24 border-b border-line">
+          <div className="bo-head min-w-0">
             <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
               <p className="eyebrow">{bookTypeLabel(book.bookType, locale)}</p>
-              {book.status === "Forthcoming" && <span className="eyebrow">· {t.forthcoming}</span>}
+              {isForthcoming && <span className="eyebrow">· {t.forthcoming}</span>}
               {isOpenAccess && <span className="eyebrow">· {licenseLabel("Open Access", locale)}</span>}
               {isRestricted && <span className="eyebrow">· {licenseLabel("Not for Sale", locale)}</span>}
             </div>
 
-            <h1 className="type-h1 mt-4" lang={lang}>{book.title}</h1>
+            <h1 className="type-h1 mt-4 break-words" lang={lang}>{book.title}</h1>
             {book.subtitle && (
               <p className="font-serif text-[clamp(0.9375rem,0.9rem+0.2vw,1.125rem)] leading-snug text-ink-2 mt-3" lang={lang}>
                 {book.subtitle}
@@ -354,47 +431,119 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
 
             <p className="meta mt-2">
               <span className="sr-only">{metadataFieldLabel("Subject Area", locale)}: </span>
-              {book.subjectArea.map((x) => subjectLabel(x, locale)).join(locale === "en" ? " · " : "、")}
+              {book.subjectArea.map((x) => subjectLabel(x, locale)).join(joiner)}
             </p>
+          </div>
 
-            <p className="lede mt-8 max-w-[60ch]" lang={locale === "en" ? "en" : undefined}>
-              {firstSentences(abstract)}
-            </p>
-            {longAbstract && (
-              <a href="#description" className="link-arrow mt-3">
-                {t.readMore} <span aria-hidden="true">↓</span>
-              </a>
+          <div className="bo-cover">
+            {isSet && setVolumes.length > 1 ? (
+              <CoverSwitcher
+                volumes={setVolumes}
+                labels={(nav?.volumes ?? []).map(volumeLabel)}
+                groupLabel={t.coverSwitch}
+                altPrefix={t.coverOf}
+              />
+            ) : (
+              <div className="bg-stone px-[12%] py-[12%]">
+                <BookCover book={book} alt={coverAlt} eager />
+              </div>
+            )}
+          </div>
+
+          <aside className="bo-access min-w-0" aria-labelledby="h-access">
+            <h2 id="h-access" className="eyebrow !text-ink-2 mb-4 border-t border-line pt-5">{t.editionsAccess}</h2>
+
+            {editionLabel && <p className="font-sans text-ui text-ink mb-4">{editionLabel}</p>}
+
+            {nav && (
+              <nav aria-label={t.volumeSwitch} className="mb-5">
+                <ul className="flex flex-wrap gap-2">
+                  {nav.setSlug && (
+                    <li>
+                      <Link
+                        href={localeHref(`/books/${nav.setSlug}`, locale)}
+                        aria-current={isSet ? "page" : undefined}
+                        className={`inline-flex items-center min-h-[36px] px-3 font-sans text-meta border rounded-sm ${isSet ? "border-ink bg-ink text-paper" : "border-line text-ink-2 hover:border-ink hover:text-ink"}`}
+                      >
+                        {t.completeSet}
+                      </Link>
+                    </li>
+                  )}
+                  {nav.volumes.map((v) => {
+                    const current = v.id === nav.currentId;
+                    return (
+                      <li key={v.id}>
+                        <Link
+                          href={localeHref(`/books/${v.slug}`, locale)}
+                          aria-current={current ? "page" : undefined}
+                          className={`inline-flex items-center min-h-[36px] px-3 font-sans text-meta border rounded-sm ${current ? "border-ink bg-ink text-paper" : "border-line text-ink-2 hover:border-ink hover:text-ink"}`}
+                        >
+                          {volumeLabel(v)}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
             )}
 
-            <dl className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5 mt-10 pt-6 border-t border-line">
-              {keyFacts.map(([label, value]) => (
-                <div key={label} className="min-w-0">
-                  <dt className="meta">{label}</dt>
-                  <dd className="font-sans text-ui text-ink mt-0.5 break-words">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            {productRows.length > 0 ? (
+              <ul className="border-t border-line-soft mb-4">
+                {productRows.map((r) => (
+                  <li key={r.id} className="flex flex-wrap items-baseline justify-between gap-x-3 py-2 border-b border-line-soft font-sans text-ui">
+                    <span className="text-ink">{r.format}</span>
+                    <span className="text-ink-3 text-meta">
+                      {r.availability}
+                      {r.price && <> · <span className="tabular-nums">{r.price}</span></>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="font-sans text-ui text-ink mb-2">{book.format.map((f) => formatLabel(f, locale)).join(joiner)}</p>
+            )}
+            <p className="meta">{statusNote}</p>
 
             {/* Every action comes from the Publication Action Resolver. */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mt-10">
+            <div className="flex flex-col gap-3 mt-6">
               {actions?.primary && (
-                <a href={actions.primary.href} {...linkProps(actions.primary)} className="btn btn-ink">
+                <a href={actions.primary.href} {...linkProps(actions.primary)} className="btn btn-ink w-full justify-center">
                   {actionIcon(actions.primary)} {actionLabel(actions.primary)}
                 </a>
               )}
               {citeAction && (
-                <a href={citeAction.href} className="btn btn-secondary">
+                <a href={citeAction.href} className="btn btn-secondary w-full justify-center">
                   <Quotes size={16} aria-hidden="true" /> {t.citeThisBook}
                 </a>
               )}
               {minorActions.length > 0 && (
-                <span className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:ml-3 font-sans text-ui">
+                <span className="flex flex-wrap items-center gap-x-6 gap-y-2 font-sans text-ui">
                   {minorActions.map((a) => (
                     <a key={`${a.kind}-${a.href}`} href={a.href} {...linkProps(a)} className="link">{actionLabel(a)}</a>
                   ))}
                 </span>
               )}
             </div>
+
+            <p className="meta mt-6">
+              <a href="#rights" className="link">{t.rightsPermissions}</a>
+              {" · "}
+              {isOpenAccess ? licenseLabel("CC BY-NC-ND 4.0", locale) : isRestricted ? licenseLabel("Not for Sale", locale) : licenseLabel("All Rights Reserved", locale)}
+            </p>
+          </aside>
+
+          <div className="bo-facts min-w-0">
+            {abstract && (
+              <p className="lede max-w-[60ch]" lang={locale === "en" ? "en" : undefined}>
+                {firstSentences(abstract)}
+              </p>
+            )}
+            {longAbstract && (
+              <a href="#description" className="link-arrow mt-3">
+                {t.readMore} <span aria-hidden="true">↓</span>
+              </a>
+            )}
+            <Facts items={keyFacts} className={abstract ? "mt-10 pt-6 border-t border-line" : "pt-6 border-t border-line"} />
           </div>
         </div>
       </Container>
@@ -420,41 +569,68 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
             </nav>
           </aside>
 
-          <div className="lg:col-span-8 lg:col-start-5 space-y-16 lg:space-y-20">
-{longAbstract && (
-                        <section id="description" aria-labelledby="h-description">
-              <h2 id="h-description" className="type-h3 mb-6 border-t border-ink pt-5">{t.description}</h2>
-              <div className="prose-reading">
-                <p>{abstract}</p>
-              </div>
-            </section>
-            )}
-
-            {toc.length > 0 && (
-              <section id="contents" aria-labelledby="h-contents">
-                <h2 id="h-contents" className="type-h3 mb-6 border-t border-ink pt-5">{t.tableOfContents}</h2>
-                <ol className="border-t border-line" lang={locale === "en" ? "en" : undefined}>
-                  {toc.map((entry, i) => {
-                    const isPart = /^(Part\s|第[一二三四五六七八九十]+部分)/.test(entry);
-                    return (
-                      <li
-                        key={i}
-                        className={`grid grid-cols-[2.25rem_1fr] gap-3 py-3 border-b border-line-soft ${
-                          isPart ? "pt-6 font-medium text-ink" : "text-ink-2"
-                        }`}
-                      >
-                        <span className="font-sans text-caption tabular-nums text-ink-3 pt-1">{String(i + 1).padStart(2, "0")}</span>
-                        <span className="font-serif text-body leading-snug">{entry}</span>
-                      </li>
-                    );
-                  })}
-                </ol>
+          <div className="lg:col-span-8 lg:col-start-5 space-y-16 lg:space-y-20 min-w-0">
+            {show.description && (
+              <section id="description" aria-labelledby="h-description" className="scroll-mt-28">
+                <SectionHeading id="description">{t.overview}</SectionHeading>
+                <div className="prose-reading">
+                  <p>{abstract}</p>
+                </div>
               </section>
             )}
 
-            {book.authorBio.length > 0 && (
-              <section id="contributors" aria-labelledby="h-contributors">
-                <h2 id="h-contributors" className="type-h3 mb-6 border-t border-ink pt-5">{sectionLabel.contributors}</h2>
+            {show.volumes && (
+              <section id="volumes" aria-labelledby="h-volumes" className="scroll-mt-28">
+                <SectionHeading id="volumes">{t.volumesHeading}</SectionHeading>
+                <div className="space-y-12">
+                  {setVolumes.map((v, k) => {
+                    const vm = getBookPageModel(v.slug);
+                    const vAbstract = pickLocale(v.abstract, v.abstractZh, v.abstractZhHans, locale);
+                    const vToc = vm?.volume?.tableOfContents ?? [];
+                    const vFacts: [string, React.ReactNode][] = [
+                      ...(v.isbn ? [[metadataFieldLabel("ISBN", locale), <span key="i" className="tabular-nums">{v.isbn}</span>] as [string, React.ReactNode]] : []),
+                      ...(v.eisbn ? [[metadataFieldLabel("eISBN", locale), <span key="e" className="tabular-nums">{v.eisbn}</span>] as [string, React.ReactNode]] : []),
+                      ...(v.pages ? [[metadataFieldLabel("Pages", locale), `${v.pages}`] as [string, React.ReactNode]] : []),
+                    ];
+                    const href = localeHref(`/books/${v.slug}`, locale);
+                    return (
+                      <article key={v.slug} className="grid grid-cols-[5.5rem_minmax(0,1fr)] sm:grid-cols-[8rem_minmax(0,1fr)] gap-x-5 sm:gap-x-8 gap-y-4" aria-labelledby={`vol-${k}`}>
+                        <Link href={href} tabIndex={-1} aria-hidden="true" className="block">
+                          <BookCover book={v} />
+                        </Link>
+                        <div className="min-w-0">
+                          <p className="eyebrow">{nav ? volumeLabel(nav.volumes[k]) : ""}</p>
+                          <h3 id={`vol-${k}`} className="font-serif text-lead leading-snug text-ink mt-2" lang={lang}>
+                            <Link href={href} className="hover:underline underline-offset-4 decoration-1 decoration-line-strong">{v.title}</Link>
+                          </h3>
+                          {locale === "en" && v.titleTranslation && <p className="meta mt-1">{v.titleTranslation}</p>}
+                          <Facts items={vFacts} className="mt-4" />
+                          {vAbstract && <p className="prose-reading mt-4">{vAbstract}</p>}
+                          <Link href={href} className="link-arrow mt-4">{t.viewVolume}</Link>
+                        </div>
+                        {vToc.length > 0 && (
+                          <div className="col-span-2">
+                            <h4 className="eyebrow !text-ink-2 mb-3">{t.tableOfContents}</h4>
+                            <TableOfContents nodes={vToc} locale={locale} bookLanguage={bookLanguage} />
+                          </div>
+                        )}
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+
+            {show.contents && (
+              <section id="contents" aria-labelledby="h-contents" className="scroll-mt-28">
+                <SectionHeading id="contents">{t.tableOfContents}</SectionHeading>
+                <TableOfContents nodes={toc} locale={locale} bookLanguage={bookLanguage} />
+              </section>
+            )}
+
+            {show.contributors && (
+              <section id="contributors" aria-labelledby="h-contributors" className="scroll-mt-28">
+                <SectionHeading id="contributors">{sectionLabel.contributors}</SectionHeading>
                 <div className="space-y-8">
                   {book.authorBio.map((bio) => (
                     <div key={bio.name} className="grid grid-cols-[3.5rem_1fr] gap-5">
@@ -474,8 +650,8 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
               </section>
             )}
 
-            <section id="details" aria-labelledby="h-details">
-              <h2 id="h-details" className="type-h3 mb-6 border-t border-ink pt-5">{t.publicationDetails}</h2>
+            <section id="details" aria-labelledby="h-details" className="scroll-mt-28">
+              <SectionHeading id="details">{t.publicationDetails}</SectionHeading>
               <dl className="border-t border-line">
                 {fullDetails.map(([label, value]) => (
                   <div key={label} className="grid grid-cols-1 sm:grid-cols-[13rem_1fr] gap-x-6 gap-y-0.5 py-3 border-b border-line-soft">
@@ -484,9 +660,11 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                   </div>
                 ))}
               </dl>
+            </section>
 
-              <h3 id="rights" className="type-h3 mt-10 mb-4 scroll-mt-28">{t.copyrightLicensing}</h3>
-              <div className="border-y border-line py-5 prose-reading">
+            <section id="rights" aria-labelledby="h-rights" className="scroll-mt-28">
+              <SectionHeading id="rights">{t.rightsPermissions}</SectionHeading>
+              <div className="border-b border-line pb-5 prose-reading">
                 {isOpenAccess ? (
                   <>
                     <p className="font-medium text-ink">{t.ccTitle}</p>
@@ -512,8 +690,8 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
               </div>
             </section>
 
-            <section id="cite" aria-labelledby="h-cite">
-              <h2 id="h-cite" className="type-h3 mb-6 border-t border-ink pt-5">{t.citeThisBook}</h2>
+            <section id="cite" aria-labelledby="h-cite" className="scroll-mt-28">
+              <SectionHeading id="cite">{t.citeThisBook}</SectionHeading>
               <CiteBlock
                 locale={locale}
                 formats={[
@@ -524,8 +702,8 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
               />
             </section>
 
-            {related.length > 0 && (
-              <section id="related" aria-labelledby="h-related">
+            {show.related && (
+              <section id="related" aria-labelledby="h-related" className="scroll-mt-28">
                 <h2 id="h-related" className="type-h3 mb-8 border-t border-ink pt-5">{t.related}</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10">
                   {related.map((b) => (

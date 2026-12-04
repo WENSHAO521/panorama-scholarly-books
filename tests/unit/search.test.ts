@@ -14,6 +14,7 @@ import { fixtureSet, fixtureIsbn } from "../fixtures/publications";
 const CHAN = "chan-buddhism-sinicization-collected-essays-cn";
 const V1 = "china-development-strategy-policy-practice-vol1-cn";
 const V2 = "china-development-strategy-policy-practice-vol2-cn";
+const SET = "china-development-strategy-policy-practice-cn";
 const WOI = "weight-of-institutions";
 const q = (text: string, over: Partial<CatalogueQuery> = {}): CatalogueQuery => ({ q: text, filters: emptyFilters(), ...over });
 
@@ -128,9 +129,22 @@ test("equal years fall back to a stable title order", () => {
   assert.deepEqual(a, b);
 });
 
-test("the official catalogue sorts by year with a query (search no longer bypasses sorting)", () => {
+test("the official catalogue sorts by the chosen key with a query (search no longer bypasses sorting)", () => {
   const res = runQuery(catalogueEntries, searchDocuments, q("宋成文", { sort: "title" }), "zh-Hans").map((e) => e.slug);
-  assert.deepEqual(res, [WOI, V1, V2].sort((x, y) => catalogueEntries.find((e) => e.slug === x)!.title.localeCompare(catalogueEntries.find((e) => e.slug === y)!.title, "zh-Hans")));
+  assert.deepEqual(res, [WOI, SET].sort((x, y) => catalogueEntries.find((e) => e.slug === x)!.title.localeCompare(catalogueEntries.find((e) => e.slug === y)!.title, "zh-Hans")));
+});
+
+// ─── P1-07: a multi-volume work is one catalogue entry ─────────────────────
+
+test("the two volumes are browsed as one work, and each volume ISBN still finds it", () => {
+  const set = catalogueEntries.filter((e) => e.workId === "china-development-strategy-policy-practice");
+  assert.deepEqual(set.map((e) => e.slug), [SET]);
+  assert.deepEqual(set[0].memberSlugs, [V1, V2]);
+  const entries = buildEntries(fixtureSet);
+  const docs = buildSearchDocuments(fixtureSet);
+  for (const isbn of ["979800000011", "979800000012", "979800000013", "979800000010"]) {
+    assert.deepEqual(runQuery(entries, docs, q(fixtureIsbn(isbn))).map((e) => e.slug), ["fx-set"], isbn);
+  }
 });
 
 // ─── P1-04: filters ─────────────────────────────────────────────────────────
@@ -152,7 +166,8 @@ test("format, open access, availability and year filters", () => {
   const g = emptyFilters(); g.access = ["open"];
   assert.deepEqual(applyFilters(entries, g).map((e) => e.slug), ["fx-oa"]);
   const h = emptyFilters(); h.availability = ["out-of-stock"];
-  assert.deepEqual(applyFilters(entries, h).map((e) => e.slug), ["fx-set-vol2"]);
+  // The set entry carries every volume's availability.
+  assert.deepEqual(applyFilters(entries, h).map((e) => e.slug), ["fx-set"]);
   const y = emptyFilters(); y.year = ["2019"];
   assert.deepEqual(applyFilters(entries, y).map((e) => e.slug), ["fx-editions-1st"]);
 });

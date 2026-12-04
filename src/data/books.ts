@@ -1,5 +1,5 @@
 import { publications } from "@/data/publications";
-import { toLegacyBooks } from "@/domain/publishing/migration";
+import { toLegacyBooks, toLegacySetBooks } from "@/domain/publishing/migration";
 
 ﻿export type BookType =
   | "Monograph"
@@ -76,6 +76,8 @@ export interface Book {
       visibility: a real record can be public but not (yet) citable. */
   citationEligible?: boolean;
   license: "All Rights Reserved" | "CC BY-NC-ND 4.0" | "Restricted — Not for Sale";
+  /** Set page of a multi-volume work: the slugs of its volume pages, in order. */
+  volumeSlugs?: string[];
 }
 
 /**
@@ -99,14 +101,72 @@ export const catalogue: Book[] = books.filter(isPublicRecord).sort((a, b) => {
   return (b.publicationYear ?? 0) - (a.publicationYear ?? 0) || a.title.localeCompare(b.title);
 });
 
+/** Set pages of multi-volume works (/books/{work slug}/). */
+export const setBooks: Book[] = toLegacySetBooks(publications).filter(isPublicRecord);
+
+/** Every public book page: volume pages and set pages. */
+export const bookPages: Book[] = [...catalogue, ...setBooks];
+
+/**
+ * The catalogue as readers browse it: one item per work. A multi-volume
+ * work appears once, as its set page, where its first volume would be.
+ */
+export const shelf: Book[] = (() => {
+  const setByWork = new Map(setBooks.map((b) => [b.workId, b]));
+  const seen = new Set<string>();
+  const out: Book[] = [];
+  for (const b of catalogue) {
+    const set = b.workId ? setByWork.get(b.workId) : undefined;
+    if (set && set.volumeSlugs?.includes(b.slug)) {
+      if (!seen.has(set.slug)) out.push(set);
+      seen.add(set.slug);
+    } else out.push(b);
+  }
+  return out;
+})();
+
 export function getBookBySlug(slug: string): Book | undefined {
-  return catalogue.find((b) => b.slug === slug);
+  return bookPages.find((b) => b.slug === slug);
+}
+
+/** The record a work is browsed as (its set page, or its single volume). */
+export function getShelfBook(workId: string): Book | undefined {
+  return shelf.find((b) => b.workId === workId);
+}
+
+/**
+ * The page a homepage feature points at: the configured volume, else the
+ * configured edition's set page or its first volume, else the work's shelf
+ * record. Never a record from a different edition than the one configured.
+ */
+type FeatureRef = { work: { id: string }; edition?: { id: string }; volume?: { slug: string } };
+
+/** Pure resolver over given record lists, so it can be tested on fixtures. */
+export function resolveFeatureBook(records: { sets: Book[]; volumes: Book[]; shelf: Book[] }, sel: FeatureRef): Book | undefined {
+  if (sel.volume) {
+    const slug = sel.volume.slug;
+    return records.volumes.find((b) => b.slug === slug) ?? records.sets.find((b) => b.slug === slug);
+  }
+  if (sel.edition) {
+    const id = sel.edition.id;
+    return records.sets.find((b) => b.editionId === id) ?? records.volumes.find((b) => b.editionId === id);
+  }
+  return records.shelf.find((b) => b.workId === sel.work.id);
+}
+
+export function getFeatureBook(sel: FeatureRef): Book | undefined {
+  return resolveFeatureBook({ sets: setBooks, volumes: catalogue, shelf }, sel);
+}
+
+/** Volume records of a set page, in volume order. */
+export function getSetVolumes(set: Book): Book[] {
+  return (set.volumeSlugs ?? []).map((s) => catalogue.find((b) => b.slug === s)).filter((b): b is Book => !!b);
 }
 
 export function getRelatedBooks(book: Book, limit = 3): Book[] {
   const subjects = new Set(book.subjectArea);
-  return catalogue
-    .filter((b) => b.slug !== book.slug)
+  return shelf
+    .filter((b) => b.slug !== book.slug && (!book.workId || b.workId !== book.workId))
     .map((b) => ({ b, score: b.subjectArea.filter((s) => subjects.has(s)).length + (b.bookType === book.bookType ? 0.5 : 0) }))
     .filter(({ score }) => score > 0)
     .sort((x, y) => y.score - x.score)

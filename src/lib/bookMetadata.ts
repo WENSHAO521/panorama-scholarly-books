@@ -12,8 +12,8 @@
 import type { ResolvedActions } from "@/domain/publishing/availability";
 import type { Metadata } from "next";
 import type { Book } from "@/data/books";
-import { bookLangTag } from "@/data/books";
-import { getBookPageModel } from "@/lib/catalogue";
+import { bookLangTag, getSetVolumes } from "@/data/books";
+import { getBookPageModel, getVolumeNav } from "@/lib/catalogue";
 import { pickLocale, type Locale } from "@/lib/locale";
 import { localeAlternates, SITE_URL, urlFor } from "@/lib/seo";
 
@@ -43,7 +43,7 @@ export function bookMetadata(book: Book, locale: Locale): Metadata {
 
   return {
     title: book.title,
-    description: abstract.slice(0, 160),
+    description: (abstract || book.subtitle || book.title).slice(0, 160),
     alternates: localeAlternates(`/books/${book.slug}`, locale),
     other: citable
       ? {
@@ -66,6 +66,8 @@ export function bookMetadata(book: Book, locale: Locale): Metadata {
 export function bookJsonLd(book: Book, locale: Locale): Record<string, unknown> {
   const model = getBookPageModel(book.slug);
   const published = book.status === "Published";
+  const abstract = pickLocale(book.abstract, book.abstractZh, book.abstractZhHans, locale);
+  const nav = getVolumeNav(book.slug);
   return {
     "@context": "https://schema.org",
     "@type": "Book",
@@ -80,6 +82,13 @@ export function bookJsonLd(book: Book, locale: Locale): Record<string, unknown> 
     ...(model?.volume?.pages ? { numberOfPages: model.volume.pages } : {}),
     ...(book.coverImage ? { image: book.coverImage.startsWith("/") ? `${SITE_URL}${book.coverImage}` : book.coverImage } : {}),
     url: urlFor(`/books/${book.slug}`, locale),
-    abstract: pickLocale(book.abstract, book.abstractZh, book.abstractZhHans, locale),
+    ...(abstract ? { abstract } : {}),
+    // A set and its volumes are linked both ways; each keeps its own page.
+    ...(book.volumeSlugs?.length
+      ? { hasPart: getSetVolumes(book).map((v) => ({ "@type": "Book", name: v.title, url: urlFor(`/books/${v.slug}`, locale) })) }
+      : {}),
+    ...(nav?.setSlug && nav.currentId
+      ? { isPartOf: { "@type": "Book", name: nav.setTitle, url: urlFor(`/books/${nav.setSlug}`, locale) } }
+      : {}),
   };
 }
