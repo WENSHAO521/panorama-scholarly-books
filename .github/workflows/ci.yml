@@ -26,9 +26,13 @@ jobs:
         run: npm run lint
       - name: Type check
         run: npm run typecheck
-      - name: Publication data and unit tests
+      - name: Publication data validation
+        run: npm run validate:publications
+      - name: Unit tests
         run: npm test
       - name: Production build (static export)
         run: npm run build
       - name: Permanent routes still exported
         run: npm run validate:routes
+      - name: No fixtures, drafts or unauthorised full text in the export
+        run: npm run validate:export

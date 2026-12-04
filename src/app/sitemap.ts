@@ -34,11 +34,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   );
 
-  // Sample/placeholder titles are kept off the sitemap and noindexed on their
-  // own page (see generateMetadata in books/[slug]/page.tsx) so search
-  // engines never surface their non-real authors, ISBNs, or DOIs.
+  // The public catalogue is the only source: it never holds fixtures,
+  // drafts or hidden records.
   const bookEntries: MetadataRoute.Sitemap = catalogue
-    .filter((book) => book.citationEligible)
     .flatMap((book) =>
       LOCALES.map((locale) => ({
         url: urlFor(`/books/${book.slug}`, locale),
