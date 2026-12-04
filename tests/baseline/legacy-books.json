@@ -248,5 +248,41 @@
     ],
     "citationEligible": true,
     "license": "All Rights Reserved"
+  },
+  {
+    "recordType": "production",
+    "visibility": "public",
+    "slug": "century-of-reform-modern-china-1912-2022",
+    "title": "近代中國的百年改革史（1912–2022）",
+    "subtitle": "從中華民國到中華人民共和國的百年制度變革與國家治理演進",
+    "authors": [
+      "宋成文",
+      "劉樂源"
+    ],
+    "editors": [],
+    "isEdited": false,
+    "publisher": "Panorama Scholarly Group Limited",
+    "placeOfPublication": "Hong Kong",
+    "publicationYear": 2027,
+    "isbn": "",
+    "language": "Chinese (Traditional)",
+    "format": [
+      "Paperback"
+    ],
+    "subjectArea": [],
+    "bookType": "Monograph",
+    "status": "Forthcoming",
+    "abstract": "",
+    "tableOfContents": [],
+    "authorBio": [],
+    "hasSampleChapter": false,
+    "coverTone": "light",
+    "coverImage": "https://image.panorama-sg.com/image/CHRMC_1912-2022.jpg",
+    "coverSize": [
+      2400,
+      3386
+    ],
+    "citationEligible": true,
+    "license": "All Rights Reserved"
   }
 ]

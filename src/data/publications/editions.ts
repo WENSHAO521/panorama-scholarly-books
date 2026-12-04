@@ -34,4 +34,14 @@ export const editions: BookEdition[] = [
     language: "en",
     citationEligible: true,
   },
+  {
+    id: "century-of-reform-modern-china-ed1",
+    workId: "century-of-reform-modern-china",
+    expectedPublicationYear: 2027,
+    publicationStatus: "forthcoming",
+    publisher: PUBLISHER,
+    placeOfPublication: "Hong Kong",
+    language: "zh-Hant",
+    citationEligible: true,
+  },
 ];
