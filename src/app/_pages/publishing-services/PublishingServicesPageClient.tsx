@@ -826,11 +826,11 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
             {/* Three packages read like columns of a price list: one ink rule
                 above, hairlines between, no boxes, badges or highlighted card. */}
-            <div className="grid grid-cols-1 md:grid-cols-3 border-t-[3px] border-ink">
-              {packages.map((pkg, i) => (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {packages.map((pkg) => (
                 <div
                   key={pkg.id}
-                  className={`py-8 md:px-8 flex flex-col ${pkg.featured ? "bg-stone-soft px-6 md:!px-8" : ""} ${i > 0 ? "border-t md:border-t-0 md:border-l border-line" : "md:pl-0"} ${i === packages.length - 1 ? "md:pr-0" : ""}`}
+                  className={`card p-6 lg:p-8 flex flex-col ${pkg.featured ? "!border-ink" : ""}`}
                 >
                   <p className="meta mb-4">
                     {L(pkg.label)}
@@ -870,8 +870,8 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
                     </p>
                     <ul className="flex flex-col gap-1.5">
                       {pkg.notIncluded.map((item) => (
-                        <li key={item.en} className="font-serif text-meta text-ink-3 flex gap-2">
-                          <span className="shrink-0">-</span>
+                        <li key={item.en} className="font-sans text-meta text-ink-3 flex gap-2">
+                          <span className="mt-[0.7em] h-px w-2.5 bg-line-strong shrink-0" aria-hidden="true" />
                           {L(item)}
                         </li>
                       ))}
@@ -882,7 +882,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
                     href={`mailto:books@panorama-sg.com?subject=Publishing Inquiry: ${pkg.name.en}`}
                     className="btn btn-secondary text-center"
                   >
-                    {t.inquireAbout} {L(pkg.label)}
+                    {t.inquireAbout}{locale === "en" ? " " : ""}{L(pkg.label)}
                   </a>
                 </div>
               ))}

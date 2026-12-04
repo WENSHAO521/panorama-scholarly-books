@@ -289,15 +289,15 @@ export default function ContactForm({ locale }: { locale: Locale }) {
         <h2 className="type-h2 mb-6">
           {t.selectInquiryHeading}
         </h2>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-line border border-line">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {inquiryTypes.map((item) => (
-            <li key={item.subject} className="bg-paper sm:odd:last:col-span-2">
+            <li key={item.subject} className="sm:odd:last:col-span-2">
               <a
                 href={`mailto:books@panorama-sg.com?subject=${encodeURIComponent(item.subject)}`}
-                className="group flex h-full items-center justify-between gap-4 px-5 py-4 hover:bg-stone-soft transition-colors"
+                className="card group flex h-full items-center justify-between gap-4 px-5 py-4"
               >
-                <span className="text-body text-ink font-semibold group-hover:text-brand transition-colors">{item.label[locale]}</span>
-                <span className="font-sans text-meta text-brand shrink-0">{t.sendEmail}</span>
+                <span className="text-body text-ink font-medium">{item.label[locale]}</span>
+                <span className="font-sans text-meta text-brand shrink-0"><span className="draw">{t.sendEmail}</span></span>
               </a>
             </li>
           ))}
@@ -373,7 +373,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
               required
               value={inquiryType}
               onChange={(e) => setInquiryType(e.target.value)}
-              className="text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
+              className="field field-select"
             >
               <option value="">{t.selectInquiryType}</option>
               {inquiryTypes.map((item) => (
@@ -409,7 +409,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                   <select
                     name="book_type"
                     defaultValue=""
-                    className="text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
+                    className="field field-select"
                   >
                     <option value="">{t.selectBookType}</option>
                     {bookTypeOptions.map((opt) => (
@@ -488,7 +488,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                   <select
                     name="manuscript_status"
                     defaultValue=""
-                    className="text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
+                    className="field field-select"
                   >
                     <option value="">{t.selectStatus}</option>
                     {manuscriptStatusOptions.map((opt) => (
@@ -503,7 +503,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                   <select
                     name="product_format"
                     defaultValue=""
-                    className="text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
+                    className="field field-select"
                   >
                     <option value="">{t.selectFormat}</option>
                     {productFormatOptions.map((opt) => (
@@ -521,7 +521,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                   <select
                     name="publishing_package"
                     defaultValue=""
-                    className="text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
+                    className="field field-select"
                   >
                     <option value="">{t.selectPackage}</option>
                     {publishingPackageOptions.map((opt) => (

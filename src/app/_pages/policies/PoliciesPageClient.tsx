@@ -114,17 +114,17 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
             {t.intro}
           </p>
 
-          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line">
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {policies.map((policy, i) => (
-              <li key={policy.href} className="bg-paper">
+              <li key={policy.href}>
                 <Link
                   href={localeHref(policy.href, locale)}
-                  className="group flex h-full flex-col p-6 lg:p-8 hover:bg-stone-soft transition-colors"
+                  className="card group flex h-full flex-col p-6 lg:p-8"
                 >
                   <span className="font-sans text-meta text-ink-3 tabular-nums mb-4">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <p className="font-serif text-h4 text-ink font-semibold leading-snug mb-3 group-hover:text-brand transition-colors">
+                  <p className="type-h3 mb-3">
                     {policy.title[locale]}
                   </p>
                   <p className="text-body text-ink-2 leading-relaxed mb-6">
@@ -134,7 +134,7 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
                     <span className="font-sans text-meta text-ink-3">
                       {t.updated} {policy.updated}
                     </span>
-                    <span className="font-sans text-meta text-brand">{t.readPolicy}</span>
+                    <span className="font-sans text-meta text-brand"><span className="draw">{t.readPolicy}</span></span>
                   </span>
                 </Link>
               </li>
@@ -147,7 +147,7 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
               <a href="mailto:books@panorama-sg.com?subject=Policy Inquiry" className="link">
                 books@panorama-sg.com
               </a>
-              . {t.contactSuffix}
+              {locale === "en" ? ". " : "。"}{t.contactSuffix}
             </p>
           </div>
         </div>

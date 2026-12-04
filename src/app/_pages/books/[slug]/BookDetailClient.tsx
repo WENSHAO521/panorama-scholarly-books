@@ -267,9 +267,10 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
   const setVolumes = isSet ? getSetVolumes(book) : [];
   const setBook = nav?.setSlug && !isSet ? getBookBySlug(nav.setSlug) : undefined;
   const isForthcoming = book.status === "Forthcoming";
+  const en = locale === "en";
   const credit = book.isEdited
-    ? book.editors.join(", ") + (book.editors.length === 1 ? " (Ed.)" : " (Eds.)")
-    : book.authors.join(", ");
+    ? book.editors.join(en ? ", " : "、") + (en ? (book.editors.length === 1 ? " (Ed.)" : " (Eds.)") : locale === "zh-Hans" ? "（主编）" : "（主編）")
+    : book.authors.join(en ? ", " : "、");
   const citationPSG = psgCitation(book);
   const actionLabel = (a: PublicationAction): string => {
     const labels: Record<ActionKind, string> = {
@@ -349,7 +350,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
     ...(book.publicationYear ? [[metadataFieldLabel("Year", locale), `${book.publicationYear}`] as [string, React.ReactNode]] : []),
     ...(editionLabel ? [[t.edition, editionLabel] as [string, React.ReactNode]] : []),
     ...keyFacts.slice(book.publicationYear ? 1 : 0),
-    [metadataFieldLabel("Format", locale), book.format.map((f) => formatLabel(f, locale)).join(", ")],
+    [metadataFieldLabel("Format", locale), book.format.map((f) => formatLabel(f, locale)).join(locale === "en" ? ", " : "、")],
     [metadataFieldLabel("Type", locale), bookTypeLabel(book.bookType, locale)],
     [metadataFieldLabel("Status", locale), statusLabel(book.status, locale)],
     [metadataFieldLabel("Subject Area", locale), book.subjectArea.map((x) => subjectLabel(x, locale)).join(joiner)],
@@ -392,10 +393,14 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
         <div className="book-overview pt-8 pb-16 lg:pt-12 lg:pb-24 border-b border-line">
           <div className="bo-head min-w-0">
             <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
-              <p className="eyebrow">{bookTypeLabel(book.bookType, locale)}</p>
-              {isForthcoming && <span className="eyebrow">· {t.forthcoming}</span>}
-              {isOpenAccess && <span className="eyebrow">· {licenseLabel("Open Access", locale)}</span>}
-              {isRestricted && <span className="eyebrow">· {licenseLabel("Not for Sale", locale)}</span>}
+              <p className="kicker">
+                {[
+                  bookTypeLabel(book.bookType, locale),
+                  isForthcoming ? t.forthcoming : null,
+                  isOpenAccess ? licenseLabel("Open Access", locale) : null,
+                  isRestricted ? licenseLabel("Not for Sale", locale) : null,
+                ].filter(Boolean).join(" · ")}
+              </p>
             </div>
 
             <h1 className="type-h1 mt-4 break-words" lang={lang}>{book.title}</h1>
@@ -412,7 +417,9 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
               <span className="text-ink-3">{book.isEdited ? commonLabel("Edited by", locale) : commonLabel("By", locale)}</span>{" "}
               {contributorNames.map(({ name, latin }, i) => (
                 <span key={name}>
-                  {i > 0 && (i === contributorNames.length - 1 ? ` ${t.and} ` : ", ")}
+                  {i > 0 && (locale === "en"
+                    ? (i === contributorNames.length - 1 ? ` ${t.and} ` : ", ")
+                    : (i === contributorNames.length - 1 ? t.and : "、"))}
                   {/* Plain <a>, not next/link: client-side transitions into a
                       unicode author slug 404 on static hosting. */}
                   <a href={`${localeHref(`/authors/${authorSlugForName(name)}`, locale)}/`} className="link font-medium">
@@ -547,14 +554,14 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 pt-10 lg:pt-16">
           <aside className="lg:col-span-3">
-            <nav aria-label={t.onThisPage} className="lg:sticky lg:top-28 mb-10 lg:mb-0">
-              <p className="eyebrow !text-ink-3 mb-3">{t.onThisPage}</p>
-              <ul className="flex lg:flex-col gap-x-2 gap-y-0.5 overflow-x-auto no-scrollbar -mx-1 px-1 pb-2 lg:pb-0 lg:border-l lg:border-line">
+            <nav aria-label={t.onThisPage} className="lg:sticky lg:top-28 mb-10 lg:mb-0 lg:p-5 lg:rounded-[var(--radius-lg)] lg:bg-surface lg:border lg:border-line-soft">
+              <p className="eyebrow mb-3 lg:mb-4">{t.onThisPage}</p>
+              <ul className="flex lg:flex-col gap-x-2 lg:gap-y-2 overflow-x-auto no-scrollbar -mx-1 px-1 pb-2 lg:pb-0 lg:mx-0 lg:px-0">
                 {visibleSections.map((id) => (
                   <li key={id} className="shrink-0">
                     <a
                       href={`#${id}`}
-                      className="block whitespace-nowrap lg:whitespace-normal px-3 py-2 lg:py-1.5 lg:-ml-px lg:border-l-2 border-transparent font-sans text-ui text-ink-2 hover:text-ink hover:border-ink rounded-sm lg:rounded-none bg-stone-soft lg:bg-transparent"
+                      className="block whitespace-nowrap lg:whitespace-normal px-3 py-2 lg:p-0 font-sans text-ui lg:text-body text-ink-2 hover:text-seal transition-colors rounded-full lg:rounded-none bg-stone-soft lg:bg-transparent"
                     >
                       {sectionLabel[id]}
                     </a>
@@ -674,7 +681,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                 ) : (
                   <>
                     <p className="font-medium text-ink">
-                      ©{isForthcoming || !book.publicationYear ? "" : ` ${book.publicationYear}`} <span lang={lang}>{credit}</span>. {t.allRightsReserved}
+                      ©{isForthcoming || !book.publicationYear ? "" : ` ${book.publicationYear}`} <span lang={lang}>{credit}</span>{en ? ". " : "。"}{t.allRightsReserved}
                     </p>
                     <p>{isRestricted ? t.restrictedBody : t.defaultBody}</p>
                     <p>
