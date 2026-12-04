@@ -60,7 +60,7 @@ export function BookEntry({
   const H = headingLevel === 2 ? "h2" : "h3";
   const href = localeHref(`/books/${book.slug}`, locale);
   return (
-    <article className="grid grid-cols-[minmax(0,7.5rem)_1fr] sm:grid-cols-[minmax(0,12rem)_1fr] lg:grid-cols-12 gap-x-6 sm:gap-x-10 lg:gap-x-8 gap-y-5 items-start">
+    <article className="grid grid-cols-[minmax(0,7.5rem)_1fr] sm:grid-cols-[minmax(0,12rem)_1fr] lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-x-6 sm:gap-x-10 lg:gap-x-8 gap-y-5 items-start">
       <Link href={href} className="lg:col-span-3 lg:row-span-2 block rounded-sm" tabIndex={-1} aria-hidden="true">
         <BookCover book={book} />
       </Link>
@@ -75,7 +75,7 @@ export function BookEntry({
           </Link>
         </H>
         {book.subtitle && (
-          <p className="font-serif text-body sm:text-lead text-ink-2 mt-2 leading-snug" lang={lang}>
+          <p className="font-serif text-ui sm:text-lead text-ink-2 mt-2 leading-snug" lang={lang}>
             {book.subtitle}
           </p>
         )}

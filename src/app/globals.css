@@ -319,6 +319,14 @@ html[lang="zh-Hant"] {
   .btn-primary:hover { background: var(--color-brand-deep); border-color: var(--color-brand-deep); }
   .btn-primary:active { background: #000; }
 
+  /* The main action on a book page: solid ink, so crimson stays for links. */
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    border-color: var(--color-ink);
+  }
+  .btn-ink:hover { background: #000; border-color: #000; }
+
   /* Secondary actions are a raised neutral with a hairline, not a second green. */
   /* Secondary actions are outlined in ink, like a ruled box on a form. */
   .btn-secondary,

@@ -220,8 +220,27 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
     setType("");
   };
 
-  const fewTitles = catalogue.length <= 3;
-  const useEntries = results.length > 0 && results.length <= 2;
+  const fewTitles = catalogue.length <= 12;
+  // A short list reads as a printed catalogue: one record per row.
+  const useEntries = results.length > 0 && results.length <= 12;
+
+  const searchForm = (
+    <form role="search" onSubmit={(e) => e.preventDefault()}>
+      <label htmlFor="catalogue-search" className="block meta mb-1.5">{t.searchLabel}</label>
+      <div className="relative">
+        <MagnifyingGlass size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3 pointer-events-none" aria-hidden="true" />
+        <input
+          id="catalogue-search"
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t.searchPlaceholder}
+          className="field !pl-11"
+          enterKeyHint="search"
+        />
+      </div>
+    </form>
+  );
 
   return (
     <>
@@ -230,25 +249,11 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-8 pt-8 lg:pt-12">
           {/* Refine panel on the left, as on most press catalogues */}
+          {!fewTitles && (
           <aside className="lg:col-span-3">
             <div className="lg:sticky lg:top-6 grid gap-5">
-              <form role="search" onSubmit={(e) => e.preventDefault()}>
-                <label htmlFor="catalogue-search" className="block meta mb-1.5">{t.searchLabel}</label>
-                <div className="relative">
-                  <MagnifyingGlass size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3 pointer-events-none" aria-hidden="true" />
-                  <input
-                    id="catalogue-search"
-                    type="search"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder={t.searchPlaceholder}
-                    className="field !pl-11"
-                    enterKeyHint="search"
-                  />
-                </div>
-              </form>
-              {!fewTitles && (
-                <fieldset className="grid grid-cols-2 lg:grid-cols-1 gap-4 lg:border-t lg:border-line lg:pt-5">
+              {searchForm}
+              <fieldset className="grid grid-cols-2 lg:grid-cols-1 gap-4 lg:border-t lg:border-line lg:pt-5">
                   <legend className="sr-only">{t.filters}</legend>
                   <Select label={t.subject} value={subject} onChange={setSubject} options={[{ value: "", label: t.any }, ...subjects.map((s) => ({ value: s, label: subjectLabel(s, locale) }))]} />
                   <Select
@@ -269,13 +274,14 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
                       { value: "title", label: t.title },
                     ]}
                   />
-                </fieldset>
-              )}
+              </fieldset>
             </div>
           </aside>
+          )}
 
-          <div className="lg:col-span-9 min-w-0">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-[3px] border-brand">
+          <div className={`${fewTitles ? "lg:col-span-12" : "lg:col-span-9"} min-w-0`}>
+        {fewTitles && <div className="max-w-[28rem] mb-8">{searchForm}</div>}
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-ink">
           <p className="font-sans font-medium text-ui text-ink" role="status" aria-live="polite">
             {t.results(results.length, catalogue.length)}
           </p>
@@ -311,11 +317,13 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
             </button>
           </div>
         ) : useEntries ? (
-          <div className="space-y-16 pt-10">
+          <ul className="divide-y divide-line">
             {results.map((book) => (
-              <BookEntry key={book.slug} book={book} locale={locale} headingLevel={2} moreLabel={t.viewBook} />
+              <li key={book.slug} className="py-10 lg:py-12">
+                <BookEntry book={book} locale={locale} headingLevel={2} moreLabel={t.viewBook} />
+              </li>
             ))}
-          </div>
+          </ul>
         ) : (
           <ul className="grid grid-cols-2 md:grid-cols-3 gap-x-5 sm:gap-x-8 gap-y-12 pt-8">
             {results.map((book) => (
@@ -326,9 +334,9 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
           </ul>
         )}
 
-        <aside className="mt-16 bg-stone-soft p-6 sm:p-8">
-          <h2 className="type-h3">{t.growingHeading}</h2>
-          <p className="text-ink-2 mt-3 max-w-[48em]">
+        <aside className="mt-6 border-t border-ink pt-5">
+          <h2 className="font-sans font-medium text-ui text-ink">{t.growingHeading}</h2>
+          <p className="meta mt-2 max-w-[48em]">
             {t.growing}{" "}
             <a href="mailto:books@panorama-sg.com" className="link">books@panorama-sg.com</a>.
           </p>
