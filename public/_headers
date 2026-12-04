@@ -1,0 +1,8 @@
+# Cloudflare Pages response headers (copied to out/_headers by the build).
+# Content-hashed build assets never change: cache them for a year.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The deployment marker must always be fresh.
+/version.json
+  Cache-Control: no-store

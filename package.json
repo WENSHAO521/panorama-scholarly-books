@@ -11,7 +11,9 @@
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/support/register.mjs --test \"tests/unit/**/*.test.ts\"",
     "validate:routes": "node scripts/validate-routes.mjs",
     "validate:export": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/support/register.mjs scripts/validate-export.ts",
-    "validate:publications": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/support/register.mjs scripts/validate-publications.ts"
+    "validate:publications": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/support/register.mjs scripts/validate-publications.ts",
+    "postbuild": "node scripts/write-version.mjs",
+    "verify:live": "node scripts/verify-live.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
