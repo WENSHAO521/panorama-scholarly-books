@@ -106,7 +106,7 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="shelves" ratio="4 / 3" priority />} />
+      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="finland-shelves" ratio="4 / 3" priority />} />
 
       <Container>
         <div className="pt-6 pb-8 lg:pt-10">

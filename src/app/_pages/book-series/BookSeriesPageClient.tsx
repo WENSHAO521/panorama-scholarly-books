@@ -55,7 +55,7 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="reading-room-wwu" ratio="4 / 3" priority />} />
+      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="ut-reading-room" ratio="4 / 3" priority />} />
 
       <Container>
         <div className="pb-4 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-10">

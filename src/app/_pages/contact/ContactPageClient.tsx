@@ -65,7 +65,7 @@ export default function ContactPageClient({ locale }: { locale: Locale }) {
   return (
     <>
       <AnnouncementBanner locale={locale} />
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="reading-room-wwu" ratio="4 / 3" priority />} />
+      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="book-stack" ratio="4 / 3" priority />} />
 
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 pt-6 pb-8 lg:pt-10">

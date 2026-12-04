@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { faq } from "@/data/faq";
 import { getAllAnnouncements } from "@/data/announcements";
-import { photoCredits } from "@/data/photoCredits";
+import { photoSources } from "@/data/photoCredits";
 import { rss } from "@/lib/rss";
 import { readdirSync } from "node:fs";
 
@@ -32,8 +32,9 @@ test("rss escapes text and leaves out a date that is not on record", () => {
   assert.doesNotMatch(xml, /<pubDate>/);
 });
 
-test("every stock photo used on the site is credited", () => {
+test("every stock photo is CC0 or public domain and on record", () => {
   const files = readdirSync("public/images/photos").filter((f) => /^[a-z-]+\.webp$/.test(f) && !/-(500|960)\.webp$/.test(f));
-  const credited = new Set(photoCredits.map((c) => c.name));
-  for (const f of files) assert.ok(credited.has(f.replace(/\.webp$/, "")), `${f} has no credit`);
+  const known = new Map(photoSources.map((c) => [c.name, c.licence]));
+  for (const f of files) assert.ok(known.has(f.replace(/\.webp$/, "")), `${f} has no source on record`);
+  for (const c of photoSources) assert.ok(c.licence === "CC0" || c.licence === "Public domain", c.name);
 });

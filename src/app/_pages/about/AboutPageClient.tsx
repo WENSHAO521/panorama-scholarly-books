@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Container from "@/components/Container";
 import PageHeader, { Photo } from "@/components/PageHeader";
-import { photoCredits } from "@/data/photoCredits";
 import { localeHref, type Locale } from "@/lib/locale";
 
 const copy = {
@@ -155,11 +154,6 @@ const copy = {
 
 const h2 = "type-h2 mb-6 scroll-mt-24";
 
-const creditsCopy = {
-  en: { heading: "Photo credits", intro: "Photographs of libraries and books on this site come from Wikimedia Commons, used under the licences below." },
-  "zh-Hant": { heading: "圖片來源", intro: "本網站的圖書館及書籍照片取自 Wikimedia Commons，依下列授權使用。" },
-  "zh-Hans": { heading: "图片来源", intro: "本网站的图书馆及书籍照片取自 Wikimedia Commons，依下列授权使用。" },
-} as const;
 const para = "text-body text-ink-2 leading-relaxed";
 
 export default function AboutPageClient({ locale }: { locale: Locale }) {
@@ -171,12 +165,11 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
     { id: "standards", label: t.standardsHeading },
     { id: "relationship", label: t.relationshipHeading },
     { id: "contact", label: t.contactHeading },
-    { id: "photo-credits", label: creditsCopy[locale].heading },
   ];
 
   return (
     <>
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="nbu-reading-room" ratio="4 / 3" priority />} />
+      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="ut-reading-room" ratio="4 / 3" priority />} />
 
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 pt-6 pb-8 lg:pt-10">
@@ -252,21 +245,6 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
                   {t.contactUs}
                 </Link>
               </div>
-            </section>
-
-            <section>
-              <h2 id="photo-credits" className={h2}>{creditsCopy[locale].heading}</h2>
-              <p className={`${para} mb-5`}>{creditsCopy[locale].intro}</p>
-              <ul className="facts">
-                {photoCredits.map((c) => (
-                  <li key={c.name} className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-6 py-3 border-b border-line font-sans text-ui">
-                    <a href={c.source} className="link" target="_blank" rel="noopener noreferrer">{c.subject[locale]}</a>
-                    <span className="text-ink-3">
-                      {c.author} · <a href={c.licenceUrl} className="link" target="_blank" rel="noopener noreferrer">{c.licence}</a>
-                    </span>
-                  </li>
-                ))}
-              </ul>
             </section>
           </main>
         </div>

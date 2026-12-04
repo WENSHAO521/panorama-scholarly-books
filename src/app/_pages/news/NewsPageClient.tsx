@@ -14,7 +14,7 @@ export default function NewsPageClient({ locale }: { locale: Locale }) {
   const items = getAllAnnouncements();
   return (
     <>
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.lede} aside={<Photo name="nbu-reading-room" ratio="4 / 3" priority />} />
+      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.lede} aside={<Photo name="wolf-law-library" ratio="4 / 3" priority />} />
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-10 pt-6 lg:pt-10">
           <div className="lg:col-span-9 grid gap-5 content-start">

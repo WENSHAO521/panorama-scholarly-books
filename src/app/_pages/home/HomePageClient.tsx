@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { bookLangTag, catalogue, getFeatureBook, getShelfBook, nameRomanizations, shelf, type Book } from "@/data/books";
+import { bookLangTag, getFeatureBook, getShelfBook, nameRomanizations, type Book } from "@/data/books";
 import { publications } from "@/data/publications";
 import { featuredPublications } from "@/data/featured";
 import { getHomeSections } from "@/domain/publishing/selectors";
@@ -30,7 +30,6 @@ const ui = {
     lead: "Panorama Scholarly Books publishes peer-reviewed monographs, edited volumes and research reports in the humanities, social sciences and interdisciplinary fields, in Chinese and English.",
     browse: "Browse the catalogue",
     submit: "Submit a proposal",
-    stats: { works: "titles", volumes: "volumes", series: "series open for proposals", languages: "languages" },
     feature: "Featured title",
     by: "By",
     readMore: "About this book",
@@ -58,7 +57,6 @@ const ui = {
     lead: "Panorama Scholarly Books 出版人文學科、社會科學及跨學科領域的學術專著、編著文集與研究報告，書稿均經審稿，以中文和英文出版。",
     browse: "瀏覽全部書目",
     submit: "提交出版計劃書",
-    stats: { works: "種書目", volumes: "冊", series: "個書系接受投稿", languages: "種出版語言" },
     feature: "新書推介",
     by: "作者",
     readMore: "關於本書",
@@ -86,7 +84,6 @@ const ui = {
     lead: "Panorama Scholarly Books 出版人文学科、社会科学及跨学科领域的学术专著、编著文集与研究报告，书稿均经审稿，以中文和英文出版。",
     browse: "浏览全部书目",
     submit: "提交出版计划书",
-    stats: { works: "种书目", volumes: "册", series: "个书系接受投稿", languages: "种出版语言" },
     feature: "新书推介",
     by: "作者",
     readMore: "关于本书",
@@ -129,7 +126,7 @@ const stages: { title: T; steps: T[]; photo: string }[] = [
       { en: "Publishing agreement and payment", "zh-Hant": "簽訂出版協議及付款", "zh-Hans": "签订出版协议及付款" },
       { en: "Rights and metadata verification", "zh-Hant": "版權及書目元數據核實", "zh-Hans": "版权及书目元数据核实" },
     ],
-    photo: "nbu-reading-room",
+    photo: "wolf-law-library",
   },
   {
     title: { en: "Production and publication", "zh-Hant": "製作與出版", "zh-Hans": "制作与出版" },
@@ -139,7 +136,7 @@ const stages: { title: T; steps: T[]; photo: string }[] = [
       { en: "Publication", "zh-Hant": "出版", "zh-Hans": "出版" },
       { en: "Registration, deposit and archiving", "zh-Hant": "登記、送存及存檔", "zh-Hans": "登记、送存及存档" },
     ],
-    photo: "latrobe-desks",
+    photo: "book-stack",
   },
 ];
 
@@ -210,20 +207,7 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
     .map((s) => ({ id: s.id, label: subjectLabel(s.label.en, locale), count: subjectCounts.get(s.id)! }))
     .sort((a, b) => a.label.localeCompare(b.label, locale));
 
-  // Real counts from the public records.
-  const languages = new Set(catalogue.map((b) => b.language.split("-")[0]));
-  const stats = [
-    { n: shelf.length, label: u.stats.works },
-    { n: catalogue.length, label: u.stats.volumes },
-    { n: series.length, label: u.stats.series },
-    { n: languages.size, label: u.stats.languages },
-  ];
 
-  // Hero: every public cover; a volume links to its set.
-  const heroCovers = catalogue
-    .filter((b) => b.coverImage)
-    .slice(0, 5)
-    .map((b) => ({ book: b, href: localeHref(`/books/${(b.workId && getShelfBook(b.workId)?.slug) || b.slug}`, locale) }));
 
   const lang = book ? bookLangTag(book) : undefined;
   const [cw, ch] = book?.coverSize ?? [800, 1200];
@@ -256,42 +240,7 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          {heroCovers.length > 0 && (
-            <div className="mt-12 lg:mt-16 rounded-[var(--radius-xl)] bg-stone px-5 sm:px-10 lg:px-16 pt-10 sm:pt-14 lg:pt-20 overflow-hidden enter-2">
-              <ul className="flex items-end justify-center gap-3 sm:gap-6 lg:gap-10">
-                {heroCovers.map(({ book: b, href }, i) => {
-                  const [w, h] = b.coverSize ?? [800, 1200];
-                  return (
-                    <li key={b.slug} className={`w-[min(23%,15rem)] ${i > 2 ? "max-sm:hidden" : ""} max-sm:w-[30%]`}>
-                      <Link href={href} className="group block" tabIndex={-1} aria-hidden="true">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={b.coverImage}
-                          width={w}
-                          height={h}
-                          alt=""
-                          fetchPriority={i < 2 ? "high" : undefined}
-                          className="book-frame block w-full h-auto translate-y-[6%] transition-transform duration-500 ease-[var(--ease-quiet)] group-hover:translate-y-[2%]"
-                        />
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
 
-          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 mt-12 lg:mt-14">
-            {stats.map((s) => (
-              <div key={s.label} className="border-t border-line pt-5">
-                <dt className="sr-only">{s.label}</dt>
-                <dd>
-                  <span className="stat-num block">{s.n}</span>
-                  <span className="block mt-2 font-sans text-ui text-ink-2">{s.label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
         </Container>
       </section>
 
@@ -397,7 +346,7 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
             <div className="lg:col-span-5">
               <h2 id="home-series" className="type-h2">{u.seriesTitle}</h2>
               <p className="text-ink-2 mt-4 max-w-[34em]">{u.seriesLead}</p>
-              <Photo name="reading-room-wwu" ratio="4 / 3" className="mt-8 max-lg:hidden" />
+              <Photo name="ut-reading-room" ratio="4 / 3" className="mt-8 max-lg:hidden" />
             </div>
             <div className="lg:col-span-7">
               <ol className="border-t border-line">

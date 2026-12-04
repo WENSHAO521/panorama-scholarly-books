@@ -66,7 +66,6 @@ const copy = {
     seriesHeading: "Series",
     rights: "All rights reserved.",
     publisher: "legal publisher of Panorama Scholarly Books",
-    credits: "Photo credits",
     top: "Back to top",
     rss: "RSS feed of new titles",
   },
@@ -83,7 +82,6 @@ const copy = {
     seriesHeading: "書系",
     rights: "版權所有。",
     publisher: "（本品牌法定出版者）",
-    credits: "圖片來源",
     top: "回到頁首",
     rss: "新書 RSS 訂閱",
   },
@@ -100,7 +98,6 @@ const copy = {
     seriesHeading: "书系",
     rights: "版权所有。",
     publisher: "（本品牌法定出版者）",
-    credits: "图片来源",
     top: "回到页首",
     rss: "新书 RSS 订阅",
   },
@@ -211,9 +208,7 @@ export default function Footer() {
 
         <div className="mt-16 pt-6 border-t border-footer-line flex flex-col lg:flex-row lg:items-center justify-between gap-5 font-sans text-caption text-on-footer-2">
           <p>
-            &copy; {year} Panorama Scholarly Group Limited{locale === "en" ? `, ${t.publisher}. ` : `${t.publisher}。`}{t.rights}{" "}
-            <Link href={`${localeHref("/about", locale)}#photo-credits`} className="draw">{t.credits}</Link>
-          </p>
+            &copy; {year} Panorama Scholarly Group Limited{locale === "en" ? `, ${t.publisher}. ` : `${t.publisher}。`}{t.rights}</p>
           <div className="flex flex-wrap items-center gap-4">
             <a href="/feed.xml" type="application/rss+xml" title={t.rss} aria-label={t.rss} className="inline-flex items-center justify-center w-11 h-11 rounded-md transition-transform hover:-translate-y-0.5">
               <RssIcon size={20} />

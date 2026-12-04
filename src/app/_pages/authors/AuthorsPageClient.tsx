@@ -39,7 +39,7 @@ export default function AuthorsPageClient({ authors, locale }: { authors: Author
 
   return (
     <>
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="latrobe-desks" ratio="4 / 3" priority />} />
+      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="books-lamps" ratio="4 / 3" priority />} />
 
       <Container>
         <div className="pt-6 pb-8 lg:pt-10">
