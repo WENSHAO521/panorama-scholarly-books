@@ -40,9 +40,9 @@ export default function PolicyLayout({ content, locale }: { content: PolicyConte
           </Link>
         </Container>
       </div>
-      <section className="pt-10 pb-10 lg:pt-14">
+      <section className="bg-stone-soft border-b border-line pt-10 pb-10 lg:pt-14">
         <Container narrow>
-          <span className="rule-ww mb-8" aria-hidden="true" />
+          <span className="rule-ww mb-5" aria-hidden="true" />
           <p className="rubric mb-4">{c.policy}</p>
           <h1 className="type-h1 mb-3">{content.title[locale]}</h1>
           <p className="font-serif text-body text-ink-2">{c.lastUpdated} {content.updated[locale]}</p>

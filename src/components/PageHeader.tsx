@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Container from "@/components/Container";
 
-/** Standard page opening: the double rule, a cinnabar rubric, title, lede. */
+/** Standard page opening: a grey band with a crimson tab, label, title, lede. */
 export default function PageHeader({
   eyebrow,
   title,
@@ -16,18 +16,12 @@ export default function PageHeader({
   narrow?: boolean;
 }) {
   return (
-    <section className="pt-10 pb-12 lg:pt-16 lg:pb-16">
+    <section className="bg-stone-soft border-b border-line pt-10 pb-12 lg:pt-14 lg:pb-16">
       <Container narrow={narrow}>
-        <span className="rule-ww" aria-hidden="true" />
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-5 pt-6 lg:pt-8">
-          <div className={narrow ? "lg:col-span-12" : "lg:col-span-8"}>
-            {eyebrow && <p className="rubric mb-4">{eyebrow}</p>}
-            <h1 className="type-h1 max-w-[20ch]">{title}</h1>
-          </div>
-          {lede && (
-            <p className={`lede max-w-[40em] ${narrow ? "lg:col-span-12" : "lg:col-span-8"}`}>{lede}</p>
-          )}
-        </div>
+        <span className="rule-ww mb-5" aria-hidden="true" />
+        {eyebrow && <p className="rubric mb-3">{eyebrow}</p>}
+        <h1 className="type-h1 max-w-[22ch]">{title}</h1>
+        {lede && <p className="lede mt-5 max-w-[44em]">{lede}</p>}
         {children}
       </Container>
     </section>

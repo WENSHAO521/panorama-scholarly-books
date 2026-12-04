@@ -39,9 +39,9 @@ export default function AuthorsPageClient({ authors, locale }: { authors: Author
 
   return (
     <>
-      <section className="pt-10 pb-12 lg:pt-16 lg:pb-16">
+      <section className="bg-stone-soft border-b border-line pt-10 pb-12 lg:pt-14 lg:pb-16">
         <Container>
-          <span className="rule-ww mb-8 lg:mb-10" aria-hidden="true" />
+          <span className="rule-ww mb-5" aria-hidden="true" />
           <p className="rubric mb-4">
             {t.eyebrow}
           </p>

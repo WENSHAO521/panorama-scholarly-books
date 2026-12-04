@@ -21,7 +21,7 @@ export default function BookCard({ book, locale }: { book: Book; locale: Locale 
   const lang = bookLangTag(book);
   return (
     <Link href={localeHref(`/books/${book.slug}`, locale)} className="group flex flex-col rounded-sm">
-      <div className="aspect-[4/5] flex items-end justify-center px-[8%] border-b-[8px] border-stone shadow-[0_1px_0_var(--color-line-strong)]">
+      <div className="cover-tile">
         <div className="w-full">
           <BookCover book={book} />
         </div>
@@ -30,7 +30,7 @@ export default function BookCard({ book, locale }: { book: Book; locale: Locale 
         <p className="meta">
           {bookTypeLabel(book.bookType, locale)} · {book.publicationYear}
         </p>
-        <h3 className="font-serif text-lead leading-snug text-ink mt-1.5 group-hover:underline underline-offset-4 decoration-1 decoration-line-strong" lang={lang}>
+        <h3 className="font-serif font-semibold text-lead leading-snug text-ink mt-1.5 group-hover:text-brand group-hover:underline underline-offset-4 decoration-1 decoration-line-strong" lang={lang}>
           {book.title}
         </h3>
         <p className="font-sans text-ui text-ink-2 mt-1.5" lang={lang}>{bookCredit(book)}</p>
