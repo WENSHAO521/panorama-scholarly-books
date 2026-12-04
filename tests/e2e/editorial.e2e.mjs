@@ -125,3 +125,36 @@ test("old series anchors still land on the overview", async () => {
   assert.equal(r.status(), 200);
   assert.equal(await p.locator("#panorama-studies-education").count(), 1);
 });
+
+// ─── Stage 4: contributors and structured data ──────────────────────────────
+
+test("one author page for 宋成文 / Chengwen Song; the old URL still works", async () => {
+  const p = await page(390);
+  const r = await p.goto(`${BASE}/authors/u5b8b-u6210-u6587/`, { waitUntil: "networkidle" });
+  assert.equal(r.status(), 200);
+  const hrefs = await p.$$eval('main a[href*="/books/"]', (as) => [...new Set(as.map((a) => a.getAttribute("href")))]);
+  assert.ok(hrefs.some((h) => h.includes("weight-of-institutions")));
+  assert.ok(hrefs.some((h) => h.includes("china-development-strategy-policy-practice-cn")));
+  assert.ok(!hrefs.some((h) => h.includes("-vol")), "volumes listed separately");
+  assert.ok((await overflow(p)) <= 0);
+  const old = await p.goto(`${BASE}/zh-hant/authors/chengwen-song/`, { waitUntil: "networkidle" });
+  assert.equal(old.status(), 200);
+  assert.match(await p.getAttribute('link[rel="canonical"]', "href"), /\/zh-hant\/authors\/u5b8b-u6210-u6587\/$/);
+  // The English book page links the printed romanized name to the same page.
+  await p.goto(`${BASE}/books/weight-of-institutions/`, { waitUntil: "networkidle" });
+  assert.equal(await p.locator('a[href="/authors/u5b8b-u6210-u6587/"]').count() > 0, true);
+  assert.deepEqual(p.errors, []);
+});
+
+test("breadcrumb JSON-LD on book, series and author pages", async () => {
+  const p = await page();
+  for (const path of ["/books/china-development-strategy-policy-practice-vol1-cn/", "/zh-hant/book-series/panorama-studies-education/", "/zh-hans/authors/u91ca-u5ef6-u6657/"]) {
+    await p.goto(`${BASE}${path}`, { waitUntil: "networkidle" });
+    const ld = await p.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => JSON.parse(x.textContent)));
+    const crumbs = ld.find((x) => x["@type"] === "BreadcrumbList");
+    assert.ok(crumbs, path);
+    assert.ok(crumbs.itemListElement.at(-1).item.endsWith(path), path);
+    const hreflang = await p.$$eval('link[rel="alternate"][hreflang]', (ls) => ls.map((l) => l.getAttribute("hreflang")));
+    for (const h of ["en", "zh-Hant", "zh-Hans", "x-default"]) assert.ok(hreflang.includes(h), `${path} ${h}`);
+  }
+});

@@ -10,8 +10,9 @@ import CiteBlock from "@/components/CiteBlock";
 import Monogram from "@/components/Monogram";
 import { ArrowLeft, ArrowSquareOut, DownloadSimple, EnvelopeSimple, Quotes } from "@phosphor-icons/react/dist/ssr";
 import type { Book } from "@/data/books";
-import { slugifyName, bookLangTag, getBookBySlug, getBookSeriesId, getRelatedBooks, getSetVolumes, nameRomanizations } from "@/data/books";
+import { bookLangTag, getBookBySlug, getBookSeriesId, getRelatedBooks, getSetVolumes, nameRomanizations } from "@/data/books";
 import { getSeries } from "@/data/series";
+import { authorSlugForName } from "@/data/authors";
 import { pickLocale, localeHref, type Locale } from "@/lib/locale";
 import { availabilityName, formatName } from "@/lib/publicationLabels";
 import { bookTypeLabel, statusLabel, metadataFieldLabel, commonLabel, licenseLabel, subjectLabel } from "@/lib/i18nLabels";
@@ -427,7 +428,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                   {i > 0 && (i === contributorNames.length - 1 ? ` ${t.and} ` : ", ")}
                   {/* Plain <a>, not next/link: client-side transitions into a
                       unicode author slug 404 on static hosting. */}
-                  <a href={`${localeHref(`/authors/${slugifyName(name)}`, locale)}/`} className="link font-medium">
+                  <a href={`${localeHref(`/authors/${authorSlugForName(name)}`, locale)}/`} className="link font-medium">
                     <span lang={lang}>{name}</span>
                     {latin && <span className="font-normal"> ({latin})</span>}
                   </a>

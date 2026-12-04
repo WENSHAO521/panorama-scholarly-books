@@ -3,7 +3,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
-import { books, catalogue, getAllAuthors, getBookBySlug } from "@/data/books";
+import { books, catalogue, getBookBySlug } from "@/data/books";
+import { getAllAuthors } from "@/data/authors";
 import { sampleBooks } from "../fixtures/sample-books";
 
 test("the official data source holds production records only", () => {

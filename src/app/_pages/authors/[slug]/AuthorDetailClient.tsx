@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import type { AuthorSummary } from "@/data/books";
+import { roleLabel, type AuthorSummary } from "@/data/authors";
 import Container from "@/components/Container";
 import Monogram from "@/components/Monogram";
-import { nameRomanizations } from "@/data/books";
 import BookCard from "@/components/BookCard";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { pickLocale, localeHref, type Locale } from "@/lib/locale";
@@ -12,27 +11,29 @@ import { pickLocale, localeHref, type Locale } from "@/lib/locale";
 const copy = {
   en: {
     backToAuthors: "Back to authors",
-    eyebrow: "Author",
     title: "Title",
     titles: "Titles",
+    affiliation: "Affiliation",
   },
   "zh-Hant": {
     backToAuthors: "返回作者列表",
-    eyebrow: "作者",
     title: "著作",
     titles: "著作",
+    affiliation: "所屬機構",
   },
   "zh-Hans": {
     backToAuthors: "返回作者列表",
-    eyebrow: "作者",
     title: "著作",
     titles: "著作",
+    affiliation: "所属机构",
   },
 } as const;
 
 export default function AuthorDetailClient({ author, locale }: { author: AuthorSummary; locale: Locale }) {
   const t = copy[locale];
   const bio = author.bio ? pickLocale(author.bio, author.bioZh, author.bioZhHans, locale) : undefined;
+  const name = author.localizedNames?.[locale] ?? author.name;
+  const affiliation = author.affiliation?.[locale] ?? author.affiliation?.en;
 
   return (
     <>
@@ -52,13 +53,31 @@ export default function AuthorDetailClient({ author, locale }: { author: AuthorS
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-6 items-start">
             <div className="md:col-span-2">
-              <Monogram name={author.name} size="lg" />
+              <Monogram name={name} size="lg" />
             </div>
             <div className="md:col-span-9">
-              <p className="rubric mb-3">{t.eyebrow}</p>
-              <h1 className="type-h1">{author.name}</h1>
-              {locale === "en" && nameRomanizations[author.name] && (
-                <p className="lede mt-2">{nameRomanizations[author.name]}</p>
+              <p className="rubric mb-3">{author.roles.map((r) => roleLabel(r, locale)).join(locale === "en" ? " · " : "、")}</p>
+              <h1 className="type-h1">{name}</h1>
+              {locale === "en" && author.romanizedName && author.romanizedName !== name && (
+                <p className="lede mt-2">{author.romanizedName}</p>
+              )}
+              {(affiliation || author.orcid) && (
+                <dl className="mt-4 grid gap-1 font-sans text-ui">
+                  {affiliation && (
+                    <div className="flex gap-2">
+                      <dt className="text-ink-3">{t.affiliation}</dt>
+                      <dd className="text-ink">{affiliation}</dd>
+                    </div>
+                  )}
+                  {author.orcid && (
+                    <div className="flex gap-2">
+                      <dt className="text-ink-3">ORCID</dt>
+                      <dd>
+                        <a href={`https://orcid.org/${author.orcid}`} className="link tabular-nums">{author.orcid}</a>
+                      </dd>
+                    </div>
+                  )}
+                </dl>
               )}
               {bio && <p className="text-ink-2 mt-6 max-w-[44em]">{bio}</p>}
             </div>

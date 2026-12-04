@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import SeriesDetailClient from "@/app/_pages/book-series/[seriesId]/SeriesDetailClient";
 import { getSeries, series } from "@/data/series";
 import { seriesMetadata, seriesJsonLd } from "@/lib/seriesMetadata";
+import { seriesBreadcrumb } from "@/lib/structuredData";
 
 export function generateStaticParams() {
   return series.map((s) => ({ seriesId: s.id }));
@@ -19,6 +20,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ seriesI
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(seriesJsonLd(s, "en")) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(seriesBreadcrumb(s, "en")) }} />
       <SeriesDetailClient series={s} locale="en" />
     </>
   );

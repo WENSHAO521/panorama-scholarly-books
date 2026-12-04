@@ -4,6 +4,7 @@ import { bookPages, getBookBySlug } from "@/data/books";
 import BookDetailClient from "@/app/_pages/books/[slug]/BookDetailClient";
 import { urlSegmentToLocale } from "@/lib/locale";
 import { bookJsonLd, bookMetadata } from "@/lib/bookMetadata";
+import { bookBreadcrumb } from "@/lib/structuredData";
 
 export function generateStaticParams() {
   return ["zh-hant", "zh-hans"].flatMap((locale) => bookPages.map((book) => ({ locale, slug: book.slug })));
@@ -25,6 +26,7 @@ export default async function LocaleBookDetailPage({ params }: { params: Params 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(bookJsonLd(book, locale)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(bookBreadcrumb(book, locale)) }} />
       <BookDetailClient book={book} locale={locale} />
     </>
   );

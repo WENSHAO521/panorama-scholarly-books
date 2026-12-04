@@ -1,9 +1,8 @@
 "use client";
 
-import type { AuthorSummary } from "@/data/books";
+import { roleLabel, type AuthorSummary } from "@/data/authors";
 import Container from "@/components/Container";
 import Monogram from "@/components/Monogram";
-import { nameRomanizations } from "@/data/books";
 import { localeHref, type Locale } from "@/lib/locale";
 import { commonLabel } from "@/lib/i18nLabels";
 
@@ -71,13 +70,14 @@ export default function AuthorsPageClient({ authors, locale }: { authors: Author
                   className="group flex items-center justify-between gap-4 border border-line p-6 hover:border-brand transition-colors"
                 >
                   <div className="flex items-center gap-5">
-                    <Monogram name={author.name} />
+                    <Monogram name={author.localizedNames?.[locale] ?? author.name} />
                     <div>
                     <p className="font-serif text-lead text-ink font-semibold group-hover:text-brand transition-colors">
-                      {author.name}
+                      {author.localizedNames?.[locale] ?? author.name}
                     </p>
                     <p className="font-sans text-meta text-ink-3 mt-1">
-                      {locale === "en" && nameRomanizations[author.name] && <>{nameRomanizations[author.name]} · </>}
+                      {locale === "en" && author.romanizedName && <>{author.romanizedName} · </>}
+                      {author.roles.map((r) => roleLabel(r, locale)).join(locale === "en" ? ", " : "、")} · 
                       {author.books.length} {author.books.length === 1 ? t.title : t.titles}
                     </p>
                     </div>

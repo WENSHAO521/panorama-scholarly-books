@@ -4,6 +4,7 @@ import SeriesDetailClient from "@/app/_pages/book-series/[seriesId]/SeriesDetail
 import { getSeries, series } from "@/data/series";
 import { urlSegmentToLocale } from "@/lib/locale";
 import { seriesMetadata, seriesJsonLd } from "@/lib/seriesMetadata";
+import { seriesBreadcrumb } from "@/lib/structuredData";
 
 export function generateStaticParams() {
   return ["zh-hant", "zh-hans"].flatMap((locale) => series.map((s) => ({ locale, seriesId: s.id })));
@@ -26,6 +27,7 @@ export default async function LocaleSeriesPage({ params }: { params: Params }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(seriesJsonLd(s, locale)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(seriesBreadcrumb(s, locale)) }} />
       <SeriesDetailClient series={s} locale={locale} />
     </>
   );
