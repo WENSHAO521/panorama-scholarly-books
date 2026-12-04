@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-Hant" data-type="product" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panorama Scholarly Books：香港學術圖書出版社</title>
+<meta name="description" content="出版學術專著、編著文集與研究報告；首部書目 2026 年出版，七個書系現正徵稿。">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Panorama Scholarly Books：香港學術圖書出版社">
+<meta property="og:description" content="三種書目共四冊，七個書系徵稿中。">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f5f1">
+<!-- <link rel="canonical" href="https://books.panorama-sg.com/zh-hant/"> : the trial is not indexed -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="product">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Figtree:wght@400..600&family=Noto+Serif+TC:wght@400;500&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f5f1; --p-surface: #efeeea; --p-ink: #15171c; --p-muted: #69696b;
+  --p-accent: #15171c; --p-accent-ink: #f7f5f1; --p-action: #15171c; --p-action-ink: #f7f5f1;
+  --p-inv-bg: #15171c; --p-inv-surface: #222428; --p-inv-ink: #f7f5f1; --p-inv-muted: #989898;
+  --p-inv-accent: #f7f5f1; --p-inv-accent-ink: #15171c; --p-inv-action: #f7f5f1; --p-inv-action-ink: #15171c;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.028em;
+  --display-axes: 'SOFT' 30, 'WONK' 0;
+}
+/* a Traditional Chinese page: the dealt pairing carries no CJK glyphs, so each face falls back to its
+   Noto TC counterpart for the Chinese text (Latin stays in Fraunces and Figtree) */
+:root { --font-display: "Fraunces", "Noto Serif TC", Georgia, serif; --font-text: "Figtree", "Noto Sans TC", system-ui, sans-serif; }
+</style>
+<!-- page CSS: inside visuals only -->
+<style>
+  .logo-mark { height: 28px; width: auto; flex: none; }
+  #books .tile__media { background: var(--surface); }
+  #books .tile__media > img { object-fit: contain; padding: var(--s-6); }
+  #process .panel { --p-h: 260px; }
+  #process .panel--cover { background: var(--surface); }
+  #process .panel--cover > img { object-fit: contain; padding: var(--s-4); }
+  .ms-photo { aspect-ratio: 4 / 3; }
+  @media (min-width: 640px) and (max-width: 1023px) { #books, #process { --h: 2 } .develop, .ms-photo { aspect-ratio: 16 / 9; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { #process { --h: 2 } }
+  @media (max-width: 639px) { #books { --hm: 2 } #books .tile { --tile-ratio: 3 / 2; } #process { --hm: 2 } #process .panel { --p-h: 260px; } .ms-photo { aspect-ratio: 2 / 1; } }
+  .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit)); }
+  .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+</head>
+<body>
+<!-- type: product (an academic book publisher; site-kind other)
+     deal: hero product (the four real covers in a row, a cut-out on the page ground), nav nav-cards,
+     close close-type, footer footer-dark, rhythm dark-band, buttons arrow, mark: the client's own mark
+     palette: the client's colours through start.mjs brand (paper #f7f5f1, ink #15171c; the accent is the ink,
+     because the publisher keeps black primary buttons; crimson stays in the logo only), type fraunces + Noto TC
+     moments: picture-develops on #series
+     plan: hero (object) · #books line-up (object) · #series split, a reading room (where books live; moment) ·
+           #process dark band, three steps with photographs (use, parts) · #manuscripts specs rows (no picture) ·
+           footer.closing close-type + footer-dark -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">跳至內容</a>
+    <a class="nav__logo" href="#top" aria-label="Panorama Scholarly Books 首頁">
+      <svg class="logo-mark" viewBox="100 80 180 220" aria-hidden="true"><rect x="100" y="80" width="120" height="160" fill="#1A1A1A"/><rect x="130" y="110" width="120" height="160" fill="#4A4A4A" opacity="0.8"/><rect x="160" y="140" width="120" height="160" fill="#8E8E8E" opacity="0.6"/></svg>
+      Panorama Scholarly Books
+    </a>
+    <nav class="nav__links" aria-label="主要導覽">
+      <div class="nav__item">
+        <a class="nav__link" href="#books">書目 <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="https://books.panorama-sg.com/zh-hant/books/chan-buddhism-sinicization-collected-essays-cn/">
+              <div class="panel"><img class="frame__img" src="assets/img/cover-chan.webp" alt="《禅宗与佛教中国化论集》封面"></div>
+              <span class="t-card">禅宗与佛教中国化论集</span>
+              <span class="t-small muted">釋延晗著，2026 年出版</span>
+            </a>
+            <a class="menu-card span-4" href="https://books.panorama-sg.com/zh-hant/books/china-development-strategy-policy-practice-cn/">
+              <div class="panel"><img class="frame__img" src="assets/img/cover-china-dev-strategy-policy-vol1.webp" alt="《中国发展战略与政策实践》上冊封面"></div>
+              <span class="t-card">中国发展战略与政策实践</span>
+              <span class="t-small muted">兩冊，2027 年出版</span>
+            </a>
+            <a class="menu-card span-4" href="https://books.panorama-sg.com/zh-hant/books/weight-of-institutions/">
+              <div class="panel"><img class="frame__img" src="assets/img/cover-weight-of-institutions.webp" alt="The Weight of Institutions 封面"></div>
+              <span class="t-card">The Weight of Institutions</span>
+              <span class="t-small muted">Chengwen Song 著，2027 年出版</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#series">書系</a></div>
+      <div class="nav__item"><a class="nav__link" href="#process">出版流程</a></div>
+      <div class="nav__item"><a class="nav__link" href="#manuscripts">書稿要求</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://books.panorama-sg.com/zh-hant/books/">瀏覽全部書目</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="選單">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">香港學術圖書出版社</h1>
+          <p class="hero__lead">出版學術專著、編著文集與研究報告。首部書目 2026 年出版，另有兩種將於 2027 年出版。</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://books.panorama-sg.com/zh-hant/books/">瀏覽全部書目<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#process">查看出版流程</a>
+        </div>
+      </div>
+      <div class="hero__stage">
+        <img class="is-cutout" src="assets/img/lineup.webp" srcset="assets/img/lineup-1316.webp 1316w, assets/img/lineup.webp 2631w" sizes="(max-width: 1279px) 100vw, 1280px" width="2631" height="980" alt="四冊書的封面並排：《禅宗与佛教中国化论集》、《中国发展战略与政策实践》上下冊、The Weight of Institutions" fetchpriority="high" data-source="client" data-subject="the publisher's own book covers">
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="books" aria-labelledby="books-h">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <h2 id="books-h">三種書目，共四冊。 <span class="muted">一種已出版，兩種將於 2027 年出版。</span></h2>
+        </div>
+        <a class="link" href="https://books.panorama-sg.com/zh-hant/books/">查看書目頁</a>
+      </div>
+      <div class="grid fill">
+        <a class="tile span-4" href="https://books.panorama-sg.com/zh-hant/books/chan-buddhism-sinicization-collected-essays-cn/">
+          <div class="tile__media"><img src="assets/img/cover-chan.webp" alt="《禅宗与佛教中国化论集》封面" loading="lazy" width="800" height="1125" data-source="client" data-subject="book cover"></div>
+          <div class="tile__head"><h3 lang="zh-Hans">禅宗与佛教中国化论集</h3><span class="tile__price">2026</span></div>
+          <p class="tile__facts">釋延晗著 · 學術專著 · 平裝、PDF 電子書</p>
+        </a>
+        <a class="tile span-4" href="https://books.panorama-sg.com/zh-hant/books/china-development-strategy-policy-practice-cn/">
+          <div class="tile__media"><img src="assets/img/cover-china-dev-strategy-policy-vol2.webp" alt="《中国发展战略与政策实践》下冊封面" loading="lazy" width="800" height="1129" data-source="client" data-subject="book cover"></div>
+          <div class="tile__head"><h3 lang="zh-Hans">中国发展战略与政策实践</h3><span class="tile__price">2027</span></div>
+          <p class="tile__facts">宋成文等五位主編 · 編著文集，兩冊 · 平裝</p>
+        </a>
+        <a class="tile span-4" href="https://books.panorama-sg.com/zh-hant/books/weight-of-institutions/">
+          <div class="tile__media"><img src="assets/img/cover-weight-of-institutions.webp" alt="The Weight of Institutions 封面" loading="lazy" width="800" height="1097" data-source="client" data-subject="book cover"></div>
+          <div class="tile__head"><h3 lang="en">The Weight of Institutions</h3><span class="tile__price">2027</span></div>
+          <p class="tile__facts">Chengwen Song 著 · 學術專著 · 平裝</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="series" aria-labelledby="series-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="series-h">七個書系，均在徵稿。</h2>
+          <p>教育、公共政策、人文藝術、全球社會、人工智能與未來社會五個研究書系，另設會議論文集與研究報告兩個書系。</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">收錄類型</span><span class="rows__value">專著、文集、報告、論文集</span></li>
+          <li><span class="rows__name">納入書系</span><span class="rows__value">審稿時決定</span></li>
+          <li><span class="rows__name">單行本</span><span class="rows__value">可不納入書系</span></li>
+        </ul>
+        <p><a class="link" href="https://books.panorama-sg.com/zh-hant/book-series/">查看七個書系</a></p>
+      </div>
+      <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="assets/img/photo-f153657793.webp" srcset="assets/img/photo-f153657793-960.webp 960w, assets/img/photo-f153657793.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="陽光照進大學圖書館閱覽室，長桌與書架" width="1280" height="960" loading="lazy" data-source="stand-in" data-subject="a university library reading room"></figure>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="process" aria-labelledby="process-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="process-h">從投稿到出版的三個階段</h2>
+        <p>九個步驟分屬三段，每一步都以書面通知作者或主編。</p>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-4">
+          <span class="step-num">1</span>
+          <h3>提交計劃書，等候初審</h3>
+          <p>編輯部審視學科範疇、原創性及出版可行性，一般需時二至四週。</p>
+          <div class="panel"><img class="frame__img" src="assets/img/photo-f11960615-960.webp" alt="攤開的書頁，排版整齊的正文" loading="lazy" data-source="stand-in" data-subject="open book pages"></div>
+        </article>
+        <article class="card card--row span-4">
+          <span class="step-num">2</span>
+          <h3>複審後簽訂出版協議</h3>
+          <p>需要時另請校外專家評審；錄用後協議寫明形式、費用與授權。</p>
+          <div class="panel"><img class="frame__img" src="assets/img/photo-f97108171-960.webp" alt="大學圖書館閱覽室裡讀書的學生" loading="lazy" data-source="stand-in" data-subject="students in a reading room"></div>
+        </article>
+        <article class="card card--row span-4">
+          <span class="step-num">3</span>
+          <h3>製作、分配書號、出版</h3>
+          <p>編輯、校對、排版後由出版者分配 ISBN，出版後辦理送存與存檔。</p>
+          <div class="panel"><img class="frame__img" src="assets/img/photo-f7367318-960.webp" alt="圖書館閱覽室的長桌與綠色檯燈" loading="lazy" data-source="stand-in" data-subject="library reading desks"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="manuscripts" aria-labelledby="manuscripts-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="manuscripts-h">書稿篇幅與格式</h2>
+          <p>投稿前請按以下要求整理書稿；具體篇幅可與編輯部商定。</p>
+        </div>
+        <ul class="rows rows--spec">
+          <li><span class="rows__name">學術專著</span><span class="rows__value">60,000 至 120,000 字</span></li>
+          <li><span class="rows__name">編著文集</span><span class="rows__value">80,000 至 150,000 字</span></li>
+          <li><span class="rows__name">研究報告</span><span class="rows__value">20,000 至 60,000 字</span></li>
+          <li><span class="rows__name">文件與引文</span><span class="rows__value">.docx；APA、芝加哥或 MLA</span></li>
+          <li><span class="rows__name">語言</span><span class="rows__value">英文；其他語種個別審議</span></li>
+        </ul>
+      </div>
+      <div class="frame frame--photo span-6 start-7 ms-photo"><img class="frame__img" src="assets/img/photo-f37987842-960.webp" srcset="assets/img/photo-f37987842-960.webp 960w, assets/img/photo-f37987842.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="四本精裝舊書疊放" loading="lazy" data-source="stand-in" data-subject="a stack of bound books"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">瀏覽全部書目</h2>
+        <p class="t-small muted">每種書都有獨立頁面，列出摘要、目錄、書號與引用格式。</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="https://books.panorama-sg.com/zh-hant/books/">瀏覽全部書目<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top" aria-label="Panorama Scholarly Books 首頁">
+            <svg class="logo-mark" viewBox="100 80 180 220" aria-hidden="true"><rect x="100" y="80" width="120" height="160" fill="#f7f5f1"/><rect x="130" y="110" width="120" height="160" fill="#AAAAAA" opacity="0.8"/><rect x="160" y="140" width="120" height="160" fill="#777777" opacity="0.6"/></svg>
+            Panorama Scholarly Books
+          </a>
+          <p class="footer__lede">Panorama Scholarly Group Limited 旗下學術圖書出版品牌，九龍旺角。</p>
+        </div>
+        <div class="span-2 footer__col"><h3>書目</h3><ul><li><a href="#books">本社書目</a></li><li><a href="#series">書系</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>作者</h3><ul><li><a href="#process">出版流程</a></li><li><a href="#manuscripts">書稿要求</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>政策</h3><ul><li><a href="https://books.panorama-sg.com/zh-hant/policies/publishing-ethics/">出版倫理</a></li><li><a href="https://books.panorama-sg.com/zh-hant/policies/copyright/">版權與授權</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>機構</h3><ul><li><a href="https://books.panorama-sg.com/zh-hant/about/">關於本社</a></li><li><a href="mailto:books@panorama-sg.com">寄信至編輯部</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Panorama Scholarly Group Limited</span>
+        <div class="socials"></div>
+        <a class="credits" href="credits.html">照片來自 Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<nav class="actionbar" aria-label="快捷操作">
+  <a class="btn btn--primary" href="https://books.panorama-sg.com/zh-hant/books/">瀏覽全部書目</a>
+</nav>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
