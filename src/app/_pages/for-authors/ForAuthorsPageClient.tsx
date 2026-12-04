@@ -359,7 +359,7 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 pt-12 pb-12 lg:pt-16 lg:pb-16">
           {/* Sidebar */}
           <aside className="lg:col-span-3 mb-12 lg:mb-0">
-            <div className="sticky top-6 border-t border-ink pt-5">
+            <div className="sticky top-28 border-t border-ink pt-5">
               <p className="eyebrow mb-4">
                 {t.onThisPage}
               </p>

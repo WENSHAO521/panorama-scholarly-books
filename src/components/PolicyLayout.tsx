@@ -49,7 +49,7 @@ export default function PolicyLayout({ content, locale }: { content: PolicyConte
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 pt-12 pb-12 lg:pt-16 lg:pb-16">
           <aside className="hidden lg:block lg:col-span-3">
-            <div className="sticky top-6 border-t border-ink pt-5">
+            <div className="sticky top-28 border-t border-ink pt-5">
               <p className="eyebrow mb-4">{c.others}</p>
               <ul className="flex flex-col gap-2">
                 {policies.map((p) => {

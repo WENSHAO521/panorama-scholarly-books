@@ -84,12 +84,22 @@ export default function Nav() {
   return (
     <>
       <a href="#main" className="skip-link">{t.skip}</a>
-      <header className={`sticky top-0 xl:static z-40 bg-paper border-b ${scrolled || menuOpen ? "border-line-strong/50" : "border-line"} xl:border-line`}>
+      {/* Stays at the top on every width; once the page scrolls it turns
+          translucent with a blur, so the page reads through it faintly. */}
+      <header
+        className={`sticky top-0 z-40 border-b transition-[background-color,border-color] duration-200 ${
+          menuOpen
+            ? "bg-paper border-line"
+            : scrolled
+              ? "bg-paper/80 backdrop-blur-md backdrop-saturate-150 border-line/80"
+              : "bg-paper border-line"
+        }`}
+      >
         {/* One masthead row, as on small presses (Fitzcarraldo, Verso):
             the imprint on the left, five sections, search and language on
             the right. Secondary pages live in the footer. */}
         <div className="site-container">
-          <div className="flex items-center justify-between gap-3 xl:gap-8 h-16 xl:h-[88px]">
+          <div className="flex items-center justify-between gap-3 xl:gap-8 h-16 xl:h-[76px]">
             <Link href={localeHref("/", locale)} className="flex items-center shrink-0 rounded-sm" aria-label="Panorama Scholarly Books — Home">
               <span className="xl:hidden"><LogoLockup size="sm" locale={locale} /></span>
               <span className="hidden xl:block"><LogoLockup size="lg" locale={locale} /></span>
