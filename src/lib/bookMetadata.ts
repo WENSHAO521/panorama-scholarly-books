@@ -9,6 +9,7 @@
  * - JSON-LD for a forthcoming title carries no publication date or ISBN.
  * - citation_pdf_url only for an authorised public download.
  */
+import type { ResolvedActions } from "@/domain/publishing/availability";
 import type { Metadata } from "next";
 import type { Book } from "@/data/books";
 import { bookLangTag } from "@/data/books";
@@ -27,10 +28,15 @@ function citationNames(book: Book) {
   return book.isEdited ? book.editors : book.authors;
 }
 
+/** citation_pdf_url names an authorised PDF download only; an EPUB is not a PDF. */
+export function citationPdfHref(actions: ResolvedActions): string | undefined {
+  return [actions.primary, ...actions.secondary].find((a) => a?.kind === "download" && a.format === "pdf")?.href;
+}
+
 export function bookMetadata(book: Book, locale: Locale): Metadata {
   const model = getBookPageModel(book.slug);
   const citable = model?.actions.citable ?? false;
-  const download = model?.actions.primary?.kind === "download" ? model.actions.primary.href : undefined;
+  const download = model ? citationPdfHref(model.actions) : undefined;
   const abstract = pickLocale(book.abstract, book.abstractZh, book.abstractZhHans, locale);
   const pageUrl = urlFor(`/books/${book.slug}`, "en");
   const isOpenAccess = model?.products.some((p) => p.accessModel === "open-access") ?? false;
@@ -43,7 +49,7 @@ export function bookMetadata(book: Book, locale: Locale): Metadata {
       ? {
           citation_title: book.title + (book.subtitle ? `: ${book.subtitle}` : ""),
           citation_author: citationNames(book),
-          citation_publication_date: String(book.publicationYear),
+          ...(book.publicationYear ? { citation_publication_date: String(book.publicationYear) } : {}),
           citation_publisher: PUBLISHER,
           citation_language: iso639(book),
           ...(/^\d/.test(book.isbn) ? { citation_isbn: book.isbn } : {}),
@@ -67,7 +73,7 @@ export function bookJsonLd(book: Book, locale: Locale): Record<string, unknown> 
     ...(book.subtitle ? { alternateName: book.subtitle } : {}),
     [book.isEdited ? "editor" : "author"]: citationNames(book).map((name) => ({ "@type": "Person", name })),
     publisher: { "@type": "Organization", name: PUBLISHER },
-    ...(published ? { datePublished: String(book.publicationYear) } : { creativeWorkStatus: "Forthcoming" }),
+    ...(published ? (book.publicationYear ? { datePublished: String(book.publicationYear) } : {}) : { creativeWorkStatus: "Forthcoming" }),
     inLanguage: bookLangTag(book),
     ...(published && /^\d/.test(book.isbn) ? { isbn: book.isbn } : {}),
     ...(book.doi ? { sameAs: `https://doi.org/${book.doi}` } : {}),

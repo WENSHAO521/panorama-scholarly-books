@@ -118,7 +118,10 @@ export function resolvePublicationActions(input: ActionInput): ResolvedActions {
   }
   const has = (k: ActionKind) => actions.some((a) => a.kind === k);
   const avail = (v: BookProduct["availability"]) => products.some((p) => p.availability === v);
-  const restricted = products.some((p) => p.accessModel === "restricted" || p.availability === "not-for-sale");
+  // A discontinued product can no longer be supplied, even on request.
+  const restricted = products.some(
+    (p) => p.availability !== "discontinued" && (p.accessModel === "restricted" || p.availability === "not-for-sale"),
+  );
   const openAccess = has("download");
 
   if (restricted && !openAccess) add({ kind: "request-copy", priority: 2, href: mail("request-copy") });

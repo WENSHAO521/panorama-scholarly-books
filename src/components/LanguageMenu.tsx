@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { CaretDown, Check, Globe } from "@phosphor-icons/react/dist/ssr";
 import { LOCALES, HTML_LANG, getLocaleFromPathname, stripLocalePrefix, localeHref, type Locale } from "@/lib/locale";
@@ -18,6 +18,7 @@ const BUTTON_LABEL: Record<Locale, string> = {
     (used inside the mobile menu, where a popover would be redundant). */
 export default function LanguageMenu({ inline = false }: { inline?: boolean }) {
   const pathname = usePathname() || "/";
+  const router = useRouter();
   const current = getLocaleFromPathname(pathname);
   const basePath = stripLocalePrefix(pathname);
   const [open, setOpen] = useState(false);
@@ -54,6 +55,15 @@ export default function LanguageMenu({ inline = false }: { inline?: boolean }) {
     <Link
       key={loc}
       href={localeHref(basePath, loc)}
+      onClick={(e) => {
+        // Keep the reader's place: search, filters, view and in-page anchor
+        // carry over to the other language (filter values are language-neutral ids).
+        const extra = window.location.search + window.location.hash;
+        if (!extra || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        const target = localeHref(basePath, loc);
+        router.push(`${target.endsWith("/") ? target : `${target}/`}${extra}`);
+      }}
       lang={HTML_LANG[loc]}
       hrefLang={HTML_LANG[loc]}
       aria-current={loc === current ? "true" : undefined}
