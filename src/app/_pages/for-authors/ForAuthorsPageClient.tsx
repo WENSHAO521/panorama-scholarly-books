@@ -341,9 +341,8 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
   return (
     <>
       {/* Page header */}
-      <section className="bg-stone-soft border-b border-line pt-10 pb-12 lg:pt-14 lg:pb-16">
+      <section className="pt-10 pb-2 lg:pt-16 lg:pb-4">
         <Container>
-          <span className="rule-ww mb-5" aria-hidden="true" />
           <p className="rubric mb-4">
             {t.eyebrow}
           </p>
@@ -360,7 +359,7 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 pt-12 pb-12 lg:pt-16 lg:pb-16">
           {/* Sidebar */}
           <aside className="lg:col-span-3 mb-12 lg:mb-0">
-            <div className="sticky top-6 border-t-[3px] border-brand pt-4">
+            <div className="sticky top-6 border-t border-ink pt-5">
               <p className="eyebrow mb-4">
                 {t.onThisPage}
               </p>
@@ -395,7 +394,7 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
 
             {/* What we publish */}
             <section id="what-we-publish" className="mb-14 scroll-mt-24">
-              <h2 className="type-h2 mb-6 border-t-[3px] border-brand pt-4">
+              <h2 className="type-h3 mb-6 border-t border-ink pt-5">
                 {t.whatWePublish}
               </h2>
               <p className="font-serif text-body text-ink-2 leading-relaxed mb-8">
@@ -420,7 +419,7 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
 
             {/* Who can submit */}
             <section id="who-can-submit" className="mb-14 scroll-mt-24">
-              <h2 className="type-h2 mb-6 border-t-[3px] border-brand pt-4">
+              <h2 className="type-h3 mb-6 border-t border-ink pt-5">
                 {t.whoCanSubmit}
               </h2>
               <p className="font-serif text-body text-ink-2 leading-relaxed mb-4">
@@ -438,7 +437,7 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
 
             {/* Required documents */}
             <section id="required-documents" className="mb-14 scroll-mt-24">
-              <h2 className="type-h2 mb-6 border-t-[3px] border-brand pt-4">
+              <h2 className="type-h3 mb-6 border-t border-ink pt-5">
                 {t.requiredDocuments}
               </h2>
               <p className="font-serif text-body text-ink-2 mb-6">
@@ -461,7 +460,7 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
 
             {/* Proposal content */}
             <section id="proposal-content" className="mb-14 scroll-mt-24">
-              <h2 className="type-h2 mb-6 border-t-[3px] border-brand pt-4">
+              <h2 className="type-h3 mb-6 border-t border-ink pt-5">
                 {t.bookProposalContent}
               </h2>
               <p className="font-serif text-body text-ink-2 leading-relaxed mb-6">
@@ -479,14 +478,14 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
 
             {/* Review process */}
             <section id="review-process" className="mb-14 scroll-mt-24">
-              <h2 className="type-h2 mb-6 border-t-[3px] border-brand pt-4">
+              <h2 className="type-h3 mb-6 border-t border-ink pt-5">
                 {t.reviewProcess}
               </h2>
               <div className="flex flex-col gap-0 border-t border-line">
                 {processSteps.map((item, i) => (
                   <div key={item.step.en} className="border-b border-line py-5 grid grid-cols-1 sm:grid-cols-4 gap-2 items-start">
                     <div className="sm:col-span-1 flex items-start gap-3">
-                      <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand text-on-brand font-sans text-caption font-semibold tabular-nums shrink-0">
+                      <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-ink text-paper font-sans text-caption font-semibold tabular-nums shrink-0">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <p className="font-serif text-body text-ink font-medium">
@@ -503,7 +502,7 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
 
             {/* Manuscript requirements */}
             <section id="manuscript-requirements" className="mb-14 scroll-mt-24">
-              <h2 className="type-h2 mb-6 border-t-[3px] border-brand pt-4">
+              <h2 className="type-h3 mb-6 border-t border-ink pt-5">
                 {t.manuscriptRequirementsHeading}
               </h2>
               <dl className="flex flex-col border-t border-line">
@@ -518,7 +517,7 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
 
             {/* Submit */}
             <section id="submit" className="scroll-mt-24">
-              <h2 className="type-h2 mb-6 border-t-[3px] border-brand pt-4">
+              <h2 className="type-h3 mb-6 border-t border-ink pt-5">
                 {t.submitInquiry}
               </h2>
               <p className="font-serif text-body text-ink-2 leading-relaxed mb-8">

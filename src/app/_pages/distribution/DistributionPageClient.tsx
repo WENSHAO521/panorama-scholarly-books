@@ -132,7 +132,7 @@ const copy = {
   },
 } as const;
 
-const h2 = "type-h2 mb-6 border-t-[3px] border-brand pt-4 scroll-mt-6";
+const h2 = "type-h3 mb-6 border-t border-ink pt-5 scroll-mt-6";
 const para = "font-serif text-body text-ink-2 leading-relaxed";
 
 function RuledList({ items }: { items: readonly string[] }) {
@@ -161,9 +161,8 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <section className="bg-stone-soft border-b border-line pt-10 pb-12 lg:pt-14 lg:pb-16">
+      <section className="pt-10 pb-2 lg:pt-16 lg:pb-4">
         <Container>
-          <span className="rule-ww mb-5" aria-hidden="true" />
           <p className="rubric mb-4">{t.eyebrow}</p>
           <h1 className="type-h1 mb-4">{t.heading}</h1>
           <p className="lede max-w-[44em]">{t.subheading}</p>
@@ -173,7 +172,7 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 pt-12 pb-12 lg:pt-16 lg:pb-16">
           <aside className="lg:col-span-3 mb-12 lg:mb-0">
-            <div className="sticky top-6 border-t-[3px] border-brand pt-4">
+            <div className="sticky top-6 border-t border-ink pt-5">
               <p className="eyebrow mb-4">{t.onThisPage}</p>
               <ul className="flex flex-col gap-2">
                 {sections.map((s) => (

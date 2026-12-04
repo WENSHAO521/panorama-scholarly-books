@@ -286,7 +286,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
     <>
       {/* Inquiry type quick-links */}
       <section className="mb-14 lg:mb-16">
-        <h2 className="type-h3 mb-6 border-t-[3px] border-brand pt-4">
+        <h2 className="type-h3 mb-6 border-t border-ink pt-5">
           {t.selectInquiryHeading}
         </h2>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-line border border-line">
@@ -306,7 +306,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
       {/* Contact form */}
       <section>
-        <h2 className="type-h3 mb-2 border-t-[3px] border-brand pt-4">{t.contactFormHeading}</h2>
+        <h2 className="type-h3 mb-2 border-t border-ink pt-5">{t.contactFormHeading}</h2>
         <p className="font-serif text-body text-ink-2 mb-6">
           {t.contactFormNote}
         </p>

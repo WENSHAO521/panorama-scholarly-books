@@ -260,14 +260,13 @@ html[lang="zh-Hant"] {
   }
   .on-dark .rule-ww, .rule-ww.on-dark { border-color: var(--color-footer-accent); }
 
-  /* Rubric: a section label printed in cinnabar, as headings were rubricated
-     in manuscripts and as the seal sits on a colophon. Once per section. */
+  /* Rubric: a quiet section label in grey (December 2026; it was crimson). */
   .rubric {
     font-family: var(--font-sans);
     font-size: var(--text-meta);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.4;
-    color: var(--color-seal);
+    color: var(--color-ink-3);
   }
 
   .meta {
@@ -311,12 +310,14 @@ html[lang="zh-Hant"] {
     opacity: 0.5;
     cursor: not-allowed;
   }
+  /* December 2026: the main button is solid ink; crimson is kept for links
+     and the logo, so it keeps its meaning. */
   .btn-primary {
-    background: var(--color-brand);
-    color: var(--color-on-brand);
-    border-color: var(--color-brand);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    border-color: var(--color-ink);
   }
-  .btn-primary:hover { background: var(--color-brand-deep); border-color: var(--color-brand-deep); }
+  .btn-primary:hover { background: #000; border-color: #000; }
   .btn-primary:active { background: #000; }
 
   /* The main action on a book page: solid ink, so crimson stays for links. */

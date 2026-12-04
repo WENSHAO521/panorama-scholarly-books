@@ -48,14 +48,13 @@ export default function AuthorDetailClient({ author, locale }: { author: AuthorS
         </Container>
       </div>
 
-      <section className="bg-stone-soft border-b border-line pt-8 pb-12 lg:pt-10 lg:pb-16">
+      <section className="pt-8 pb-2 lg:pt-12 lg:pb-4">
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-6 items-start">
             <div className="md:col-span-2">
               <Monogram name={author.name} size="lg" />
             </div>
             <div className="md:col-span-9">
-              <span className="rule-ww mb-5" aria-hidden="true" />
               <p className="rubric mb-3">{t.eyebrow}</p>
               <h1 className="type-h1">{author.name}</h1>
               {locale === "en" && nameRomanizations[author.name] && (
@@ -69,7 +68,7 @@ export default function AuthorDetailClient({ author, locale }: { author: AuthorS
 
       <Container>
         <div className="py-12 lg:py-16">
-          <h2 className="type-h2 mb-8 border-t-[3px] border-brand pt-4">
+          <h2 className="type-h3 mb-8 border-t border-ink pt-5">
             {author.books.length === 1 ? t.title : t.titles}
           </h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 sm:gap-x-8 gap-y-12">
