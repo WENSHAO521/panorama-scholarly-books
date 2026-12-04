@@ -91,11 +91,11 @@ export default function ContactPageClient({ locale }: { locale: Locale }) {
                 </p>
                 <a
                   href="mailto:books@panorama-sg.com"
-                  className="font-serif text-base text-ink hover:text-seal transition-colors block"
+                  className="font-serif text-body text-ink hover:text-seal transition-colors block"
                 >
                   books@panorama-sg.com
                 </a>
-                <p className="font-serif text-[14px] text-ink-3 mt-1">
+                <p className="font-serif text-meta text-ink-3 mt-1">
                   {t.allInquiries}
                 </p>
               </div>
@@ -104,7 +104,7 @@ export default function ContactPageClient({ locale }: { locale: Locale }) {
                 <p className="eyebrow mb-4">
                   {t.location}
                 </p>
-                <p className="font-serif text-[16px] text-ink-2 leading-relaxed">
+                <p className="font-serif text-body text-ink-2 leading-relaxed">
                   {t.address}
                 </p>
               </div>
@@ -113,7 +113,7 @@ export default function ContactPageClient({ locale }: { locale: Locale }) {
                 <p className="eyebrow mb-4">
                   {t.responseTime}
                 </p>
-                <p className="font-serif text-[16px] text-ink-2 leading-relaxed">
+                <p className="font-serif text-body text-ink-2 leading-relaxed">
                   {t.responseTimeText}
                 </p>
               </div>

@@ -249,7 +249,7 @@ export default function BookDetailClient({
       {/* Breadcrumb */}
       <Container>
         <nav aria-label={t.breadcrumb} className="pt-6 lg:pt-8">
-          <ol className="flex items-center gap-2 font-sans text-[14px] text-ink-3 min-w-0">
+          <ol className="flex items-center gap-2 font-sans text-meta text-ink-3 min-w-0">
             <li>
               <Link href={localeHref("/books", locale)} className="inline-flex items-center gap-1.5 hover:text-seal hover:underline underline-offset-4">
                 <ArrowLeft size={14} aria-hidden="true" />
@@ -314,10 +314,10 @@ export default function BookDetailClient({
               </p>
             )}
             {locale === "en" && book.titleTranslation && (
-              <p className="font-serif text-[17px] text-ink-3 mt-3">[{book.titleTranslation}]</p>
+              <p className="font-serif text-body text-ink-3 mt-3">[{book.titleTranslation}]</p>
             )}
 
-            <p className="font-sans text-[16px] text-ink-2 mt-6">
+            <p className="font-sans text-ui text-ink-2 mt-6">
               <span className="text-ink-3">{book.isEdited ? commonLabel("Edited by", locale) : commonLabel("By", locale)}</span>{" "}
               {contributorNames.map(({ name, latin }, i) => (
                 <span key={name}>
@@ -356,7 +356,7 @@ export default function BookDetailClient({
               {keyFacts.map(([label, value]) => (
                 <div key={label} className="min-w-0">
                   <dt className="meta">{label}</dt>
-                  <dd className="font-sans text-[16px] text-ink mt-0.5 break-words">{value}</dd>
+                  <dd className="font-sans text-ui text-ink mt-0.5 break-words">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -375,7 +375,7 @@ export default function BookDetailClient({
                 <Quotes size={16} aria-hidden="true" /> {t.citeThisBook}
               </a>
               {(book.hasSampleChapter || !isRestricted) && (
-                <span className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:ml-3 font-sans text-[15px]">
+                <span className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:ml-3 font-sans text-ui">
                   {book.hasSampleChapter && <a href={mail("Sample Chapter Request")} className="link">{t.requestSample}</a>}
                   {!isRestricted && <a href={mail("Order Inquiry")} className="link">{t.orderInquiry}</a>}
                 </span>
@@ -396,7 +396,7 @@ export default function BookDetailClient({
                   <li key={id} className="shrink-0">
                     <a
                       href={`#${id}`}
-                      className="block whitespace-nowrap lg:whitespace-normal px-3 py-2 lg:py-1.5 lg:-ml-px lg:border-l-2 border-transparent font-sans text-[15px] text-ink-2 hover:text-seal hover:border-seal rounded-sm lg:rounded-none bg-stone-soft lg:bg-transparent"
+                      className="block whitespace-nowrap lg:whitespace-normal px-3 py-2 lg:py-1.5 lg:-ml-px lg:border-l-2 border-transparent font-sans text-ui text-ink-2 hover:text-seal hover:border-seal rounded-sm lg:rounded-none bg-stone-soft lg:bg-transparent"
                     >
                       {sectionLabel[id]}
                     </a>
@@ -427,8 +427,8 @@ export default function BookDetailClient({
                           isPart ? "pt-6 font-medium text-ink" : "text-ink-2"
                         }`}
                       >
-                        <span className="font-sans text-[13px] tabular-nums text-ink-3 pt-1">{String(i + 1).padStart(2, "0")}</span>
-                        <span className="font-serif text-[16.5px] leading-snug">{entry}</span>
+                        <span className="font-sans text-caption tabular-nums text-ink-3 pt-1">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="font-serif text-body leading-snug">{entry}</span>
                       </li>
                     );
                   })}
@@ -464,7 +464,7 @@ export default function BookDetailClient({
                 {fullDetails.map(([label, value]) => (
                   <div key={label} className="grid grid-cols-1 sm:grid-cols-[13rem_1fr] gap-x-6 gap-y-0.5 py-3 border-b border-line-soft">
                     <dt className="meta">{label}</dt>
-                    <dd className="font-sans text-[16px] text-ink break-words">{value}</dd>
+                    <dd className="font-sans text-ui text-ink break-words">{value}</dd>
                   </div>
                 ))}
               </dl>

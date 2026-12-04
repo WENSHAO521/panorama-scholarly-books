@@ -107,7 +107,7 @@ export default function SearchDialog({
             aria-label={t.title}
             aria-describedby={statusId}
             enterKeyHint="search"
-            className="flex-1 min-w-0 h-16 bg-transparent font-sans text-[17px] text-ink placeholder:text-ink-3 focus:outline-none"
+            className="flex-1 min-w-0 h-16 bg-transparent font-sans text-body text-ink placeholder:text-ink-3 focus:outline-none"
           />
           <button
             type="button"
@@ -136,7 +136,7 @@ export default function SearchDialog({
                     <BookCover book={book} />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-serif text-[17px] leading-snug text-ink" lang={bookLangTag(book)}>
+                    <p className="font-serif text-body leading-snug text-ink" lang={bookLangTag(book)}>
                       {book.title}
                     </p>
                     <p className="meta mt-0.5">

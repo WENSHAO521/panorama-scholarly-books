@@ -93,10 +93,10 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
 
                 {/* Scope + CTA */}
                 <div className="lg:col-span-2">
-                  <p className="font-serif text-[16px] text-ink-2 mb-2">
+                  <p className="font-serif text-body text-ink-2 mb-2">
                     {t.aimsScope}
                   </p>
-                  <p className="font-serif text-base text-ink-2 leading-relaxed mb-6">
+                  <p className="font-serif text-body text-ink-2 leading-relaxed mb-6">
                     {s.scope[locale]}
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4">
@@ -108,7 +108,7 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
                     </a>
                     <Link
                       href={localeHref("/for-authors", locale)}
-                      className="font-serif text-[16px] text-ink-2 hover:text-seal transition-colors self-center"
+                      className="font-serif text-body text-ink-2 hover:text-seal transition-colors self-center"
                     >
                       {t.authorGuidelines}
                     </Link>
@@ -123,10 +123,10 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
             <p className="eyebrow mb-3">
               {t.note}
             </p>
-            <p className="font-serif text-[16px] text-ink-2 leading-relaxed mb-3">
+            <p className="font-serif text-body text-ink-2 leading-relaxed mb-3">
               {t.noteP1}
             </p>
-            <p className="font-serif text-[16px] text-ink-2 leading-relaxed">
+            <p className="font-serif text-body text-ink-2 leading-relaxed">
               {t.noteP2Prefix}{" "}
               <a
                 href="mailto:books@panorama-sg.com?subject=New Series Proposal"

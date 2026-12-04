@@ -9,7 +9,7 @@ import { bookTypeLabel, licenseLabel, statusLabel } from "@/lib/i18nLabels";
 function Flags({ book, locale }: { book: Book; locale: Locale }) {
   return (
     <>
-      {book.status === "Forthcoming" && <span className="font-sans text-[14px] text-seal">{statusLabel("Forthcoming", locale)}</span>}
+      {book.status === "Forthcoming" && <span className="font-sans text-meta text-seal">{statusLabel("Forthcoming", locale)}</span>}
       {book.license === "CC BY-NC-ND 4.0" && <span className="tag">{licenseLabel("Open Access", locale)}</span>}
       <SampleBadge book={book} />
     </>
@@ -30,10 +30,10 @@ export default function BookCard({ book, locale }: { book: Book; locale: Locale 
         <p className="meta">
           {bookTypeLabel(book.bookType, locale)} · {book.publicationYear}
         </p>
-        <h3 className="font-serif text-[20px] leading-snug text-ink mt-1.5 group-hover:underline underline-offset-4 decoration-1 decoration-line-strong" lang={lang}>
+        <h3 className="font-serif text-lead leading-snug text-ink mt-1.5 group-hover:underline underline-offset-4 decoration-1 decoration-line-strong" lang={lang}>
           {book.title}
         </h3>
-        <p className="font-sans text-[15px] text-ink-2 mt-1.5" lang={lang}>{bookCredit(book)}</p>
+        <p className="font-sans text-ui text-ink-2 mt-1.5" lang={lang}>{bookCredit(book)}</p>
         <div className="flex flex-wrap gap-1.5 mt-3 empty:hidden">
           <Flags book={book} locale={locale} />
         </div>
@@ -75,11 +75,11 @@ export function BookEntry({
           </Link>
         </H>
         {book.subtitle && (
-          <p className="font-serif text-[17px] sm:text-lg text-ink-2 mt-2 leading-snug" lang={lang}>
+          <p className="font-serif text-body sm:text-lead text-ink-2 mt-2 leading-snug" lang={lang}>
             {book.subtitle}
           </p>
         )}
-        <p className="font-sans text-[15px] text-ink-2 mt-3">
+        <p className="font-sans text-ui text-ink-2 mt-3">
           <span lang={lang}>{bookCredit(book)}</span>
           <span className="text-ink-3"> · {book.publicationYear}</span>
         </p>

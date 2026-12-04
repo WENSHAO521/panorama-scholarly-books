@@ -176,10 +176,10 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
             <h2 className="type-h2 mb-6">
               {t.missionHeading}
             </h2>
-            <p className="font-serif text-lg text-ink-2 leading-relaxed mb-5">
+            <p className="font-serif text-lead text-ink-2 leading-relaxed mb-5">
               {t.missionP1}
             </p>
-            <p className="font-serif text-base text-ink-2 leading-relaxed mb-5">
+            <p className="font-serif text-body text-ink-2 leading-relaxed mb-5">
               {t.missionP2}
             </p>
           </section>
@@ -191,13 +191,13 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
             <h2 className="type-h2 mb-6">
               {t.scopeHeading}
             </h2>
-            <p className="font-serif text-base text-ink-2 leading-relaxed mb-6">
+            <p className="font-serif text-body text-ink-2 leading-relaxed mb-6">
               {t.scopeIntro}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-line rounded-lg overflow-hidden border border-line">
               {t.fields.map((field) => (
                 <div key={field} className="bg-surface px-5 py-4">
-                  <p className="font-serif text-[16px] text-ink-2">{field}</p>
+                  <p className="font-serif text-body text-ink-2">{field}</p>
                 </div>
               ))}
             </div>
@@ -216,8 +216,8 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
                   key={label}
                   className="grid grid-cols-2 border-b border-line py-4"
                 >
-                  <span className="font-serif text-[16px] text-ink-2">{label}</span>
-                  <span className="font-serif text-[16px] text-ink-2">{value}</span>
+                  <span className="font-serif text-body text-ink-2">{label}</span>
+                  <span className="font-serif text-body text-ink-2">{value}</span>
                 </div>
               ))}
             </div>
@@ -230,10 +230,10 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
             <h2 className="type-h2 mb-6">
               {t.standardsHeading}
             </h2>
-            <p className="font-serif text-base text-ink-2 leading-relaxed mb-5">
+            <p className="font-serif text-body text-ink-2 leading-relaxed mb-5">
               {t.standardsP1}
             </p>
-            <p className="font-serif text-base text-ink-2 leading-relaxed mb-5">
+            <p className="font-serif text-body text-ink-2 leading-relaxed mb-5">
               {t.standardsP2}
             </p>
             <Link
@@ -251,10 +251,10 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
             <h2 className="type-h2 mb-6">
               {t.relationshipHeading}
             </h2>
-            <p className="font-serif text-base text-ink-2 leading-relaxed mb-5">
+            <p className="font-serif text-body text-ink-2 leading-relaxed mb-5">
               {t.relationshipP1}
             </p>
-            <p className="font-serif text-base text-ink-2 leading-relaxed">
+            <p className="font-serif text-body text-ink-2 leading-relaxed">
               {t.relationshipP2}
             </p>
           </section>
@@ -268,10 +268,10 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
             </h2>
             <div className="border border-line p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-lg">
               <div>
-                <p className="font-serif text-[16px] text-ink-2 mb-1">{t.booksDepartment}</p>
+                <p className="font-serif text-body text-ink-2 mb-1">{t.booksDepartment}</p>
                 <a
                   href="mailto:books@panorama-sg.com"
-                  className="font-serif text-base text-ink hover:text-seal transition-colors"
+                  className="font-serif text-body text-ink hover:text-seal transition-colors"
                 >
                   books@panorama-sg.com
                 </a>

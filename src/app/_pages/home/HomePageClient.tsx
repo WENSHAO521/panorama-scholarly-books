@@ -202,10 +202,10 @@ function Shelf({ books, locale }: { books: Book[]; locale: Locale }) {
                     )}
                     <span className="tabular-nums"> · {b.publicationYear}</span>
                   </span>
-                  <span lang={lang} className="block font-serif text-[18px] leading-snug text-ink mt-1.5 group-hover:underline underline-offset-4 decoration-1 decoration-line-strong">
+                  <span lang={lang} className="block font-serif text-body leading-snug text-ink mt-1.5 group-hover:underline underline-offset-4 decoration-1 decoration-line-strong">
                     {b.title}
                   </span>
-                  <span lang={lang} className="block font-sans text-[14px] leading-snug text-ink-3 mt-1 line-clamp-2">{credit}</span>
+                  <span lang={lang} className="block font-sans text-meta leading-snug text-ink-3 mt-1 line-clamp-2">{credit}</span>
                 </span>
               </Link>
             </li>
@@ -303,7 +303,7 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
           <div className="mt-16 lg:mt-20 enter-2">
             <div className="flex items-baseline justify-between gap-6 mb-6">
               <p className="meta">{t.onShelf}</p>
-              <Link href={localeHref("/books", locale)} className="link font-sans text-[15px]">{t.allBooks}</Link>
+              <Link href={localeHref("/books", locale)} className="link font-sans text-ui">{t.allBooks}</Link>
             </div>
             <Shelf books={books} locale={locale} />
           </div>
@@ -348,8 +348,8 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
                       .slice(1, 7)
                       .map((c, i) => (
                         <li key={c} className="grid grid-cols-[2.5rem_1fr] gap-2 py-3 border-b border-line">
-                          <span className="tabular-nums text-ink-3 font-sans text-[14px] pt-[3px]">{i + 1}</span>
-                          <span className="font-serif text-[17px] leading-normal text-ink">{c}</span>
+                          <span className="tabular-nums text-ink-3 font-sans text-meta pt-[3px]">{i + 1}</span>
+                          <span className="font-serif text-body leading-normal text-ink">{c}</span>
                         </li>
                       ))}
                   </ol>
@@ -397,11 +397,11 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
           <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 lg:gap-x-12 -mt-4">
             {questions.map((item, i) => (
               <li key={item.q.en} className="grid gap-3 content-start py-8 border-t border-line">
-                <span className="font-sans text-[14px] text-ink-3 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-sans text-meta text-ink-3 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="type-question">{item.q[locale]}</h3>
                 <p className="text-ink-2">{item.a[locale]}</p>
                 {item.href && item.link && (
-                  <Link href={localeHref(item.href, locale)} className="link justify-self-start font-sans text-[15px]">{item.link[locale]}</Link>
+                  <Link href={localeHref(item.href, locale)} className="link justify-self-start font-sans text-ui">{item.link[locale]}</Link>
                 )}
               </li>
             ))}
