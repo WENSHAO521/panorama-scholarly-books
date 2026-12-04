@@ -1,0 +1,56 @@
+import type { BookWork } from "@/domain/publishing/types";
+
+/** Works in the official catalogue. Texts are the publisher's own copy. */
+export const works: BookWork[] = [
+  {
+    id: "chan-buddhism-sinicization-essays",
+    slug: "chan-buddhism-sinicization-collected-essays-cn",
+    title: "禅宗与佛教中国化论集",
+    subtitle: "少林七十字辈、寺院传承与佛典翻译研究（2016—2026）",
+    titleTranslations: { en: "Essays on Chan Buddhism and the Sinicization of Buddhism" },
+    abstract: { en: "Essays on Chan Buddhism and the Sinicization of Buddhism is a collection of research articles by the monastic scholar Shi Yanhan on Chan Buddhism and the sinicization of Buddhism, bringing together more than sixteen essays written between 2016 and 2026. The essays address a range of topics within this field, including the Shaolin seventy-character generational lineage and the sinicization of Buddhism, Chongyuan Monastery in Suzhou and the sinicization of Buddhism, and the translation of Buddhist scriptures and its role in sinicization. The collection offers a valuable contribution to contemporary scholarship on Chan Buddhism and the sinicization of Buddhism.", "zh-Hant": "《禪宗與佛教中國化論集》是釋延晗法師關於禪宗與佛教中國化研究文章的結集，收錄了2016年至2026年間與禪宗及佛教中國化相關的文章共計十六餘篇。書中論述涉及禪宗與佛教中國化的諸多方面，包括少林七十字輩與佛教的中國化、蘇州重元寺與佛教中國化、佛教經典翻譯與佛教中國化等內容的探討，對當代禪宗與佛教中國化研究而言有一定的價值。", "zh-Hans": "《禅宗与佛教中国化论集》是释延晗法师关于禅宗与佛教中国化研究文章的结集，收录了2016年至2026年间与禅宗及佛教中国化相关的文章共计十六余篇。书中论述涉及禅宗与佛教中国化的诸多方面，包括少林七十字辈与佛教的中国化、苏州重元寺与佛教中国化、佛教经典翻译与佛教中国化等内容的探讨，对当代禅宗与佛教中国化研究而言有一定的价值。" },
+    contributors: [{ contributorId: "shi-yanhan", role: "author", order: 1 }],
+    subjectIds: ["chan-buddhism", "buddhist-studies", "sinicization-of-buddhism"],
+    bookType: "monograph",
+    originalLanguage: "zh-Hans",
+    visibility: "public",
+    recordType: "production",
+  },
+  {
+    id: "china-development-strategy-policy-practice",
+    // Work-level slug for the planned set page; the two volume pages keep
+    // their existing URLs (see volumes.ts).
+    slug: "china-development-strategy-policy-practice-cn",
+    title: "中国发展战略与政策实践",
+    subtitle: "“十五五”时期的体制机制改革与现代化路径探索",
+    titleTranslations: { en: "China's Development Strategy and Policy Practice" },
+    // Volume-level abstracts are in volumes.ts. No set-level abstract has
+    // been supplied yet; none is written here.
+    abstract: {},
+    contributors: [
+      { contributorId: "song-chengwen", role: "editor", order: 1 },
+      { contributorId: "wu-mengzhou", role: "editor", order: 2 },
+      { contributorId: "wang-xinmeng", role: "editor", order: 3 },
+      { contributorId: "xu-rongli", role: "editor", order: 4 },
+      { contributorId: "chen-feifei", role: "editor", order: 5 },
+    ],
+    subjectIds: ["development-studies", "public-policy", "institutional-reform"],
+    bookType: "edited-volume",
+    originalLanguage: "zh-Hans",
+    visibility: "public",
+    recordType: "production",
+  },
+  {
+    id: "weight-of-institutions",
+    slug: "weight-of-institutions",
+    title: "The Weight of Institutions",
+    subtitle: "Formalism, Organizational Communication, and Work Attitudes in Chinese Universities",
+    abstract: { en: "The Weight of Institutions by Chengwen Song is a study of formalism, organizational communication and work attitudes in Chinese universities.", "zh-Hant": "宋成文所著《The Weight of Institutions》研究中國高校中的形式主義、組織傳播與工作態度。", "zh-Hans": "宋成文所著《The Weight of Institutions》研究中国高校中的形式主义、组织传播与工作态度。" },
+    contributors: [{ contributorId: "song-chengwen", role: "author", order: 1, creditedAs: "Chengwen Song" }],
+    subjectIds: ["higher-education", "organizational-communication", "public-administration"],
+    bookType: "monograph",
+    originalLanguage: "en",
+    visibility: "public",
+    recordType: "production",
+  },
+];
