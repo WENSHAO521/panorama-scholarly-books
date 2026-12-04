@@ -1,28 +1,27 @@
 "use client";
 
-import Link from "next/link";
 import { roleLabel, type AuthorSummary } from "@/data/authors";
 import Container from "@/components/Container";
+import Breadcrumb, { breadcrumbLabel } from "@/components/Breadcrumb";
 import Monogram from "@/components/Monogram";
 import BookCard from "@/components/BookCard";
-import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { pickLocale, localeHref, type Locale } from "@/lib/locale";
 
 const copy = {
   en: {
-    backToAuthors: "Back to authors",
+    authors: "Authors",
     title: "Title",
     titles: "Titles",
     affiliation: "Affiliation",
   },
   "zh-Hant": {
-    backToAuthors: "返回作者列表",
+    authors: "作者",
     title: "著作",
     titles: "著作",
     affiliation: "所屬機構",
   },
   "zh-Hans": {
-    backToAuthors: "返回作者列表",
+    authors: "作者",
     title: "著作",
     titles: "著作",
     affiliation: "所属机构",
@@ -37,17 +36,7 @@ export default function AuthorDetailClient({ author, locale }: { author: AuthorS
 
   return (
     <>
-      <div className="pt-6 lg:pt-8">
-        <Container>
-          <Link
-            href={localeHref("/authors", locale)}
-            className="font-sans text-meta text-ink-2 hover:text-brand transition-colors inline-flex items-center gap-2"
-          >
-            <ArrowLeft size={14} weight="light" />
-            {t.backToAuthors}
-          </Link>
-        </Container>
-      </div>
+      <Breadcrumb label={breadcrumbLabel[locale]} trail={[{ label: t.authors, href: localeHref("/authors", locale) }]} current={name} />
 
       <section className="pt-8 pb-2 lg:pt-12 lg:pb-4">
         <Container>

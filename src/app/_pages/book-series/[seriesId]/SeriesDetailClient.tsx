@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import Container from "@/components/Container";
+import Breadcrumb from "@/components/Breadcrumb";
 import BookCard from "@/components/BookCard";
 import { getSeriesBooks } from "@/data/books";
 import { series as allSeries, seriesTypeLabel, type BookSeries, type SeriesPerson } from "@/data/series";
@@ -88,20 +88,7 @@ export default function SeriesDetailClient({ series: s, locale }: { series: Book
 
   return (
     <>
-      <Container>
-        <nav aria-label={t.breadcrumb} className="pt-6 lg:pt-8">
-          <ol className="flex items-center gap-2 font-sans text-meta text-ink-3 min-w-0">
-            <li className="shrink-0">
-              <Link href={localeHref("/book-series", locale)} className="inline-flex items-center gap-1.5 hover:text-seal hover:underline underline-offset-4">
-                <ArrowLeft size={14} aria-hidden="true" />
-                {t.series}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="min-w-0 truncate text-ink-2" aria-current="page">{s.title[locale]}</li>
-          </ol>
-        </nav>
-      </Container>
+      <Breadcrumb label={t.breadcrumb} trail={[{ label: t.series, href: localeHref("/book-series", locale) }]} current={s.title[locale]} />
 
       <section className="pt-8 lg:pt-12">
         <Container>

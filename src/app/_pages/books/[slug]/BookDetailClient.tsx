@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Container from "@/components/Container";
+import Breadcrumb from "@/components/Breadcrumb";
 import BookCover from "@/components/BookCover";
 import ShareButton from "@/components/ShareButton";
 import BookCard, { volumeCountLabel } from "@/components/BookCard";
@@ -9,7 +10,7 @@ import CoverSwitcher from "@/components/CoverSwitcher";
 import TableOfContents from "@/components/TableOfContents";
 import CiteBlock from "@/components/CiteBlock";
 import Monogram from "@/components/Monogram";
-import { ArrowLeft, ArrowSquareOut, DownloadSimple, EnvelopeSimple, Quotes } from "@phosphor-icons/react/dist/ssr";
+import { ArrowSquareOut, DownloadSimple, EnvelopeSimple, Quotes } from "@phosphor-icons/react/dist/ssr";
 import type { Book } from "@/data/books";
 import { bookLangTag, getBookBySlug, getBookSeriesId, getRelatedBooks, getSetVolumes, nameRomanizations } from "@/data/books";
 import { getSeries } from "@/data/series";
@@ -376,30 +377,15 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
   return (
     <>
       {/* Breadcrumb */}
-      <Container>
-        <nav aria-label={t.breadcrumb} className="pt-6 lg:pt-8">
-          <ol className="flex items-center gap-2 font-sans text-meta text-ink-3 min-w-0">
-            <li className="shrink-0">
-              <Link href={localeHref("/books", locale)} className="inline-flex items-center gap-1.5 hover:text-seal hover:underline underline-offset-4">
-                <ArrowLeft size={14} aria-hidden="true" />
-                {t.books}
-              </Link>
-            </li>
-            {setBook && (
-              <>
-                <li aria-hidden="true">/</li>
-                <li className="min-w-0 truncate">
-                  <Link href={localeHref(`/books/${setBook.slug}`, locale)} className="hover:text-seal hover:underline underline-offset-4" lang={lang}>{setBook.title}</Link>
-                </li>
-              </>
-            )}
-            <li aria-hidden="true">/</li>
-            <li className="min-w-0 truncate text-ink-2" aria-current="page" lang={lang}>
-              {setBook && model?.volume ? volumeLabel(model.volume) : book.title}
-            </li>
-          </ol>
-        </nav>
-      </Container>
+      <Breadcrumb
+        label={t.breadcrumb}
+        trail={[
+          { label: t.books, href: localeHref("/books", locale) },
+          ...(setBook ? [{ label: setBook.title, href: localeHref(`/books/${setBook.slug}`, locale), lang }] : []),
+        ]}
+        current={setBook && model?.volume ? volumeLabel(model.volume) : book.title}
+        currentLang={lang}
+      />
 
       {/* ── Overview: cover · bibliographic overview · editions & access ── */}
       <Container>

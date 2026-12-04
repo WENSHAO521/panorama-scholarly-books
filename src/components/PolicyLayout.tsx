@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Container from "@/components/Container";
-import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
+import Breadcrumb, { breadcrumbLabel } from "@/components/Breadcrumb";
 import { usePathname } from "next/navigation";
 import { localeHref, type Locale } from "@/lib/locale";
 import { policies } from "@/app/_pages/policies/PoliciesPageClient";
@@ -25,9 +25,9 @@ export interface PolicyContent {
 }
 
 const chrome = {
-  en: { allPolicies: "All policies", policy: "Policy", lastUpdated: "Last updated:", contents: "Contents", others: "Policies" },
-  "zh-Hant": { allPolicies: "所有政策", policy: "政策", lastUpdated: "最後更新：", contents: "本頁內容", others: "出版政策" },
-  "zh-Hans": { allPolicies: "所有政策", policy: "政策", lastUpdated: "最后更新：", contents: "本页内容", others: "出版政策" },
+  en: { lastUpdated: "Last updated:", contents: "Contents", others: "Policies" },
+  "zh-Hant": { lastUpdated: "最後更新：", contents: "本頁內容", others: "出版政策" },
+  "zh-Hans": { lastUpdated: "最后更新：", contents: "本页内容", others: "出版政策" },
 } as const;
 
 export default function PolicyLayout({ content, locale }: { content: PolicyContent; locale: Locale }) {
@@ -36,12 +36,9 @@ export default function PolicyLayout({ content, locale }: { content: PolicyConte
 
   return (
     <>
-      <section className="pt-6 pb-2 lg:pb-4">
+      <Breadcrumb label={breadcrumbLabel[locale]} trail={[{ label: c.others, href: localeHref("/policies", locale) }]} current={content.title[locale]} />
+      <section className="pt-8 pb-2 lg:pt-12 lg:pb-4">
         <Container>
-          <Link href={localeHref("/policies", locale)} className="font-sans text-meta text-ink-2 hover:text-seal transition-colors inline-flex items-center gap-2 mb-8 lg:mb-10">
-            <ArrowLeft size={14} weight="regular" /> {c.allPolicies}
-          </Link>
-          <p className="kicker mb-4">{c.policy}</p>
           <h1 className="type-h1 mb-3">{content.title[locale]}</h1>
           <p className="font-sans text-meta text-ink-3">{c.lastUpdated} {content.updated[locale]}</p>
         </Container>
