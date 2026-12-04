@@ -80,48 +80,30 @@ export default function ContactPageClient({ locale }: { locale: Locale }) {
       </section>
 
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 py-12 lg:py-16">
-
-          {/* Left: contact info */}
-          <aside className="lg:col-span-1 lg:border-r border-line lg:pr-10 mb-12 lg:mb-0">
-            <div className="sticky top-24">
-              <div className="mb-10">
-                <p className="eyebrow mb-4">
-                  {t.email}
-                </p>
-                <a
-                  href="mailto:books@panorama-sg.com"
-                  className="font-serif text-body text-ink hover:text-seal transition-colors block"
-                >
-                  books@panorama-sg.com
-                </a>
-                <p className="font-serif text-meta text-ink-3 mt-1">
-                  {t.allInquiries}
-                </p>
-              </div>
-
-              <div className="mb-10">
-                <p className="eyebrow mb-4">
-                  {t.location}
-                </p>
-                <p className="font-serif text-body text-ink-2 leading-relaxed">
-                  {t.address}
-                </p>
-              </div>
-
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 pt-12 pb-12 lg:pt-16 lg:pb-16">
+          <aside className="lg:col-span-3 mb-12 lg:mb-0">
+            <dl className="sticky top-6 border-t-[3px] border-brand pt-4 flex flex-col gap-8">
               <div>
-                <p className="eyebrow mb-4">
-                  {t.responseTime}
-                </p>
-                <p className="font-serif text-body text-ink-2 leading-relaxed">
-                  {t.responseTimeText}
-                </p>
+                <dt className="eyebrow mb-2">{t.email}</dt>
+                <dd>
+                  <a href="mailto:books@panorama-sg.com" className="link font-serif text-lead break-all">
+                    books@panorama-sg.com
+                  </a>
+                  <p className="font-sans text-meta text-ink-3 mt-1">{t.allInquiries}</p>
+                </dd>
               </div>
-            </div>
+              <div className="border-t border-line pt-6">
+                <dt className="eyebrow mb-2">{t.location}</dt>
+                <dd className="font-serif text-body text-ink-2 leading-relaxed">{t.address}</dd>
+              </div>
+              <div className="border-t border-line pt-6">
+                <dt className="eyebrow mb-2">{t.responseTime}</dt>
+                <dd className="font-serif text-body text-ink-2 leading-relaxed">{t.responseTimeText}</dd>
+              </div>
+            </dl>
           </aside>
 
-          {/* Right: inquiry types + form */}
-          <main className="lg:col-span-2 lg:pl-10">
+          <main className="lg:col-span-8 lg:col-start-5">
             <ContactForm locale={locale} />
           </main>
         </div>

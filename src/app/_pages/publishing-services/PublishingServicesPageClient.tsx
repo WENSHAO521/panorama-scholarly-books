@@ -811,12 +811,26 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
         </Container>
       </section>
 
+      <nav aria-label={t.heading} className="border-b border-line">
+        <Container>
+          <ul className="flex gap-6 sm:gap-8 overflow-x-auto no-scrollbar">
+            {([["packages", t.coreHeading], ["print", t.physicalHeading], ["expedited", t.rushHeading], ["additional", t.additionalHeading], ["payment", t.paymentHeading]] as const).map(([id, label]) => (
+              <li key={id} className="shrink-0">
+                <a href={`#${id}`} className="block py-4 font-sans font-medium text-ui text-ink-2 hover:text-brand whitespace-nowrap transition-colors">
+                  {label.replace(/^(\d+\.\s*|[一二三四五六七八九十]+、)/, "")}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </nav>
+
       <Container>
         <div className="py-12 lg:py-16">
 
           {/* ───────────── 1. Core Packages ───────────── */}
-          <section className="mb-16">
-            <h2 className="type-h2 mb-3">
+          <section id="packages" className="mb-16 scroll-mt-6">
+            <h2 className="type-h2 mb-3 border-t-[3px] border-brand pt-4">
               {t.coreHeading}
             </h2>
             <p className="font-serif text-body text-ink-2 mb-8 max-w-[70ch]">
@@ -825,11 +839,11 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
             {/* Three packages read like columns of a price list: one ink rule
                 above, hairlines between, no boxes, badges or highlighted card. */}
-            <div className="grid grid-cols-1 md:grid-cols-3 border-t border-ink">
+            <div className="grid grid-cols-1 md:grid-cols-3 border-t-[3px] border-ink">
               {packages.map((pkg, i) => (
                 <div
                   key={pkg.id}
-                  className={`py-8 md:px-8 flex flex-col ${i > 0 ? "border-t md:border-t-0 md:border-l border-line" : "md:pl-0"} ${i === packages.length - 1 ? "md:pr-0" : ""}`}
+                  className={`py-8 md:px-8 flex flex-col ${pkg.featured ? "bg-stone-soft px-6 md:!px-8" : ""} ${i > 0 ? "border-t md:border-t-0 md:border-l border-line" : "md:pl-0"} ${i === packages.length - 1 ? "md:pr-0" : ""}`}
                 >
                   <p className="meta mb-4">
                     {L(pkg.label)}
@@ -992,8 +1006,8 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
           </section>
 
           {/* ───────────── 2. Physical Publication & Deposit ───────────── */}
-          <section className="mb-16">
-            <h2 className="type-h2 mb-6">
+          <section id="print" className="mb-16 scroll-mt-6">
+            <h2 className="type-h2 mb-6 border-t-[3px] border-brand pt-4">
               {t.physicalHeading}
             </h2>
 
@@ -1129,8 +1143,8 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
           </section>
 
           {/* ───────────── 3. Rush Tiers ───────────── */}
-          <section className="mb-16">
-            <h2 className="type-h2 mb-6">
+          <section id="expedited" className="mb-16 scroll-mt-6">
+            <h2 className="type-h2 mb-6 border-t-[3px] border-brand pt-4">
               {t.rushHeading}
             </h2>
 
@@ -1244,8 +1258,8 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
           </section>
 
           {/* ───────────── 4. Additional Services ───────────── */}
-          <section className="mb-16">
-            <h2 className="type-h2 mb-6">
+          <section id="additional" className="mb-16 scroll-mt-6">
+            <h2 className="type-h2 mb-6 border-t-[3px] border-brand pt-4">
               {t.additionalHeading}
             </h2>
 
@@ -1345,8 +1359,8 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
           </section>
 
           {/* ───────────── 5. Payment & Quotation Rules ───────────── */}
-          <section className="mb-16">
-            <h2 className="type-h2 mb-6">
+          <section id="payment" className="mb-16 scroll-mt-6">
+            <h2 className="type-h2 mb-6 border-t-[3px] border-brand pt-4">
               {t.paymentHeading}
             </h2>
             <ul className="flex flex-col gap-2 mb-4">
@@ -1361,7 +1375,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
           {/* Cancellation and refund */}
           <section className="mb-16">
-            <h2 className="type-h2 mb-4">
+            <h2 className="type-h2 mb-4 border-t-[3px] border-brand pt-4">
               {t.cancellationHeading}
             </h2>
             <p className="font-serif text-body text-ink-2 mb-5 leading-relaxed max-w-[70ch]">
@@ -1382,7 +1396,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
           {/* Manuscript review notice */}
           <section className="mb-16">
-            <h2 className="type-h2 mb-4">
+            <h2 className="type-h2 mb-4 border-t-[3px] border-brand pt-4">
               {t.declineHeading}
             </h2>
             <p className="font-serif text-body text-ink-2 mb-5 leading-relaxed max-w-[70ch]">
@@ -1406,7 +1420,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
           {/* CTA */}
           <div className="bg-stone p-8 md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <h2 className="type-h2 mb-3">
+              <h2 className="type-h2 mb-3 border-t-[3px] border-brand pt-4">
                 {t.ctaHeading}
               </h2>
               <p className="text-ink-2 leading-relaxed max-w-[60ch]">
