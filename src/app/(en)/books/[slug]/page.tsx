@@ -94,7 +94,7 @@ export default async function BookDetailPage({
   const citationAuthorList =
     formatPSGAuthorList(citationNames) +
     (book.isEdited ? (book.editors.length === 1 ? ", ed." : ", eds.") : "");
-  const citationPSG = `${citationAuthorList}. ${book.publicationYear}. ${book.title}${book.subtitle ? `: ${book.subtitle}` : ""}. ${book.placeOfPublication}: Panorama Scholarly Group Limited.${book.doi ? ` https://doi.org/${book.doi}` : ""}`;
+  const citationPSG = `${citationAuthorList.replace(/\.$/, "")}. ${book.publicationYear}. ${book.title}${book.subtitle ? `: ${book.subtitle}` : ""}. ${book.placeOfPublication}: Panorama Scholarly Group Limited.${book.doi ? ` https://doi.org/${book.doi}` : ""}`;
 
   // Structured data is only emitted for verified, real titles — see the
   // citationEligible guard in generateMetadata for the same rationale.

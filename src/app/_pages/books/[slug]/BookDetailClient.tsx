@@ -56,6 +56,7 @@ const copy = {
     downloadEpub: "Download EPUB",
     readMore: "Read the full description",
     published: "Published",
+    expected: "Expected",
     and: "and",
     backToBooks: "Back to books",
     forthcoming: "Forthcoming",
@@ -99,6 +100,7 @@ const copy = {
     downloadEpub: "下載 EPUB",
     readMore: "閱讀完整簡介",
     published: "出版",
+    expected: "預計出版",
     and: "及",
     backToBooks: "返回書目",
     forthcoming: "即將出版",
@@ -142,6 +144,7 @@ const copy = {
     downloadEpub: "下载 EPUB",
     readMore: "阅读完整简介",
     published: "出版",
+    expected: "预计出版",
     and: "及",
     backToBooks: "返回书目",
     forthcoming: "即将出版",
@@ -215,13 +218,13 @@ export default function BookDetailClient({
   );
 
   const keyFacts: [string, React.ReactNode][] = [
-    [t.published, `${book.publicationYear}`],
-    [metadataFieldLabel("ISBN", locale), <span key="isbn" className="tabular-nums">{book.isbn}</span>],
+    [book.status === "Forthcoming" ? t.expected : t.published, `${book.publicationYear}`],
+    ...(book.isbn ? [[metadataFieldLabel("ISBN", locale), <span key="isbn" className="tabular-nums">{book.isbn}</span>] as [string, React.ReactNode]] : []),
     ...(book.eisbn ? [[metadataFieldLabel("eISBN", locale), <span key="eisbn" className="tabular-nums">{book.eisbn}</span>] as [string, React.ReactNode]] : []),
     ...(book.doi
       ? [[metadataFieldLabel("DOI", locale), <a key="doi" href={`https://doi.org/${book.doi}`} className="link break-all">{book.doi}</a>] as [string, React.ReactNode]]
       : []),
-    [metadataFieldLabel("Pages", locale), `${book.pages}`],
+    ...(book.pages ? [[metadataFieldLabel("Pages", locale), `${book.pages}`] as [string, React.ReactNode]] : []),
     [metadataFieldLabel("Language", locale), languageLabel(book.language, locale)],
   ];
 
