@@ -5,9 +5,10 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, ArrowUp, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import { getLocaleFromPathname, localeHref, stripLocalePrefix, type Locale } from "@/lib/locale";
 import { series } from "@/data/series";
+import RssIcon from "@/components/RssIcon";
 
 type L = Record<Locale, string>;
-type FooterLink = { href: string; label: L; external?: boolean; hardNav?: boolean };
+type FooterLink = { href: string; label: L; external?: boolean; hardNav?: boolean; rss?: boolean };
 
 const columns: { heading: L; links: FooterLink[] }[] = [
   {
@@ -17,7 +18,7 @@ const columns: { heading: L; links: FooterLink[] }[] = [
       { href: "/book-series", label: { en: "Book series", "zh-Hant": "書系", "zh-Hans": "书系" } },
       { href: "/authors", label: { en: "Authors & editors", "zh-Hant": "作者與主編", "zh-Hans": "作者与主编" }, hardNav: true },
       { href: "/distribution", label: { en: "Distribution & orders", "zh-Hant": "發行與訂購", "zh-Hans": "发行与订购" } },
-      { href: "/feed.xml", label: { en: "New titles (RSS)", "zh-Hant": "新書訂閱（RSS）", "zh-Hans": "新书订阅（RSS）" }, external: true },
+      { href: "/feed.xml", label: { en: "New titles feed", "zh-Hant": "新書訂閱", "zh-Hans": "新书订阅" }, external: true, rss: true },
     ],
   },
   {
@@ -112,8 +113,10 @@ function FooterAnchor({ link, locale }: { link: FooterLink; locale: Locale }) {
   if (link.external) {
     const internal = link.href.startsWith("/");
     return (
-      <a href={link.href} {...(internal ? {} : { target: "_blank", rel: "noopener noreferrer" })} className={linkCls}>
+      <a href={link.href} {...(internal ? {} : { target: "_blank", rel: "noopener noreferrer" })} className={link.rss ? linkCls.replace("draw inline", "inline-flex items-center gap-2") : linkCls} {...(link.rss ? { type: "application/rss+xml" } : {})}>
+        {link.rss && <RssIcon size={14} />}
         {link.label[locale]}
+        {link.rss && <span className="sr-only"> (RSS)</span>}
       </a>
     );
   }

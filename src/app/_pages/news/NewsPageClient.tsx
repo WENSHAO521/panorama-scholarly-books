@@ -1,4 +1,4 @@
-import { RssSimple } from "@phosphor-icons/react/dist/ssr";
+import RssIcon from "@/components/RssIcon";
 import Container from "@/components/Container";
 import PageHeader, { Photo } from "@/components/PageHeader";
 import { getAllAnnouncements } from "@/data/announcements";
@@ -48,7 +48,7 @@ export default function NewsPageClient({ locale }: { locale: Locale }) {
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-24 rounded-[var(--radius-lg)] bg-stone-soft p-6">
               <p className="font-sans font-medium text-ui text-ink inline-flex items-center gap-2">
-                <RssSimple size={18} aria-hidden="true" />
+                <RssIcon size={20} />
                 {t.feed}
               </p>
               <p className="meta mt-2">{t.feedNote}</p>
