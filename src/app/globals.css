@@ -763,7 +763,7 @@ html[lang="zh-Hant"] {
 @layer components {
   .section { padding-block: clamp(4rem, 2.5rem + 6vw, 8rem); }
   .section-sm { padding-block: clamp(3rem, 2rem + 4vw, 5.5rem); }
-  .section + .section:not(.band-ink):not(.band-stone) { padding-top: 0; }
+  .section:not(.band-ink):not(.band-stone) + .section:not(.band-ink):not(.band-stone) { padding-top: 0; }
 
   .section-head {
     display: flex;
