@@ -8,7 +8,7 @@
  *
  *   npm run build && npm run validate:export
  */
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { sampleBooks } from "../tests/fixtures/sample-books";
 import { books, catalogue } from "@/data/books";
@@ -45,12 +45,22 @@ for (const b of books.filter((x) => !publicSlugs.has(x.slug))) {
 // A real contributor may also appear in a fixture; never flag those.
 for (const b of catalogue) for (const n of [...b.authors, ...b.editors, b.title]) markers.delete(n);
 
+// pdfUrl/epubUrl are only set by the adapter for downloads that pass
+// canPublicDownload (open access, published, licensed, public).
 const authorisedDownloads = new Set(
   catalogue.flatMap((b) => [b.pdfUrl, b.epubUrl]).filter((u): u is string => !!u && u.startsWith("/")),
 );
 
 const files = walk(out);
 const problems: string[] = [];
+
+// Every authorised same-site download must actually be in the export.
+for (const url of authorisedDownloads) {
+  if (!existsSync(path.join(out, url))) problems.push(`${url}: authorised download is linked but missing from the export`);
+}
+for (const required of ["_headers", "version.json", "sitemap.xml", "robots.txt"]) {
+  if (!existsSync(path.join(out, required))) problems.push(`/${required}: missing from the export`);
+}
 for (const file of files) {
   const rel = "/" + path.relative(out, file).split(path.sep).join("/");
   if (FULLTEXT.test(file) && !authorisedDownloads.has(rel)) {
