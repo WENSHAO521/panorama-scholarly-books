@@ -195,7 +195,11 @@ export function toLegacySetBooks(set: PublicationSet): Book[] {
     out.push({
       ...record,
       format: record.format.length ? record.format : formats,
-      license: getSetProducts(set, edition.id)[0]?.license ?? memberProducts[0]?.license ?? record.license,
+      // Set-level products already resolved the licence in legacyRecord
+      // (open access first). Members are only a fallback, with the same rule.
+      license: getSetProducts(set, edition.id).length
+        ? record.license
+        : (memberProducts.find((p) => p.accessModel === "open-access" && p.license) ?? memberProducts[0])?.license ?? record.license,
       volumeSlugs: volumes.map((v) => v.slug),
     });
   }

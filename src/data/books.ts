@@ -134,6 +134,30 @@ export function getShelfBook(workId: string): Book | undefined {
   return shelf.find((b) => b.workId === workId);
 }
 
+/**
+ * The page a homepage feature points at: the configured volume, else the
+ * configured edition's set page or its first volume, else the work's shelf
+ * record. Never a record from a different edition than the one configured.
+ */
+type FeatureRef = { work: { id: string }; edition?: { id: string }; volume?: { slug: string } };
+
+/** Pure resolver over given record lists, so it can be tested on fixtures. */
+export function resolveFeatureBook(records: { sets: Book[]; volumes: Book[]; shelf: Book[] }, sel: FeatureRef): Book | undefined {
+  if (sel.volume) {
+    const slug = sel.volume.slug;
+    return records.volumes.find((b) => b.slug === slug) ?? records.sets.find((b) => b.slug === slug);
+  }
+  if (sel.edition) {
+    const id = sel.edition.id;
+    return records.sets.find((b) => b.editionId === id) ?? records.volumes.find((b) => b.editionId === id);
+  }
+  return records.shelf.find((b) => b.workId === sel.work.id);
+}
+
+export function getFeatureBook(sel: FeatureRef): Book | undefined {
+  return resolveFeatureBook({ sets: setBooks, volumes: catalogue, shelf }, sel);
+}
+
 /** Volume records of a set page, in volume order. */
 export function getSetVolumes(set: Book): Book[] {
   return (set.volumeSlugs ?? []).map((s) => catalogue.find((b) => b.slug === s)).filter((b): b is Book => !!b);

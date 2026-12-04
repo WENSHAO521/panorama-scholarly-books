@@ -6,7 +6,7 @@ import { toLegacySetBooks, toLegacyBooks } from "@/domain/publishing/migration";
 import type { PublicationSet, TocNode } from "@/domain/publishing/types";
 import { publications } from "@/data/publications";
 import { featuredPublications } from "@/data/featured";
-import { bookPages, catalogue, getSetVolumes, setBooks, shelf } from "@/data/books";
+import { bookPages, catalogue, getFeatureBook, getSetVolumes, resolveFeatureBook, setBooks, shelf } from "@/data/books";
 import { getVolumeNav } from "@/lib/catalogue";
 import { countNodes, hasPageLabels, isCollapsible, maxDepth, tocTitle } from "@/lib/toc";
 import { fixtureSet } from "../fixtures/publications";
@@ -178,4 +178,45 @@ test("entry titles: original on the book's language page, publisher translation 
   assert.deepEqual(tocTitle(n, "en", "zh-Hans"), { text: "Xueting Fuyu's View of Gratitude", lang: "en" });
   const bare: TocNode = { id: "y", type: "other", title: "后记" };
   assert.deepEqual(tocTitle(bare, "en", "zh-Hans"), { text: "后记", lang: "zh-Hans" });
+});
+
+// ─── Codex review fixes (PR #24) ────────────────────────────────────────────
+
+test("set licence: open-access set product wins over an all-rights-reserved print set product", () => {
+  const set = clone();
+  set.products.push({ id: "fx-set-oa-pdf", editionId: "fx-set-ed1", scope: "complete-set", format: "pdf", availability: "available", accessModel: "open-access", license: "CC BY-NC-ND 4.0", download: { url: "/downloads/fx-set.pdf", publicAccess: true } });
+  const [rec] = toLegacySetBooks(set);
+  assert.equal(rec.license, "CC BY-NC-ND 4.0");
+  assert.ok(rec.format.includes("Open Access"));
+});
+
+test("set licence: without set products, members are the fallback, open access first", () => {
+  const set = clone();
+  set.products = set.products.filter((p) => p.scope !== "complete-set");
+  set.products.push({ id: "fx-set-v1-oa", editionId: "fx-set-ed1", volumeId: "fx-set-v1", scope: "single-volume", format: "pdf", availability: "available", accessModel: "open-access", license: "CC BY-NC-ND 4.0", download: { url: "/downloads/fx-set-v1.pdf", publicAccess: true } });
+  assert.equal(toLegacySetBooks(set)[0].license, "CC BY-NC-ND 4.0");
+});
+
+test("featured book follows the configured edition, not the newest one", () => {
+  const set = clone();
+  const volumes = toLegacyBooks(set);
+  const sets = toLegacySetBooks(set);
+  const shelfRecs = [...volumes].sort((a, b) => (b.publicationYear ?? 0) - (a.publicationYear ?? 0));
+  const sel = selectFeatured(set, [{ workId: "fx-editions", editionId: "fx-editions-ed1", enabled: true, priority: 1 }])!;
+  assert.equal(sel.edition.id, "fx-editions-ed1");
+  const book = resolveFeatureBook({ sets, volumes, shelf: shelfRecs }, sel)!;
+  assert.equal(book.editionId, "fx-editions-ed1");
+  assert.equal(book.slug, "fx-editions-1st");
+  // A multi-volume edition resolves to its set page; a volume to that volume.
+  const setSel = selectFeatured(set, [{ workId: "fx-set", enabled: true }])!;
+  assert.equal(resolveFeatureBook({ sets, volumes, shelf: shelfRecs }, setSel)!.slug, "fx-set");
+  const volSel = selectFeatured(set, [{ workId: "fx-set", volumeId: "fx-set-v2", enabled: true }])!;
+  assert.equal(resolveFeatureBook({ sets, volumes, shelf: shelfRecs }, volSel)!.slug, "fx-set-vol2");
+});
+
+test("official featured book resolves to its own edition", () => {
+  const sel = selectFeatured(publications, featuredPublications)!;
+  const book = getFeatureBook(sel)!;
+  assert.equal(book.workId, sel.work.id);
+  assert.equal(book.editionId, sel.edition.id);
 });

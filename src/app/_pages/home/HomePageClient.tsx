@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { bookLangTag, getBookBySlug, getShelfBook, nameRomanizations, type Book } from "@/data/books";
+import { bookLangTag, getFeatureBook, getShelfBook, nameRomanizations, type Book } from "@/data/books";
 import { publications } from "@/data/publications";
 import { featuredPublications } from "@/data/featured";
 import { getHomeSections } from "@/domain/publishing/selectors";
@@ -142,8 +142,8 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
   const u = ui[locale];
   const sections = getHomeSections(publications, featuredPublications);
   const feature = sections.featured;
-  // A configured volume is featured as that volume; otherwise as the work.
-  const book = feature ? (feature.volume ? getBookBySlug(feature.volume.slug) : undefined) ?? getShelfBook(feature.work.id) : undefined;
+  // A configured volume is featured as that volume, an edition as that edition.
+  const book = feature ? getFeatureBook(feature) : undefined;
   const published = shelfOf(sections.published.map((w) => w.id));
   const forthcoming = shelfOf(sections.forthcoming.map((w) => w.id));
   const listed = new Set([...published.slice(0, SHELF_LIMIT), ...forthcoming.slice(0, SHELF_LIMIT)].map((b) => b.workId));
