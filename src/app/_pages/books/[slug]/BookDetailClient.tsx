@@ -6,7 +6,6 @@ import BookCover from "@/components/BookCover";
 import BookCard from "@/components/BookCard";
 import CiteBlock from "@/components/CiteBlock";
 import Monogram from "@/components/Monogram";
-import SampleBadge from "@/components/SampleBadge";
 import { ArrowLeft, DownloadSimple, EnvelopeSimple, Quotes } from "@phosphor-icons/react/dist/ssr";
 import type { Book } from "@/data/books";
 import { slugifyName, bookLangTag, getRelatedBooks, nameRomanizations } from "@/data/books";
@@ -305,7 +304,6 @@ export default function BookDetailClient({
               {book.status === "Forthcoming" && <span className="eyebrow">· {t.forthcoming}</span>}
               {isOpenAccess && <span className="eyebrow">· {licenseLabel("Open Access", locale)}</span>}
               {isRestricted && <span className="eyebrow">· {licenseLabel("Not for Sale", locale)}</span>}
-              <SampleBadge book={book} />
             </div>
 
             <h1 className="type-h1 mt-4" lang={lang}>{book.title}</h1>
@@ -323,19 +321,14 @@ export default function BookDetailClient({
               {contributorNames.map(({ name, latin }, i) => (
                 <span key={name}>
                   {i > 0 && (i === contributorNames.length - 1 ? ` ${t.and} ` : ", ")}
-                  {book.citationEligible ? (
-                    // Plain <a>, not next/link: client-side transitions into a
-                    // unicode author slug 404 on static hosting.
-                    <a href={`${localeHref(`/authors/${slugifyName(name)}`, locale)}/`} className="link font-medium">
-                      <span lang={lang}>{name}</span>
-                      {latin && <span className="font-normal"> ({latin})</span>}
-                    </a>
-                  ) : (
-                    <span className="font-medium">{name}</span>
-                  )}
+                  {/* Plain <a>, not next/link: client-side transitions into a
+                      unicode author slug 404 on static hosting. */}
+                  <a href={`${localeHref(`/authors/${slugifyName(name)}`, locale)}/`} className="link font-medium">
+                    <span lang={lang}>{name}</span>
+                    {latin && <span className="font-normal"> ({latin})</span>}
+                  </a>
                 </span>
               ))}
-              {!book.citationEligible && contributorNames.length === 0 && credit}
             </p>
 
             <p className="meta mt-2">

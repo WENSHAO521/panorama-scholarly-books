@@ -1,6 +1,5 @@
 import type { Book } from "@/data/books";
-import { bookCredit, bookLangTag, isSampleBook } from "@/data/books";
-import BookCoverSVG from "@/components/BookCoverSVG";
+import { bookCredit, bookLangTag } from "@/data/books";
 
 interface BookCoverProps {
   book: Book;
@@ -28,14 +27,6 @@ export default function BookCover({ book, alt = "", eager = false, className = "
         decoding="async"
         className={`book-frame block w-full h-auto ${className}`}
       />
-    );
-  }
-
-  if (isSampleBook(book)) {
-    return (
-      <div className={`book-frame aspect-[2/3] overflow-hidden [&>svg]:w-full [&>svg]:h-full ${className}`} role={alt ? "img" : undefined} aria-label={alt || undefined}>
-        <BookCoverSVG {...book} />
-      </div>
     );
   }
 

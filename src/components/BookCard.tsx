@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Book } from "@/data/books";
 import { bookCredit, bookLangTag } from "@/data/books";
 import BookCover from "@/components/BookCover";
-import SampleBadge from "@/components/SampleBadge";
 import { localeHref, pickLocale, type Locale } from "@/lib/locale";
 import { bookTypeLabel, licenseLabel, statusLabel } from "@/lib/i18nLabels";
 
@@ -11,7 +10,6 @@ function Flags({ book, locale }: { book: Book; locale: Locale }) {
     <>
       {book.status === "Forthcoming" && <span className="font-sans text-meta text-ink-3">{statusLabel("Forthcoming", locale)}</span>}
       {book.license === "CC BY-NC-ND 4.0" && <span className="tag">{licenseLabel("Open Access", locale)}</span>}
-      <SampleBadge book={book} />
     </>
   );
 }

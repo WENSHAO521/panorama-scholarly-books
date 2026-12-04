@@ -32,3 +32,5 @@ jobs:
         run: npm run build
       - name: Permanent routes still exported
         run: npm run validate:routes
+      - name: No fixtures, drafts or unauthorised full text in the export
+        run: npm run validate:export
