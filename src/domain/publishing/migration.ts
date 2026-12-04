@@ -1,0 +1,187 @@
+/**
+ * Legacy Book Adapter.
+ *
+ * Existing pages and components read the flat `Book` shape. Until each of
+ * them is migrated, this adapter derives one `Book` per book page (one per
+ * volume) from the publication model. It is a pure function: running it
+ * again yields the same records, never duplicates.
+ *
+ * The adapter must reproduce the pre-migration records exactly; see
+ * tests/unit/legacy-adapter.test.ts and tests/baseline/legacy-books.json.
+ */
+import type { Book, BookType } from "@/data/books";
+import type {
+  BookProduct,
+  BookTypeId,
+  ContributorCredit,
+  LocalizedText,
+  ProductFormat,
+  PublicationSet,
+  TocNode,
+  TocNodeType,
+} from "./types";
+import { editionYear, getContributor, getVolumeProducts, getVolumes } from "./selectors";
+
+const LEGACY_BOOK_TYPE: Record<BookTypeId, BookType> = {
+  monograph: "Monograph",
+  "edited-volume": "Edited Volume",
+  textbook: "Textbook",
+  "research-report": "Research Report",
+  "conference-proceedings": "Conference Proceedings",
+};
+
+const LEGACY_FORMAT: Record<ProductFormat, string> = {
+  hardcover: "Hardcover",
+  paperback: "Paperback",
+  pdf: "PDF eBook",
+  epub: "EPUB",
+  other: "Other",
+};
+
+const LEGACY_LANGUAGE: Record<string, string> = {
+  en: "English",
+  "zh-Hans": "Chinese (Simplified)",
+  "zh-Hant": "Chinese (Traditional)",
+  de: "German",
+};
+
+const PRINT: ProductFormat[] = ["hardcover", "paperback"];
+const DIGITAL: ProductFormat[] = ["pdf", "epub"];
+
+function creditedNames(set: PublicationSet, credits: ContributorCredit[], role: ContributorCredit["role"]): string[] {
+  return credits
+    .filter((c) => c.role === role)
+    .sort((a, b) => a.order - b.order)
+    .map((c) => c.creditedAs ?? getContributor(set, c.contributorId)?.displayName ?? c.contributorId);
+}
+
+function flattenToc(nodes: TocNode[]): TocNode[] {
+  return nodes.flatMap((n) => [n, ...flattenToc(n.children ?? [])]);
+}
+
+/** One string list per locale, as the legacy fields expect. */
+function legacyToc(nodes: TocNode[] | undefined, bookLanguage: string) {
+  const flat = flattenToc(nodes ?? []);
+  const forLocale = (loc: "en" | "zh-Hant" | "zh-Hans"): string[] | undefined => {
+    if (flat.length === 0) return undefined;
+    if (bookLanguage === loc) return flat.map((n) => n.title);
+    const list = flat.map((n) => n.titleTranslations?.[loc]);
+    return list.every((x): x is string => !!x) ? list : undefined;
+  };
+  return {
+    tableOfContents: forLocale("en") ?? flat.map((n) => n.title),
+    tableOfContentsZh: forLocale("zh-Hant"),
+    tableOfContentsZhHans: forLocale("zh-Hans"),
+  };
+}
+
+function pickText(t: LocalizedText | undefined) {
+  return { en: t?.en, zhHant: t?.["zh-Hant"], zhHans: t?.["zh-Hans"] };
+}
+
+function compact<T extends object>(o: T): T {
+  return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
+}
+
+export function toLegacyBooks(set: PublicationSet): Book[] {
+  const books: Book[] = [];
+  for (const work of set.works) {
+    for (const edition of set.editions.filter((e) => e.workId === work.id)) {
+      // The legacy shape has no "withdrawn" status; such editions are not
+      // shown by legacy pages. (None exist in the official data.)
+      if (edition.publicationStatus === "withdrawn") continue;
+      for (const volume of getVolumes(set, edition.id)) {
+        const products: BookProduct[] = getVolumeProducts(set, volume.id);
+        const print = products.find((p) => PRINT.includes(p.format));
+        const digital = products.find((p) => DIGITAL.includes(p.format) && p.isbn);
+        const authors = creditedNames(set, work.contributors, "author");
+        const editors = creditedNames(set, work.contributors, "editor");
+        const isEdited = editors.length > 0 && authors.length === 0;
+        const abstract = pickText(volume.abstract ?? work.abstract);
+        const bioNames = new Map(
+          work.contributors
+            .filter((c) => c.role === (isEdited ? "editor" : "author"))
+            .sort((a, b) => a.order - b.order)
+            .map((c) => [c.contributorId, c.creditedAs ?? getContributor(set, c.contributorId)?.displayName ?? c.contributorId]),
+        );
+        const authorBio = [...bioNames]
+          .map(([id, name]) => ({ name, bio: getContributor(set, id)?.biography }))
+          .filter((x) => x.bio?.en)
+          .map(({ name, bio }) => compact({ name, bio: bio!.en!, bioZh: bio!["zh-Hant"], bioZhHans: bio!["zh-Hans"] }));
+        const formats = products.map((p) => LEGACY_FORMAT[p.format]);
+        if (products.some((p) => p.accessModel === "open-access")) formats.push("Open Access");
+        const download = (f: ProductFormat) => products.find((p) => p.format === f && p.download?.publicAccess)?.download?.url;
+
+        books.push(
+          compact<Book>({
+            recordType: work.recordType,
+            visibility: work.visibility,
+            workId: work.id,
+            editionId: edition.id,
+            volumeId: volume.id,
+            slug: volume.slug,
+            title: volume.title ?? work.title,
+            titleTranslation: volume.titleTranslations?.en ?? work.titleTranslations?.en,
+            subtitle: work.subtitle,
+            authors,
+            editors,
+            isEdited,
+            publisher: edition.publisher,
+            placeOfPublication: edition.placeOfPublication ?? "",
+            publicationYear: editionYear(edition) ?? 0,
+            isbn: print?.isbn ?? "",
+            eisbn: digital?.isbn,
+            doi: edition.doi ?? products.find((p) => p.doi)?.doi,
+            language: LEGACY_LANGUAGE[edition.language] ?? edition.language,
+            pages: volume.pages,
+            format: formats,
+            subjectArea: work.subjectIds.map((id) => set.subjects.find((s) => s.id === id)?.label.en ?? id),
+            bookType: LEGACY_BOOK_TYPE[work.bookType],
+            status: edition.publicationStatus === "published" ? "Published" : "Forthcoming",
+            abstract: abstract.en ?? "",
+            abstractZh: abstract.zhHant,
+            abstractZhHans: abstract.zhHans,
+            ...legacyToc(volume.tableOfContents, edition.language),
+            authorBio,
+            hasSampleChapter: volume.sampleChapterOnRequest ?? false,
+            coverTone: volume.coverTone ?? "white",
+            coverImage: volume.coverImage,
+            coverSize: volume.coverSize,
+            citationEligible: edition.citationEligible,
+            license: (print ?? products[0])?.license ?? "All Rights Reserved",
+            pdfUrl: download("pdf"),
+            epubUrl: download("epub"),
+          }),
+        );
+      }
+    }
+  }
+  return books;
+}
+
+// ─── Table of contents: legacy string[] → TocNode[] ─────────────────────────
+
+const TOC_PATTERNS: [RegExp, TocNodeType][] = [
+  [/^(preface|foreword|editors?['’]? preface|序言?|前言|編者序|编者序)(\b|[（(：:\s]|$)/i, "preface"],
+  [/^(introduction|editors?['’]? introduction|導論|导论|編者導言|编者导言|緒論|绪论)/i, "introduction"],
+  [/^(part\s+[ivxlc\d]+|第[一二三四五六七八九十百]+(部分|編|编))/i, "part"],
+  [/^(chapter\s+\d+|\d+\.\s|第[一二三四五六七八九十百]+章)/i, "chapter"],
+  [/^(conclusion|結論|结论)/i, "conclusion"],
+  [/^(appendix|附錄|附录)/i, "appendix"],
+  [/^(bibliography|references|參考書目|參考文獻|参考文献)$/i, "bibliography"],
+  [/^(index|索引)$/i, "index"],
+  [/^(afterword|後記|后记|notes on contributors|作者簡介|作者简介)$/i, "back-matter"],
+];
+
+/**
+ * Converts a legacy flat list into TocNodes without changing a single title
+ * or the order. Entries that cannot be classified with confidence become
+ * type "other" for the data maintainer to confirm. No page labels are made up.
+ */
+export function tocFromLegacyStrings(entries: string[], idPrefix: string): TocNode[] {
+  return entries.map((title, i) => ({
+    id: `${idPrefix}-${String(i + 1).padStart(2, "0")}`,
+    type: TOC_PATTERNS.find(([re]) => re.test(title.trim()))?.[1] ?? "other",
+    title,
+  }));
+}
