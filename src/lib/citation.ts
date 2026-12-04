@@ -39,7 +39,12 @@ export function bibtexCitation(book: Book): string {
   const names = book.isEdited ? book.editors : book.authors;
   const firstName = names[0] ?? "anon";
   const keyName = (nameRomanizations[firstName] ?? firstName).split(/\s+/).pop()!.toLowerCase().replace(/[^a-z]/g, "") || "psb";
-  const key = `${keyName}${book.publicationYear}`;
+  // Name + year alone collides for an author's several titles (and the
+  // volumes of a set), so add the slug's first significant word and volume.
+  const slugWords = book.slug.split("-");
+  const titleWord = slugWords.find((w) => !/^(the|a|an|of|and|in|on|for|cn)$/.test(w)) ?? "";
+  const volume = slugWords.find((w) => /^vol\d+$/.test(w)) ?? "";
+  const key = `${keyName}${book.publicationYear}${titleWord}${volume}`;
   const lines = [
     `  ${book.isEdited ? "editor" : "author"} = {${names.join(" and ")}}`,
     `  title = {${book.title}${book.subtitle ? `: ${book.subtitle}` : ""}}`,
