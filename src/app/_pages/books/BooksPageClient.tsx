@@ -251,7 +251,7 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
           {/* Refine panel on the left, as on most press catalogues */}
           {!fewTitles && (
           <aside className="lg:col-span-3">
-            <div className="lg:sticky lg:top-6 grid gap-5">
+            <div className="lg:sticky lg:top-28 grid gap-5">
               {searchForm}
               <fieldset className="grid grid-cols-2 lg:grid-cols-1 gap-4 lg:border-t lg:border-line lg:pt-5">
                   <legend className="sr-only">{t.filters}</legend>

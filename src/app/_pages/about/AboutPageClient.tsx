@@ -178,7 +178,7 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 pt-12 pb-12 lg:pt-16 lg:pb-16">
           <aside className="hidden lg:block lg:col-span-3">
-            <div className="sticky top-6 border-t border-ink pt-5">
+            <div className="sticky top-28 border-t border-ink pt-5">
               <p className="eyebrow mb-4">{t.onThisPage}</p>
               <ul className="flex flex-col gap-2">
                 {sections.map((s) => (

@@ -65,7 +65,7 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
         <div className="py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-10">
           {/* Index of series, like a press's list of imprints */}
           <nav aria-label={t.heading} className="hidden lg:block lg:col-span-3">
-            <ol className="sticky top-6 border-t border-ink pt-5 grid gap-1">
+            <ol className="sticky top-28 border-t border-ink pt-5 grid gap-1">
               {series.map((s, i) => (
                 <li key={s.id}>
                   <a href={`#${s.id}`} className="grid grid-cols-[2rem_1fr] py-1.5 font-sans text-ui text-ink-2 hover:text-brand transition-colors">
