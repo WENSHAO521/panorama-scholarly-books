@@ -230,7 +230,7 @@ export default function BookDetailClient({
 
   const fullDetails: [string, React.ReactNode][] = [
     [metadataFieldLabel("Publisher", locale), book.publisher],
-    [metadataFieldLabel("Place of Publication", locale), book.placeOfPublication],
+    [metadataFieldLabel("Place of Publication", locale), book.placeOfPublication === "Hong Kong" && locale !== "en" ? "香港" : book.placeOfPublication],
     [metadataFieldLabel("Year", locale), `${book.publicationYear}`],
     ...keyFacts.slice(1),
     [metadataFieldLabel("Format", locale), book.format.map((f) => formatLabel(f, locale)).join(", ")],
@@ -266,7 +266,7 @@ export default function BookDetailClient({
       <Container>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 lg:gap-x-12 gap-y-10 pt-8 pb-16 lg:pt-12 lg:pb-24 border-b border-line">
           <div className="md:col-span-5 lg:col-span-4">
-            <div className="max-w-[300px] sm:max-w-[340px] mx-auto md:mx-0 md:max-w-none">
+            <div className="bg-stone px-[12%] py-[12%]">
               <BookCover book={book} alt={`${locale === "en" ? "Cover of" : ""} ${book.title}`.trim()} eager />
             </div>
 
@@ -408,7 +408,7 @@ export default function BookDetailClient({
 
           <div className="lg:col-span-8 lg:col-start-5 space-y-16 lg:space-y-20">
             <section id="description" aria-labelledby="h-description">
-              <h2 id="h-description" className="type-h2 mb-6">{t.description}</h2>
+              <h2 id="h-description" className="type-h2 mb-6 border-t-[3px] border-brand pt-4">{t.description}</h2>
               <div className="prose-reading">
                 <p>{abstract}</p>
               </div>
@@ -416,7 +416,7 @@ export default function BookDetailClient({
 
             {toc.length > 0 && (
               <section id="contents" aria-labelledby="h-contents">
-                <h2 id="h-contents" className="type-h2 mb-6">{t.tableOfContents}</h2>
+                <h2 id="h-contents" className="type-h2 mb-6 border-t-[3px] border-brand pt-4">{t.tableOfContents}</h2>
                 <ol className="border-t border-line" lang={locale === "en" ? "en" : undefined}>
                   {toc.map((entry, i) => {
                     const isPart = /^(Part\s|第[一二三四五六七八九十]+部分)/.test(entry);
@@ -438,7 +438,7 @@ export default function BookDetailClient({
 
             {book.authorBio.length > 0 && (
               <section id="contributors" aria-labelledby="h-contributors">
-                <h2 id="h-contributors" className="type-h2 mb-6">{sectionLabel.contributors}</h2>
+                <h2 id="h-contributors" className="type-h2 mb-6 border-t-[3px] border-brand pt-4">{sectionLabel.contributors}</h2>
                 <div className="space-y-8">
                   {book.authorBio.map((bio) => (
                     <div key={bio.name} className="grid grid-cols-[3.5rem_1fr] gap-5">
@@ -459,7 +459,7 @@ export default function BookDetailClient({
             )}
 
             <section id="details" aria-labelledby="h-details">
-              <h2 id="h-details" className="type-h2 mb-6">{t.publicationDetails}</h2>
+              <h2 id="h-details" className="type-h2 mb-6 border-t-[3px] border-brand pt-4">{t.publicationDetails}</h2>
               <dl className="border-t border-line">
                 {fullDetails.map(([label, value]) => (
                   <div key={label} className="grid grid-cols-1 sm:grid-cols-[13rem_1fr] gap-x-6 gap-y-0.5 py-3 border-b border-line-soft">
@@ -497,7 +497,7 @@ export default function BookDetailClient({
             </section>
 
             <section id="cite" aria-labelledby="h-cite">
-              <h2 id="h-cite" className="type-h2 mb-6">{t.citeThisBook}</h2>
+              <h2 id="h-cite" className="type-h2 mb-6 border-t-[3px] border-brand pt-4">{t.citeThisBook}</h2>
               <CiteBlock
                 locale={locale}
                 formats={[
@@ -510,7 +510,7 @@ export default function BookDetailClient({
 
             {related.length > 0 && (
               <section id="related" aria-labelledby="h-related">
-                <h2 id="h-related" className="type-h2 mb-8">{t.related}</h2>
+                <h2 id="h-related" className="type-h2 mb-8 border-t-[3px] border-brand pt-4">{t.related}</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10">
                   {related.map((b) => (
                     <BookCard key={b.slug} book={b} locale={locale} />

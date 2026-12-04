@@ -39,9 +39,9 @@ export default function AuthorsPageClient({ authors, locale }: { authors: Author
 
   return (
     <>
-      <section className="pt-10 pb-12 lg:pt-16 lg:pb-16">
+      <section className="bg-stone-soft border-b border-line pt-10 pb-12 lg:pt-14 lg:pb-16">
         <Container>
-          <span className="rule-ww mb-8 lg:mb-10" aria-hidden="true" />
+          <span className="rule-ww mb-5" aria-hidden="true" />
           <p className="rubric mb-4">
             {t.eyebrow}
           </p>
@@ -54,14 +54,14 @@ export default function AuthorsPageClient({ authors, locale }: { authors: Author
         </Container>
       </section>
 
-      <Container narrow>
+      <Container>
         <div className="py-12 lg:py-16">
           {authors.length === 0 ? (
             <p className="font-serif text-body text-ink-2">
               {t.empty}
             </p>
           ) : (
-            <div className="flex flex-col gap-0 border-t border-line">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {authors.map((author) => (
                 // Plain <a>, not next/link — see the note on the author link
                 // in books/[slug]/page.tsx: client-side transitions into a
@@ -69,21 +69,21 @@ export default function AuthorsPageClient({ authors, locale }: { authors: Author
                 <a
                   key={author.slug}
                   href={`${localeHref(`/authors/${author.slug}`, locale)}/`}
-                  className="group flex items-center justify-between gap-4 border-b border-line py-6 hover:bg-stone-soft transition-colors"
+                  className="group flex items-center justify-between gap-4 border border-line p-6 hover:border-brand transition-colors"
                 >
                   <div className="flex items-center gap-5">
                     <Monogram name={author.name} />
                     <div>
-                    <p className="font-serif text-lead text-ink font-medium group-hover:text-seal transition-colors">
+                    <p className="font-serif text-lead text-ink font-semibold group-hover:text-brand transition-colors">
                       {author.name}
                     </p>
-                    <p className="font-serif text-meta text-ink-3 mt-1">
+                    <p className="font-sans text-meta text-ink-3 mt-1">
                       {locale === "en" && nameRomanizations[author.name] && <>{nameRomanizations[author.name]} · </>}
                       {author.books.length} {author.books.length === 1 ? t.title : t.titles}
                     </p>
                     </div>
                   </div>
-                  <span className="font-sans text-meta text-ink-3 shrink-0">{commonLabel("View", locale)}</span>
+                  <span className="font-sans text-meta text-brand shrink-0">{commonLabel("View", locale)}</span>
                 </a>
               ))}
             </div>

@@ -285,36 +285,33 @@ export default function ContactForm({ locale }: { locale: Locale }) {
   return (
     <>
       {/* Inquiry type quick-links */}
-      <section className="mb-12">
-        <h2 className="type-h3 mb-6">
+      <section className="mb-14 lg:mb-16">
+        <h2 className="type-h3 mb-6 border-t-[3px] border-brand pt-4">
           {t.selectInquiryHeading}
         </h2>
-        <div className="flex flex-col gap-0 border-t border-line">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-line border border-line">
           {inquiryTypes.map((item) => (
-            <div
-              key={item.subject}
-              className="border-b border-line py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-            >
-              <p className="font-serif text-body text-ink font-medium">{item.label[locale]}</p>
+            <li key={item.subject} className="bg-paper sm:odd:last:col-span-2">
               <a
                 href={`mailto:books@panorama-sg.com?subject=${encodeURIComponent(item.subject)}`}
-                className="btn btn-quiet shrink-0"
+                className="group flex h-full items-center justify-between gap-4 px-5 py-4 hover:bg-stone-soft transition-colors"
               >
-                {t.sendEmail}
+                <span className="font-serif text-body text-ink font-semibold group-hover:text-brand transition-colors">{item.label[locale]}</span>
+                <span className="font-sans text-meta text-brand shrink-0">{t.sendEmail}</span>
               </a>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* Contact form */}
       <section>
-        <h2 className="type-h3 mb-2">{t.contactFormHeading}</h2>
+        <h2 className="type-h3 mb-2 border-t-[3px] border-brand pt-4">{t.contactFormHeading}</h2>
         <p className="font-serif text-body text-ink-2 mb-6">
           {t.contactFormNote}
         </p>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5 bg-stone-soft p-5 sm:p-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="flex flex-col gap-1.5">
               <label className="eyebrow">
@@ -388,7 +385,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
           </div>
 
           {isPublishingInquiry && (
-            <div className="border border-line bg-stone-soft p-5 md:p-6 flex flex-col gap-5 rounded-lg">
+            <div className="border border-line bg-paper p-5 md:p-6 flex flex-col gap-5">
               <p className="eyebrow">
                 {t.publishingDetailsHeading}
               </p>
@@ -638,7 +635,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
           </div>
 
           {status === "error" && (
-            <p className="font-serif text-body text-[#9b1c1c]">
+            <p className="font-serif text-body text-brand">
               {t.errorMessage}
             </p>
           )}
@@ -656,7 +653,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
         <p className="font-serif text-meta text-ink-3 mt-6 leading-relaxed">
           {t.alternative}{" "}
-          <a href="mailto:books@panorama-sg.com" className="text-ink-2 underline underline-offset-2">
+          <a href="mailto:books@panorama-sg.com" className="link">
             books@panorama-sg.com
           </a>
           .

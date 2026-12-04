@@ -41,6 +41,7 @@ const copy = {
       "Library network catalogues",
       "Open access repositories",
     ],
+    onThisPage: "On this page",
     noticeHeading: "Important notice",
     noticeP1: "Commercial retailer distribution, print-on-demand, eBook-platform distribution, library supply, and third-party metadata services are optional and are not included in standard publishing packages unless expressly stated in writing. Availability of a distribution service depends on the title, publication format, territorial rights, technical files, platform requirements, and third-party approval.",
     noticeP2: "Panorama Scholarly Books does not guarantee bookstore placement, platform acceptance, library acquisition, sales volume, ranking, indexing, reviews, citations, or commercial performance.",
@@ -82,6 +83,7 @@ const copy = {
       "圖書館網絡目錄",
       "開放獲取知識庫",
     ],
+    onThisPage: "本頁內容",
     noticeHeading: "重要須知",
     noticeP1: "商業零售發行、按需印刷、電子書平台發行、圖書館供應及第三方元數據服務均屬選用服務，除非書面另有明確說明，否則不包含於標準出版方案內。發行服務的可提供性取決於書目本身、出版格式、地域版權、技術檔案、平台要求及第三方核准。",
     noticeP2: "Panorama Scholarly Books 並不保證書店上架、平台接受、圖書館採購、銷售量、排名、索引收錄、書評、引用次數或商業表現。",
@@ -123,169 +125,133 @@ const copy = {
       "图书馆网络目录",
       "开放获取知识库",
     ],
+    onThisPage: "本页内容",
     noticeHeading: "重要须知",
     noticeP1: "商业零售发行、按需印刷、电子书平台发行、图书馆供应及第三方元数据服务均属可选服务，除非书面另有明确说明，否则不包含在标准出版方案内。发行服务的可提供性取决于书目本身、出版格式、地域版权、技术文件、平台要求及第三方核准。",
     noticeP2: "Panorama Scholarly Books 并不保证书店上架、平台接受、图书馆采购、销售量、排名、索引收录、书评、引用次数或商业表现。",
   },
 } as const;
 
+const h2 = "type-h2 mb-6 border-t-[3px] border-brand pt-4 scroll-mt-6";
+const para = "font-serif text-body text-ink-2 leading-relaxed";
+
+function RuledList({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="border-t border-line">
+      {items.map((item) => (
+        <li key={item} className={`${para} border-b border-line py-3`}>
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function DistributionPageClient({ locale }: { locale: Locale }) {
   const t = copy[locale];
+  const sections = [
+    { id: "current", label: t.currentStatusHeading },
+    { id: "order", label: t.directOrderHeading },
+    { id: "pod", label: t.podHeading },
+    { id: "ebook", label: t.ebookHeading },
+    { id: "institutional", label: t.institutionalHeading },
+    { id: "future", label: t.futureHeading },
+    { id: "notice", label: t.noticeHeading },
+  ];
 
   return (
     <>
-      {/* Page header */}
-      <section className="pt-10 pb-12 lg:pt-16 lg:pb-16">
+      <section className="bg-stone-soft border-b border-line pt-10 pb-12 lg:pt-14 lg:pb-16">
         <Container>
-          <span className="rule-ww mb-8 lg:mb-10" aria-hidden="true" />
-          <p className="rubric mb-4">
-            {t.eyebrow}
-          </p>
-          <h1 className="type-h1 mb-4">
-            {t.heading}
-          </h1>
-          <p className="lede max-w-[62ch]">
-            {t.subheading}
-          </p>
+          <span className="rule-ww mb-5" aria-hidden="true" />
+          <p className="rubric mb-4">{t.eyebrow}</p>
+          <h1 className="type-h1 mb-4">{t.heading}</h1>
+          <p className="lede max-w-[44em]">{t.subheading}</p>
         </Container>
       </section>
 
-      <Container narrow>
-        <div className="py-12 lg:py-16">
-
-          {/* Current status */}
-          <section className="mb-14">
-            <h2 className="type-h2 mb-6">
-              {t.currentStatusHeading}
-            </h2>
-            <div className="border border-line p-6 md:p-8 mb-6 rounded-lg">
-              <p className="font-serif text-body text-ink-2 leading-relaxed mb-4">
-                {t.currentStatusIntro}
-              </p>
+      <Container>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 pt-12 pb-12 lg:pt-16 lg:pb-16">
+          <aside className="lg:col-span-3 mb-12 lg:mb-0">
+            <div className="sticky top-6 border-t-[3px] border-brand pt-4">
+              <p className="eyebrow mb-4">{t.onThisPage}</p>
               <ul className="flex flex-col gap-2">
-                {t.currentStatusItems.map((item) => (
-                  <li key={item} className="font-serif text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
-                    <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
-                    {item}
+                {sections.map((s) => (
+                  <li key={s.id}>
+                    <a href={`#${s.id}`} className="font-serif text-body text-ink-2 hover:text-seal transition-colors">
+                      {s.label}
+                    </a>
                   </li>
                 ))}
               </ul>
-            </div>
-            <p className="font-serif text-body text-ink-2 leading-relaxed">
-              {t.currentStatusNote}
-            </p>
-          </section>
-
-          <div className="w-full h-px bg-line mb-14" />
-
-          {/* Direct order */}
-          <section className="mb-14">
-            <h2 className="type-h2 mb-6">
-              {t.directOrderHeading}
-            </h2>
-            <p className="font-serif text-body text-ink-2 leading-relaxed mb-6">
-              {t.directOrderBody}
-            </p>
-            <div className="border border-line p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-lg">
-              <div>
-                <p className="font-serif text-body text-ink-2 mb-1">{t.booksDepartment}</p>
-                <a
-                  href="mailto:books@panorama-sg.com?subject=Book Order Inquiry"
-                  className="font-serif text-body text-ink hover:text-seal transition-colors"
-                >
+              <div className="border-t border-line mt-8 pt-8">
+                <p className="font-sans text-meta text-ink-3 mb-1">{t.booksDepartment}</p>
+                <a href="mailto:books@panorama-sg.com?subject=Book Order Inquiry" className="link font-serif text-body block mb-4 break-all">
                   books@panorama-sg.com
                 </a>
+                <a href="mailto:books@panorama-sg.com?subject=Book Order Inquiry" className="btn btn-primary">
+                  {t.orderInquiry}
+                </a>
               </div>
-              <a
-                href="mailto:books@panorama-sg.com?subject=Book Order Inquiry"
-                className="btn btn-secondary shrink-0 text-center"
-              >
-                {t.orderInquiry}
-              </a>
             </div>
-          </section>
+          </aside>
 
-          <div className="w-full h-px bg-line mb-14" />
+          <main className="lg:col-span-8 lg:col-start-5 flex flex-col gap-14 lg:gap-16">
+            <section>
+              <h2 id="current" className={h2}>{t.currentStatusHeading}</h2>
+              <p className={`${para} mb-6`}>{t.currentStatusIntro}</p>
+              <div className="mb-6"><RuledList items={t.currentStatusItems} /></div>
+              <p className={para}>{t.currentStatusNote}</p>
+            </section>
 
-          {/* POD */}
-          <section className="mb-14">
-            <h2 className="type-h2 mb-6">
-              {t.podHeading}
-            </h2>
-            <p className="font-serif text-body text-ink-2 leading-relaxed mb-4">
-              {t.podBody1}
-            </p>
-            <p className="font-serif text-body text-ink-2 leading-relaxed">
-              {t.podBody2}
-            </p>
-          </section>
+            <section>
+              <h2 id="order" className={h2}>{t.directOrderHeading}</h2>
+              <p className={`${para} mb-6`}>{t.directOrderBody}</p>
+              <div className="bg-stone-soft p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <p className="font-sans text-meta text-ink-3 mb-1">{t.booksDepartment}</p>
+                  <a href="mailto:books@panorama-sg.com?subject=Book Order Inquiry" className="link font-serif text-lead break-all">
+                    books@panorama-sg.com
+                  </a>
+                </div>
+                <a href="mailto:books@panorama-sg.com?subject=Book Order Inquiry" className="btn btn-primary shrink-0 text-center">
+                  {t.orderInquiry}
+                </a>
+              </div>
+            </section>
 
-          <div className="w-full h-px bg-line mb-14" />
+            <section>
+              <h2 id="pod" className={h2}>{t.podHeading}</h2>
+              <p className={`${para} mb-4`}>{t.podBody1}</p>
+              <p className={para}>{t.podBody2}</p>
+            </section>
 
-          {/* eBook */}
-          <section className="mb-14">
-            <h2 className="type-h2 mb-6">
-              {t.ebookHeading}
-            </h2>
-            <p className="font-serif text-body text-ink-2 leading-relaxed mb-4">
-              {t.ebookBody1}
-            </p>
-            <p className="font-serif text-body text-ink-2 leading-relaxed">
-              {t.ebookBody2}
-            </p>
-          </section>
+            <section>
+              <h2 id="ebook" className={h2}>{t.ebookHeading}</h2>
+              <p className={`${para} mb-4`}>{t.ebookBody1}</p>
+              <p className={para}>{t.ebookBody2}</p>
+            </section>
 
-          <div className="w-full h-px bg-line mb-14" />
+            <section>
+              <h2 id="institutional" className={h2}>{t.institutionalHeading}</h2>
+              <p className={`${para} mb-6`}>{t.institutionalBody}</p>
+              <a href="mailto:books@panorama-sg.com?subject=Institutional Purchase Inquiry" className="btn btn-secondary">
+                {t.institutionalSubmit}
+              </a>
+            </section>
 
-          {/* Institutional */}
-          <section className="mb-14">
-            <h2 className="type-h2 mb-6">
-              {t.institutionalHeading}
-            </h2>
-            <p className="font-serif text-body text-ink-2 leading-relaxed mb-6">
-              {t.institutionalBody}
-            </p>
-            <a
-              href="mailto:books@panorama-sg.com?subject=Institutional Purchase Inquiry"
-              className="link-arrow"
-            >
-              {t.institutionalSubmit}
-            </a>
-          </section>
+            <section>
+              <h2 id="future" className={h2}>{t.futureHeading}</h2>
+              <p className={`${para} mb-6`}>{t.futureIntro}</p>
+              <RuledList items={t.futureItems} />
+            </section>
 
-          <div className="w-full h-px bg-line mb-14" />
-
-          {/* Future channels */}
-          <section className="mb-14">
-            <h2 className="type-h2 mb-6">
-              {t.futureHeading}
-            </h2>
-            <p className="font-serif text-body text-ink-2 leading-relaxed mb-4">
-              {t.futureIntro}
-            </p>
-            <ul className="flex flex-col gap-2">
-              {t.futureItems.map((item) => (
-                <li key={item} className="font-serif text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
-                  <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* Disclaimer */}
-          <div className="border border-line bg-stone-soft p-6 md:p-8 rounded-lg">
-            <p className="eyebrow mb-4">
-              {t.noticeHeading}
-            </p>
-            <p className="font-serif text-body text-ink-2 leading-relaxed mb-3">
-              {t.noticeP1}
-            </p>
-            <p className="font-serif text-body text-ink-2 leading-relaxed">
-              {t.noticeP2}
-            </p>
-          </div>
-
+            <section id="notice" className="bg-stone-soft p-6 md:p-8 scroll-mt-6">
+              <h2 className="font-serif text-h4 text-ink font-semibold mb-4">{t.noticeHeading}</h2>
+              <p className={`${para} mb-3`}>{t.noticeP1}</p>
+              <p className={para}>{t.noticeP2}</p>
+            </section>
+          </main>
         </div>
       </Container>
     </>

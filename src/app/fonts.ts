@@ -1,5 +1,5 @@
 import {
-  EB_Garamond,
+  Source_Serif_4,
   Source_Sans_3,
   Noto_Serif_SC,
   Noto_Serif_TC,
@@ -7,15 +7,15 @@ import {
   Noto_Sans_TC,
 } from "next/font/google";
 
-// EB Garamond is the book face: a Garamond revival drawn from sixteenth-century
-// specimens, the type academic presses have set books in for centuries. It
-// covers Latin Extended, so German and other European titles stay in one face.
-// Source Sans 3 is kept for small interface text and catalogue metadata.
-const garamond = EB_Garamond({
+// Source Serif 4: a sturdy transitional serif with an optical-size axis, the
+// face the University of Chicago Press uses on its site. Headings use 600,
+// as most press sites set titles with real weight. Source Sans 3 is its
+// matched sans for interface text. Both cover Latin Extended.
+const sourceSerif = Source_Serif_4({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500"],
   style: ["normal", "italic"],
-  variable: "--font-garamond",
+  axes: ["opsz"],
+  variable: "--font-source-serif",
   display: "swap",
 });
 
@@ -56,4 +56,4 @@ const notoSansTC = Noto_Sans_TC({
   display: "swap",
 });
 
-export const fontVariables = `${garamond.variable} ${sourceSans.variable} ${notoSerifSC.variable} ${notoSerifTC.variable} ${notoSansSC.variable} ${notoSansTC.variable}`;
+export const fontVariables = `${sourceSerif.variable} ${sourceSans.variable} ${notoSerifSC.variable} ${notoSerifTC.variable} ${notoSansSC.variable} ${notoSansTC.variable}`;

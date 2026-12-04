@@ -172,3 +172,23 @@ A full redesign with the unslop process (Damir Sokolovsky, CC BY 4.0), asked for
 - **Inner pages.** Square corners (controls 4px), secondary buttons outlined in ink, pricing packages as ruled columns with no highlighted card or badge, tables without zebra stripes or boxes, side-stripe notices replaced by ruled notes, manuscript requirements as a ruled list, small grey serif text raised to 16–18px in `ink-2`.
 - **Book detail.** One filled action, citation as an outlined button, sample chapter and order enquiry as text links. Subject areas are translated on Chinese pages (`subjectLabel` in `lib/i18nLabels.ts`).
 - **Type scale.** Ten named steps in `@theme` (`text-caption` … `text-display`), and no pixel sizes in components: caption 14 · meta 15 · ui 16 · body 17–18 · lead 20 · h4 24 · h3 30 · h2 40 · h1 52 · display 72. Nothing a reader needs is below 15px; reading text is 18px on desktop and 17px on phones in every language; sans interface text (nav, buttons, table cells) is 16px; headings step by about 1.25. Chinese text on `text-body` and `text-lead` gets extra leading.
+
+## I. International press redesign (December 2026)
+
+Rebuilt after studying university and independent presses, taking one strength from each. It replaces the paper/ink/cinnabar palette and EB Garamond of section H; the type scale of section H stays.
+
+| Taken from | What we use |
+| --- | --- |
+| University of Chicago Press | Featured-title hero; Source Serif headings |
+| Yale, Columbia | Search field in the masthead; tabs over a cover grid |
+| Verso | Section headers on a 3px brand rule with a "see all" link (`.section-bar`) |
+| Brill | Book series as a numbered index |
+| De Gruyter Brill, OUP | "Publish with us" routes by reader |
+| Fitzcarraldo, CUHK Press | Covers on grey tiles (`.cover-tile`) |
+| All of them | White pages, a dark utility bar, the main nav on its own row |
+
+- **Palette.** White paper, ink `#15171c`, one brand colour, Panorama crimson `#a31f34` (from the mark on the covers), used for the primary button, rubrics, the active nav item, section rules and links. The footer is ink.
+- **Type.** Source Serif 4 (headings 600) and Source Sans 3; Noto Serif/Sans TC and SC for Chinese.
+- **Header.** Three tiers on desktop: dark utility bar (secondary links, language), masthead (logo, search field, "Submit a proposal"), nav row. On phones a single sticky bar with search and a menu sheet.
+- **Inner pages, one pattern.** A grey page band (`bg-stone-soft`) with the crimson tab, rubric, h1 and lede; below it a 12-column grid with a sticky left index (crimson top rule) and the text in columns 5–12. Every h2 sits on a 3px crimson rule. Lists are ruled lines, not boxes; notices and contact blocks are plain stone-soft panels with no border or radius.
+- **Pages.** Catalogue: left refine panel (search, subject, language, type, sort). Book detail: cover on a stone panel. Policies: a numbered grid of the six policies; each policy page lists the others in its left index. Contact: inquiry types as a tile grid, the form on a stone panel. 404: `app/global-not-found.tsx` (needs `experimental.globalNotFound`), with the message in all three languages.

@@ -225,57 +225,58 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.lede}>
-        <form
-          role="search"
-          onSubmit={(e) => e.preventDefault()}
-          className="mt-8 max-w-[560px]"
-        >
-          <label htmlFor="catalogue-search" className="sr-only">{t.searchLabel}</label>
-          <div className="relative">
-            <MagnifyingGlass size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3 pointer-events-none" aria-hidden="true" />
-            <input
-              id="catalogue-search"
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t.searchPlaceholder}
-              className="field !min-h-[52px] !pl-11 !text-body"
-              enterKeyHint="search"
-            />
-          </div>
-        </form>
-      </PageHeader>
+      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.lede} />
 
       <Container>
-        {/* Filters — hidden while the list is too short to need them */}
-        {!fewTitles && (
-          <fieldset className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 py-6 border-b border-line">
-            <legend className="sr-only">{t.filters}</legend>
-            <Select label={t.subject} value={subject} onChange={setSubject} options={[{ value: "", label: t.any }, ...subjects.map((s) => ({ value: s, label: subjectLabel(s, locale) }))]} />
-            <Select
-              label={t.language}
-              value={language}
-              onChange={setLanguage}
-              options={[{ value: "", label: t.any }, ...languages.map((l) => ({ value: l, label: languageNames[l]?.[locale] ?? l }))]}
-            />
-            <Select label={t.type} value={type} onChange={setType} options={[{ value: "", label: t.any }, ...types.map((v) => ({ value: v, label: bookTypeLabel(v, locale) }))]} />
-            <Select
-              label={t.sort}
-              value={sort}
-              onChange={(v) => setSort(v as SortKey)}
-              defaultValue="newest"
-              options={[
-                { value: "newest", label: t.newest },
-                { value: "oldest", label: t.oldest },
-                { value: "title", label: t.title },
-              ]}
-            />
-          </fieldset>
-        )}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-8 pt-8 lg:pt-12">
+          {/* Refine panel on the left, as on most press catalogues */}
+          <aside className="lg:col-span-3">
+            <div className="lg:sticky lg:top-6 grid gap-5">
+              <form role="search" onSubmit={(e) => e.preventDefault()}>
+                <label htmlFor="catalogue-search" className="block meta mb-1.5">{t.searchLabel}</label>
+                <div className="relative">
+                  <MagnifyingGlass size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3 pointer-events-none" aria-hidden="true" />
+                  <input
+                    id="catalogue-search"
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder={t.searchPlaceholder}
+                    className="field !pl-11"
+                    enterKeyHint="search"
+                  />
+                </div>
+              </form>
+              {!fewTitles && (
+                <fieldset className="grid grid-cols-2 lg:grid-cols-1 gap-4 lg:border-t lg:border-line lg:pt-5">
+                  <legend className="sr-only">{t.filters}</legend>
+                  <Select label={t.subject} value={subject} onChange={setSubject} options={[{ value: "", label: t.any }, ...subjects.map((s) => ({ value: s, label: subjectLabel(s, locale) }))]} />
+                  <Select
+                    label={t.language}
+                    value={language}
+                    onChange={setLanguage}
+                    options={[{ value: "", label: t.any }, ...languages.map((l) => ({ value: l, label: languageNames[l]?.[locale] ?? l }))]}
+                  />
+                  <Select label={t.type} value={type} onChange={setType} options={[{ value: "", label: t.any }, ...types.map((v) => ({ value: v, label: bookTypeLabel(v, locale) }))]} />
+                  <Select
+                    label={t.sort}
+                    value={sort}
+                    onChange={(v) => setSort(v as SortKey)}
+                    defaultValue="newest"
+                    options={[
+                      { value: "newest", label: t.newest },
+                      { value: "oldest", label: t.oldest },
+                      { value: "title", label: t.title },
+                    ]}
+                  />
+                </fieldset>
+              )}
+            </div>
+          </aside>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 py-5">
-          <p className="meta" role="status" aria-live="polite">
+          <div className="lg:col-span-9 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-[3px] border-brand">
+          <p className="font-sans font-medium text-ui text-ink" role="status" aria-live="polite">
             {t.results(results.length, catalogue.length)}
           </p>
           {chips.length > 0 && (
@@ -302,7 +303,7 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
         </div>
 
         {results.length === 0 ? (
-          <div className="py-16 sm:py-24 text-center border-t border-line">
+          <div className="py-16 sm:py-24 text-center">
             <p className="type-h3">{t.noMatch}</p>
             <p className="text-ink-2 mt-3 max-w-[48ch] mx-auto">{t.noMatchHint}</p>
             <button type="button" onClick={clearAll} className="btn btn-secondary mt-8">
@@ -310,13 +311,13 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
             </button>
           </div>
         ) : useEntries ? (
-          <div className="space-y-16 border-t border-line pt-10">
+          <div className="space-y-16 pt-10">
             {results.map((book) => (
               <BookEntry key={book.slug} book={book} locale={locale} headingLevel={2} moreLabel={t.viewBook} />
             ))}
           </div>
         ) : (
-          <ul className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-5 sm:gap-x-8 gap-y-12 border-t border-line pt-10">
+          <ul className="grid grid-cols-2 md:grid-cols-3 gap-x-5 sm:gap-x-8 gap-y-12 pt-8">
             {results.map((book) => (
               <li key={book.slug}>
                 <BookCard book={book} locale={locale} />
@@ -325,13 +326,15 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
           </ul>
         )}
 
-        <aside className="mt-20 grid grid-cols-1 md:grid-cols-12 gap-6 border-t border-line pt-8">
-          <h2 className="md:col-span-4 type-h3">{t.growingHeading}</h2>
-          <p className="md:col-span-7 md:col-start-6 text-ink-2">
+        <aside className="mt-16 bg-stone-soft p-6 sm:p-8">
+          <h2 className="type-h3">{t.growingHeading}</h2>
+          <p className="text-ink-2 mt-3 max-w-[48em]">
             {t.growing}{" "}
             <a href="mailto:books@panorama-sg.com" className="link">books@panorama-sg.com</a>.
           </p>
         </aside>
+          </div>
+        </div>
       </Container>
     </>
   );

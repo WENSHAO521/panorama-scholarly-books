@@ -4,7 +4,7 @@ import Link from "next/link";
 import Container from "@/components/Container";
 import { localeHref, type Locale } from "@/lib/locale";
 
-const policies = [
+export const policies = [
   {
     href: "/policies/publishing-ethics",
     title: { en: "Publishing ethics", "zh-Hant": "出版倫理", "zh-Hans": "出版伦理" },
@@ -105,9 +105,9 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <section className="pt-10 pb-12 lg:pt-16 lg:pb-16">
+      <section className="bg-stone-soft border-b border-line pt-10 pb-12 lg:pt-14 lg:pb-16">
         <Container>
-          <span className="rule-ww mb-8 lg:mb-10" aria-hidden="true" />
+          <span className="rule-ww mb-5" aria-hidden="true" />
           <p className="rubric mb-4">
             {t.eyebrow}
           </p>
@@ -120,46 +120,43 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
         </Container>
       </section>
 
-      <Container narrow>
-        <div className="py-12 lg:py-16">
-          <p className="font-serif text-body text-ink-2 leading-relaxed mb-12">
+      <Container>
+        <div className="pt-12 pb-12 lg:pt-16 lg:pb-16">
+          <p className="font-serif text-lead text-ink-2 leading-relaxed max-w-[40em] mb-10 lg:mb-12">
             {t.intro}
           </p>
 
-          <div className="flex flex-col gap-0 border-t border-line">
-            {policies.map((policy) => (
-              <Link
-                key={policy.href}
-                href={localeHref(policy.href, locale)}
-                className="group border-b border-line py-8 grid grid-cols-1 sm:grid-cols-4 gap-4 hover:bg-stone-soft transition-colors px-0 -mx-0"
-              >
-                <div className="sm:col-span-3">
-                  <p className="type-h3 mb-2 group-hover:underline underline-offset-4">
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line">
+            {policies.map((policy, i) => (
+              <li key={policy.href} className="bg-paper">
+                <Link
+                  href={localeHref(policy.href, locale)}
+                  className="group flex h-full flex-col p-6 lg:p-8 hover:bg-stone-soft transition-colors"
+                >
+                  <span className="font-sans text-meta font-semibold text-brand tabular-nums mb-4">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <p className="font-serif text-h4 text-ink font-semibold leading-snug mb-3 group-hover:text-brand transition-colors">
                     {policy.title[locale]}
                   </p>
-                  <p className="font-serif text-body text-ink-2 leading-relaxed">
+                  <p className="font-serif text-body text-ink-2 leading-relaxed mb-6">
                     {policy.desc[locale]}
                   </p>
-                </div>
-                <div className="sm:col-span-1 flex sm:flex-col sm:items-end justify-between sm:justify-start gap-2">
-                  <span className="font-serif text-meta text-ink-3">
-                    {t.updated} {policy.updated}
+                  <span className="mt-auto flex items-center justify-between gap-4 border-t border-line pt-4">
+                    <span className="font-sans text-meta text-ink-3">
+                      {t.updated} {policy.updated}
+                    </span>
+                    <span className="font-sans text-meta text-brand">{t.readPolicy}</span>
                   </span>
-                  <span className="font-serif text-meta text-ink group-hover:underline underline-offset-2">
-                    {t.readPolicy}
-                  </span>
-                </div>
-              </Link>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          <div className="border border-line bg-stone-soft p-6 mt-12 rounded-lg">
-            <p className="font-serif text-body text-ink-2 leading-relaxed">
+          <div className="bg-stone-soft p-6 md:p-8 mt-12 lg:mt-16">
+            <p className="font-serif text-body text-ink-2 leading-relaxed max-w-[48em]">
               {t.contactPrefix}{" "}
-              <a
-                href="mailto:books@panorama-sg.com?subject=Policy Inquiry"
-                className="link"
-              >
+              <a href="mailto:books@panorama-sg.com?subject=Policy Inquiry" className="link">
                 books@panorama-sg.com
               </a>
               . {t.contactSuffix}

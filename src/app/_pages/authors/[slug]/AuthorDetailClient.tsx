@@ -36,11 +36,11 @@ export default function AuthorDetailClient({ author, locale }: { author: AuthorS
 
   return (
     <>
-      <div className="border-b border-line py-4">
+      <div className="bg-stone-soft pt-6">
         <Container>
           <Link
             href={localeHref("/authors", locale)}
-            className="font-serif text-body text-ink-2 hover:text-seal transition-colors flex items-center gap-2"
+            className="font-sans text-meta text-ink-2 hover:text-brand transition-colors inline-flex items-center gap-2"
           >
             <ArrowLeft size={14} weight="light" />
             {t.backToAuthors}
@@ -48,33 +48,31 @@ export default function AuthorDetailClient({ author, locale }: { author: AuthorS
         </Container>
       </div>
 
-      <Container narrow>
-        <div className="py-12 lg:py-16">
-          <div className="flex items-center gap-6 mb-8">
-            <Monogram name={author.name} size="lg" />
-            <div>
-              <p className="eyebrow mb-4">
-            {t.eyebrow}
-          </p>
-          <h1 className="type-h1">{author.name}</h1>
+      <section className="bg-stone-soft border-b border-line pt-8 pb-12 lg:pt-10 lg:pb-16">
+        <Container>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-6 items-start">
+            <div className="md:col-span-2">
+              <Monogram name={author.name} size="lg" />
+            </div>
+            <div className="md:col-span-9">
+              <span className="rule-ww mb-5" aria-hidden="true" />
+              <p className="rubric mb-3">{t.eyebrow}</p>
+              <h1 className="type-h1">{author.name}</h1>
               {locale === "en" && nameRomanizations[author.name] && (
                 <p className="lede mt-2">{nameRomanizations[author.name]}</p>
               )}
+              {bio && <p className="text-ink-2 mt-6 max-w-[44em]">{bio}</p>}
             </div>
           </div>
+        </Container>
+      </section>
 
-          {bio && (
-            <p className="font-serif text-body text-ink-2 leading-relaxed mb-12">
-              {bio}
-            </p>
-          )}
-
-          <div className="w-full h-px bg-line mb-10" />
-
-          <h2 className="type-h3 mb-6">
+      <Container>
+        <div className="py-12 lg:py-16">
+          <h2 className="type-h2 mb-8 border-t-[3px] border-brand pt-4">
             {author.books.length === 1 ? t.title : t.titles}
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 sm:gap-x-8 gap-y-12">
             {author.books.map((book) => (
               <BookCard key={book.slug} book={book} locale={locale} />
             ))}
