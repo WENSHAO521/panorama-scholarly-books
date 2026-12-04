@@ -793,9 +793,8 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
     <>
       <AnnouncementBanner locale={locale} />
       {/* Page header */}
-      <section className="bg-stone-soft border-b border-line pt-10 pb-12 lg:pt-14 lg:pb-16">
+      <section className="pt-10 pb-2 lg:pt-16 lg:pb-4">
         <Container>
-          <span className="rule-ww mb-5" aria-hidden="true" />
           <p className="rubric mb-4">
             {t.eyebrow}
           </p>
@@ -830,7 +829,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
           {/* ───────────── 1. Core Packages ───────────── */}
           <section id="packages" className="mb-16 scroll-mt-6">
-            <h2 className="type-h2 mb-3 border-t-[3px] border-brand pt-4">
+            <h2 className="type-h3 mb-3 border-t border-ink pt-5">
               {t.coreHeading}
             </h2>
             <p className="font-serif text-body text-ink-2 mb-8 max-w-[70ch]">
@@ -1007,7 +1006,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
           {/* ───────────── 2. Physical Publication & Deposit ───────────── */}
           <section id="print" className="mb-16 scroll-mt-6">
-            <h2 className="type-h2 mb-6 border-t-[3px] border-brand pt-4">
+            <h2 className="type-h3 mb-6 border-t border-ink pt-5">
               {t.physicalHeading}
             </h2>
 
@@ -1144,7 +1143,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
           {/* ───────────── 3. Rush Tiers ───────────── */}
           <section id="expedited" className="mb-16 scroll-mt-6">
-            <h2 className="type-h2 mb-6 border-t-[3px] border-brand pt-4">
+            <h2 className="type-h3 mb-6 border-t border-ink pt-5">
               {t.rushHeading}
             </h2>
 
@@ -1259,7 +1258,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
           {/* ───────────── 4. Additional Services ───────────── */}
           <section id="additional" className="mb-16 scroll-mt-6">
-            <h2 className="type-h2 mb-6 border-t-[3px] border-brand pt-4">
+            <h2 className="type-h3 mb-6 border-t border-ink pt-5">
               {t.additionalHeading}
             </h2>
 
@@ -1360,7 +1359,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
           {/* ───────────── 5. Payment & Quotation Rules ───────────── */}
           <section id="payment" className="mb-16 scroll-mt-6">
-            <h2 className="type-h2 mb-6 border-t-[3px] border-brand pt-4">
+            <h2 className="type-h3 mb-6 border-t border-ink pt-5">
               {t.paymentHeading}
             </h2>
             <ul className="flex flex-col gap-2 mb-4">
@@ -1375,7 +1374,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
           {/* Cancellation and refund */}
           <section className="mb-16">
-            <h2 className="type-h2 mb-4 border-t-[3px] border-brand pt-4">
+            <h2 className="type-h3 mb-4 border-t border-ink pt-5">
               {t.cancellationHeading}
             </h2>
             <p className="font-serif text-body text-ink-2 mb-5 leading-relaxed max-w-[70ch]">
@@ -1396,7 +1395,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
           {/* Manuscript review notice */}
           <section className="mb-16">
-            <h2 className="type-h2 mb-4 border-t-[3px] border-brand pt-4">
+            <h2 className="type-h3 mb-4 border-t border-ink pt-5">
               {t.declineHeading}
             </h2>
             <p className="font-serif text-body text-ink-2 mb-5 leading-relaxed max-w-[70ch]">
@@ -1420,7 +1419,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
           {/* CTA */}
           <div className="bg-stone p-8 md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <h2 className="type-h2 mb-3 border-t-[3px] border-brand pt-4">
+              <h2 className="type-h3 mb-3 border-t border-ink pt-5">
                 {t.ctaHeading}
               </h2>
               <p className="text-ink-2 leading-relaxed max-w-[60ch]">

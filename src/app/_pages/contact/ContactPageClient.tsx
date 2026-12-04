@@ -64,9 +64,8 @@ export default function ContactPageClient({ locale }: { locale: Locale }) {
   return (
     <>
       <AnnouncementBanner locale={locale} />
-      <section className="bg-stone-soft border-b border-line pt-10 pb-12 lg:pt-14 lg:pb-16">
+      <section className="pt-10 pb-2 lg:pt-16 lg:pb-4">
         <Container>
-          <span className="rule-ww mb-5" aria-hidden="true" />
           <p className="rubric mb-4">
             {t.eyebrow}
           </p>
@@ -82,7 +81,7 @@ export default function ContactPageClient({ locale }: { locale: Locale }) {
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 pt-12 pb-12 lg:pt-16 lg:pb-16">
           <aside className="lg:col-span-3 mb-12 lg:mb-0">
-            <dl className="sticky top-6 border-t-[3px] border-brand pt-4 flex flex-col gap-8">
+            <dl className="sticky top-6 border-t border-ink pt-5 flex flex-col gap-8">
               <div>
                 <dt className="eyebrow mb-2">{t.email}</dt>
                 <dd>

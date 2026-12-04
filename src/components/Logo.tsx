@@ -75,10 +75,18 @@ export default function Logo({ variant = "nav", height = 40, className = "" }: L
  * tracking, a hairline, and SCHOLARLY BOOKS in Helvetica light.
  * Colours are those of the light logo, inverted for a white header.
  */
-export function LogoLockup({ size = "lg" }: { size?: "sm" | "lg" }) {
+const ZH_NAME: Record<string, [string, string]> = {
+  "zh-Hant": ["全景學術集團", "學術圖書出版"],
+  "zh-Hans": ["全景学术集团", "学术图书出版"],
+};
+
+export function LogoLockup({ size = "lg", locale }: { size?: "sm" | "lg"; locale?: string }) {
   const lg = size === "lg";
+  // On Chinese pages the Chinese name of the group stands beside the
+  // official English logo, so Chinese readers have a name to remember.
+  const zh = locale ? ZH_NAME[locale] : undefined;
   return (
-    <span className="flex items-center gap-3 xl:gap-4">
+    <span className={`flex items-center ${lg ? "gap-4" : "gap-2.5"}`}>
       <svg
         width={lg ? 40 : 28}
         height={lg ? 49 : 34}
@@ -106,6 +114,12 @@ export function LogoLockup({ size = "lg" }: { size?: "sm" | "lg" }) {
           Scholarly Books
         </span>
       </span>
+      {zh && (
+        <span lang={locale} className={`max-[379px]:hidden flex flex-col justify-center border-l border-line-strong/60 font-serif text-ink ${lg ? "pl-4 ml-1 gap-1" : "pl-2.5 gap-0.5"}`}>
+          <span className={`${lg ? "text-[1.0625rem] tracking-[0.12em]" : "text-[0.75rem] tracking-[0.04em]"} leading-none font-medium whitespace-nowrap`}>{zh[0]}</span>
+          <span className={`${lg ? "text-[0.8125rem] tracking-[0.2em]" : "text-[0.625rem] tracking-[0.1em]"} leading-none text-ink-3 whitespace-nowrap`}>{zh[1]}</span>
+        </span>
+      )}
     </span>
   );
 }

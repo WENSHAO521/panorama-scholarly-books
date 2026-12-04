@@ -105,9 +105,8 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <section className="bg-stone-soft border-b border-line pt-10 pb-12 lg:pt-14 lg:pb-16">
+      <section className="pt-10 pb-2 lg:pt-16 lg:pb-4">
         <Container>
-          <span className="rule-ww mb-5" aria-hidden="true" />
           <p className="rubric mb-4">
             {t.eyebrow}
           </p>
@@ -133,7 +132,7 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
                   href={localeHref(policy.href, locale)}
                   className="group flex h-full flex-col p-6 lg:p-8 hover:bg-stone-soft transition-colors"
                 >
-                  <span className="font-sans text-meta font-semibold text-brand tabular-nums mb-4">
+                  <span className="font-sans text-meta text-ink-3 tabular-nums mb-4">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <p className="font-serif text-h4 text-ink font-semibold leading-snug mb-3 group-hover:text-brand transition-colors">

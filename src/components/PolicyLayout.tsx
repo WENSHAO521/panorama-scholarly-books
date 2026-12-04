@@ -36,12 +36,11 @@ export default function PolicyLayout({ content, locale }: { content: PolicyConte
 
   return (
     <>
-      <section className="bg-stone-soft border-b border-line pt-6 pb-10 lg:pb-14">
+      <section className="pt-6 pb-2 lg:pb-4">
         <Container>
           <Link href={localeHref("/policies", locale)} className="font-sans text-meta text-ink-2 hover:text-seal transition-colors inline-flex items-center gap-2 mb-8 lg:mb-10">
             <ArrowLeft size={14} weight="regular" /> {c.allPolicies}
           </Link>
-          <span className="rule-ww mb-5" aria-hidden="true" />
           <p className="rubric mb-4">{c.policy}</p>
           <h1 className="type-h1 mb-3">{content.title[locale]}</h1>
           <p className="font-sans text-meta text-ink-3">{c.lastUpdated} {content.updated[locale]}</p>
@@ -50,7 +49,7 @@ export default function PolicyLayout({ content, locale }: { content: PolicyConte
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 pt-12 pb-12 lg:pt-16 lg:pb-16">
           <aside className="hidden lg:block lg:col-span-3">
-            <div className="sticky top-6 border-t-[3px] border-brand pt-4">
+            <div className="sticky top-6 border-t border-ink pt-5">
               <p className="eyebrow mb-4">{c.others}</p>
               <ul className="flex flex-col gap-2">
                 {policies.map((p) => {
@@ -73,7 +72,7 @@ export default function PolicyLayout({ content, locale }: { content: PolicyConte
           <main className="lg:col-span-8 lg:col-start-5 font-serif text-body text-ink-2 leading-relaxed flex flex-col gap-12">
             {content.sections.map((s, i) => (
               <section key={i}>
-                <h2 className="type-h3 mb-5 border-t-[3px] border-brand pt-4">{s.heading[locale]}</h2>
+                <h2 className="type-h3 mb-5 border-t border-ink pt-5">{s.heading[locale]}</h2>
                 {s.blocks.map((b, j) =>
                   b.type === "p" ? (
                     <p key={j} className="mb-4 last:mb-0">

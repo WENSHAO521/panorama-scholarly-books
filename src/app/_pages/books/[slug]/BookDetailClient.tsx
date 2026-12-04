@@ -213,8 +213,11 @@ export default function BookDetailClient({
     cite: t.citeThisBook,
     related: t.related,
   };
+  // A short abstract is already shown in full in the overview; repeating it
+  // as a section adds nothing.
+  const longAbstract = abstract.length > 280;
   const visibleSections = sections.filter(
-    (id) => (id !== "contents" || toc.length > 0) && (id !== "contributors" || book.authorBio.length > 0) && (id !== "related" || related.length > 0)
+    (id) => (id !== "description" || longAbstract) && (id !== "contents" || toc.length > 0) && (id !== "contributors" || book.authorBio.length > 0) && (id !== "related" || related.length > 0)
   );
 
   const keyFacts: [string, React.ReactNode][] = [
@@ -273,11 +276,9 @@ export default function BookDetailClient({
             {/* Formats & access — reflects the book's real licence. */}
             <div className="mt-8 border-t border-line pt-5">
               <h2 className="eyebrow !text-ink-2 mb-3">{t.accessHeading}</h2>
-              <ul className="flex flex-wrap gap-1.5 mb-3">
-                {book.format.map((f) => (
-                  <li key={f} className="tag">{formatLabel(f, locale)}</li>
-                ))}
-              </ul>
+              <p className="font-sans text-ui text-ink mb-2">
+                {book.format.map((f) => formatLabel(f, locale)).join(locale === "en" ? " · " : "、")}
+              </p>
               <p className="meta">
                 {isRestricted ? t.restrictedAccess : isOpenAccess ? t.openAccessNote : t.rightsNote}
               </p>
@@ -299,11 +300,11 @@ export default function BookDetailClient({
           </div>
 
           <div className="md:col-span-7 lg:col-span-7 lg:col-start-6">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
               <p className="eyebrow">{bookTypeLabel(book.bookType, locale)}</p>
-              {book.status === "Forthcoming" && <span className="tag">{t.forthcoming}</span>}
-              {isOpenAccess && <span className="tag">{licenseLabel("Open Access", locale)}</span>}
-              {isRestricted && <span className="tag">{licenseLabel("Not for Sale", locale)}</span>}
+              {book.status === "Forthcoming" && <span className="eyebrow">· {t.forthcoming}</span>}
+              {isOpenAccess && <span className="eyebrow">· {licenseLabel("Open Access", locale)}</span>}
+              {isRestricted && <span className="eyebrow">· {licenseLabel("Not for Sale", locale)}</span>}
               <SampleBadge book={book} />
             </div>
 
@@ -337,16 +338,15 @@ export default function BookDetailClient({
               {!book.citationEligible && contributorNames.length === 0 && credit}
             </p>
 
-            <ul className="flex flex-wrap gap-1.5 mt-5" aria-label={metadataFieldLabel("Subject Area", locale)}>
-              {book.subjectArea.map((s) => (
-                <li key={s} className="tag">{subjectLabel(s, locale)}</li>
-              ))}
-            </ul>
+            <p className="meta mt-2">
+              <span className="sr-only">{metadataFieldLabel("Subject Area", locale)}: </span>
+              {book.subjectArea.map((x) => subjectLabel(x, locale)).join(locale === "en" ? " · " : "、")}
+            </p>
 
             <p className="lede mt-8 max-w-[60ch]" lang={locale === "en" ? "en" : undefined}>
               {firstSentences(abstract)}
             </p>
-            {abstract.length > 280 && (
+            {longAbstract && (
               <a href="#description" className="link-arrow mt-3">
                 {t.readMore} <span aria-hidden="true">↓</span>
               </a>
@@ -363,11 +363,11 @@ export default function BookDetailClient({
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mt-10">
               {book.pdfUrl ? (
-                <a href={book.pdfUrl} download className="btn btn-primary">
+                <a href={book.pdfUrl} download className="btn btn-ink">
                   <DownloadSimple size={16} aria-hidden="true" /> {t.downloadPdf}
                 </a>
               ) : (
-                <a href={mail("Request a Copy")} className="btn btn-primary">
+                <a href={mail("Request a Copy")} className="btn btn-ink">
                   <EnvelopeSimple size={16} aria-hidden="true" /> {t.requestCopy}
                 </a>
               )}
@@ -396,7 +396,7 @@ export default function BookDetailClient({
                   <li key={id} className="shrink-0">
                     <a
                       href={`#${id}`}
-                      className="block whitespace-nowrap lg:whitespace-normal px-3 py-2 lg:py-1.5 lg:-ml-px lg:border-l-2 border-transparent font-sans text-ui text-ink-2 hover:text-seal hover:border-seal rounded-sm lg:rounded-none bg-stone-soft lg:bg-transparent"
+                      className="block whitespace-nowrap lg:whitespace-normal px-3 py-2 lg:py-1.5 lg:-ml-px lg:border-l-2 border-transparent font-sans text-ui text-ink-2 hover:text-ink hover:border-ink rounded-sm lg:rounded-none bg-stone-soft lg:bg-transparent"
                     >
                       {sectionLabel[id]}
                     </a>
@@ -407,16 +407,18 @@ export default function BookDetailClient({
           </aside>
 
           <div className="lg:col-span-8 lg:col-start-5 space-y-16 lg:space-y-20">
-            <section id="description" aria-labelledby="h-description">
-              <h2 id="h-description" className="type-h2 mb-6 border-t-[3px] border-brand pt-4">{t.description}</h2>
+{longAbstract && (
+                        <section id="description" aria-labelledby="h-description">
+              <h2 id="h-description" className="type-h3 mb-6 border-t border-ink pt-5">{t.description}</h2>
               <div className="prose-reading">
                 <p>{abstract}</p>
               </div>
             </section>
+            )}
 
             {toc.length > 0 && (
               <section id="contents" aria-labelledby="h-contents">
-                <h2 id="h-contents" className="type-h2 mb-6 border-t-[3px] border-brand pt-4">{t.tableOfContents}</h2>
+                <h2 id="h-contents" className="type-h3 mb-6 border-t border-ink pt-5">{t.tableOfContents}</h2>
                 <ol className="border-t border-line" lang={locale === "en" ? "en" : undefined}>
                   {toc.map((entry, i) => {
                     const isPart = /^(Part\s|第[一二三四五六七八九十]+部分)/.test(entry);
@@ -438,7 +440,7 @@ export default function BookDetailClient({
 
             {book.authorBio.length > 0 && (
               <section id="contributors" aria-labelledby="h-contributors">
-                <h2 id="h-contributors" className="type-h2 mb-6 border-t-[3px] border-brand pt-4">{sectionLabel.contributors}</h2>
+                <h2 id="h-contributors" className="type-h3 mb-6 border-t border-ink pt-5">{sectionLabel.contributors}</h2>
                 <div className="space-y-8">
                   {book.authorBio.map((bio) => (
                     <div key={bio.name} className="grid grid-cols-[3.5rem_1fr] gap-5">
@@ -459,7 +461,7 @@ export default function BookDetailClient({
             )}
 
             <section id="details" aria-labelledby="h-details">
-              <h2 id="h-details" className="type-h2 mb-6 border-t-[3px] border-brand pt-4">{t.publicationDetails}</h2>
+              <h2 id="h-details" className="type-h3 mb-6 border-t border-ink pt-5">{t.publicationDetails}</h2>
               <dl className="border-t border-line">
                 {fullDetails.map(([label, value]) => (
                   <div key={label} className="grid grid-cols-1 sm:grid-cols-[13rem_1fr] gap-x-6 gap-y-0.5 py-3 border-b border-line-soft">
@@ -497,7 +499,7 @@ export default function BookDetailClient({
             </section>
 
             <section id="cite" aria-labelledby="h-cite">
-              <h2 id="h-cite" className="type-h2 mb-6 border-t-[3px] border-brand pt-4">{t.citeThisBook}</h2>
+              <h2 id="h-cite" className="type-h3 mb-6 border-t border-ink pt-5">{t.citeThisBook}</h2>
               <CiteBlock
                 locale={locale}
                 formats={[
@@ -510,7 +512,7 @@ export default function BookDetailClient({
 
             {related.length > 0 && (
               <section id="related" aria-labelledby="h-related">
-                <h2 id="h-related" className="type-h2 mb-8 border-t-[3px] border-brand pt-4">{t.related}</h2>
+                <h2 id="h-related" className="type-h3 mb-8 border-t border-ink pt-5">{t.related}</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10">
                   {related.map((b) => (
                     <BookCard key={b.slug} book={b} locale={locale} />

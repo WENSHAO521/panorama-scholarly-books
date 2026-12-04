@@ -47,9 +47,8 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <section className="bg-stone-soft border-b border-line pt-10 pb-12 lg:pt-14 lg:pb-16">
+      <section className="pt-10 pb-2 lg:pt-16 lg:pb-4">
         <Container>
-          <span className="rule-ww mb-5" aria-hidden="true" />
           <p className="rubric mb-4">
             {t.eyebrow}
           </p>
@@ -66,7 +65,7 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
         <div className="py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-10">
           {/* Index of series, like a press's list of imprints */}
           <nav aria-label={t.heading} className="hidden lg:block lg:col-span-3">
-            <ol className="sticky top-6 border-t-[3px] border-brand pt-4 grid gap-1">
+            <ol className="sticky top-6 border-t border-ink pt-5 grid gap-1">
               {series.map((s, i) => (
                 <li key={s.id}>
                   <a href={`#${s.id}`} className="grid grid-cols-[2rem_1fr] py-1.5 font-sans text-ui text-ink-2 hover:text-brand transition-colors">
@@ -81,9 +80,9 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
           <div className="lg:col-span-9 grid gap-6">
             {series.map((s, i) => (
               <article key={s.id} id={s.id} className="scroll-mt-24 border border-line p-6 sm:p-8 grid grid-cols-1 md:grid-cols-[3rem_1fr] gap-x-6 gap-y-4">
-                <span className="font-serif font-semibold text-h3 text-brand tabular-nums leading-none">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-serif text-h3 text-ink-3 tabular-nums leading-none">{String(i + 1).padStart(2, "0")}</span>
                 <div>
-                  <p className="font-sans text-meta font-semibold text-brand">{s.status[locale]}</p>
+                  <p className="font-sans text-meta text-ink-3">{s.status[locale]}</p>
                   <h2 className="type-h3 font-semibold mt-1">{s.title[locale]}</h2>
                   <dl className="mt-5 grid gap-4">
                     <div>
