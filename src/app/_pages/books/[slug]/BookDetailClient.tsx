@@ -310,7 +310,7 @@ export default function BookDetailClient({
 
             <h1 className="type-h1 mt-4" lang={lang}>{book.title}</h1>
             {book.subtitle && (
-              <p className="font-serif text-[clamp(1rem,0.95rem+0.3vw,1.25rem)] leading-snug text-ink-2 mt-3" lang={lang}>
+              <p className="font-serif text-[clamp(0.9375rem,0.9rem+0.2vw,1.125rem)] leading-snug text-ink-2 mt-3" lang={lang}>
                 {book.subtitle}
               </p>
             )}
