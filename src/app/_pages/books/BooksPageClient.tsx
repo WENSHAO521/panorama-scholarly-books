@@ -511,9 +511,10 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
 
             <aside className="mt-10 rounded-[var(--radius-lg)] bg-stone-soft p-6 lg:p-8">
               <h2 className="font-sans font-medium text-ui text-ink">{t.growingHeading}</h2>
-              <p className="meta mt-2 max-w-[48em]">
+              <p className="meta mt-2">
                 {t.growing}{" "}
-                <a href="mailto:books@panorama-sg.com" className="link">books@panorama-sg.com</a>.
+                <a href="mailto:books@panorama-sg.com" className="link">books@panorama-sg.com</a>
+                {locale === "en" ? "." : "。"}
               </p>
             </aside>
           </div>

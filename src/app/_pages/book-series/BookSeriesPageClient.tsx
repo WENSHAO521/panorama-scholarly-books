@@ -9,7 +9,7 @@ import { getSeriesBooks } from "@/data/books";
 
 const copy = {
   en: {
-    eyebrow: "Book series",
+    eyebrow: "Catalogue",
     heading: "Book series",
     subheading:
       "Panorama Scholarly Books publishes a number of specialist book series, each with a defined editorial focus and disciplinary scope. All series are currently accepting proposals.",
@@ -23,7 +23,7 @@ const copy = {
     noteP2Prefix: "Proposals for new series and expressions of interest in serving as a series editor may be addressed to",
   },
   "zh-Hant": {
-    eyebrow: "書系",
+    eyebrow: "出版目錄",
     heading: "書系",
     subheading: "Panorama Scholarly Books 下設多個專題書系，各有明確的編輯方向及學科範圍。目前各書系均在徵稿中。",
     aimsScope: "宗旨與範疇",
@@ -36,7 +36,7 @@ const copy = {
     noteP2Prefix: "如擬申請設立新書系或擔任書系主編，請聯絡",
   },
   "zh-Hans": {
-    eyebrow: "书系",
+    eyebrow: "出版目录",
     heading: "书系",
     subheading: "Panorama Scholarly Books 下设多个专题书系，各有明确的编辑方向及学科范围。目前各书系均在征稿中。",
     aimsScope: "宗旨与范畴",
@@ -64,7 +64,7 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
             <ol className="sticky top-24 grid gap-1 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft">
               {series.map((s, i) => (
                 <li key={s.id}>
-                  <a href={`#${s.id}`} className="grid grid-cols-[2rem_1fr] py-1.5 font-sans text-ui text-ink-2 hover:text-brand transition-colors">
+                  <a href={`#${s.id}`} className="keep-words grid grid-cols-[2rem_1fr] py-1.5 font-sans text-ui text-ink-2 hover:text-brand transition-colors">
                     <span className="text-ink-3 tabular-nums text-meta pt-px">{String(i + 1).padStart(2, "0")}</span>
                     <span>{s.title[locale]}</span>
                   </a>

@@ -66,7 +66,7 @@ export default function AuthorsPageClient({ authors, locale }: { authors: Author
                     </p>
                     <p className="font-sans text-meta text-ink-3 mt-1">
                       {locale === "en" && author.romanizedName && <>{author.romanizedName} · </>}
-                      {author.roles.map((r) => roleLabel(r, locale)).join(locale === "en" ? ", " : "、")} · 
+                      {author.roles.map((r) => roleLabel(r, locale)).join(locale === "en" ? ", " : "、")}{" · "}
                       {author.books.length} {author.books.length === 1 ? t.title : t.titles}
                     </p>
                     </div>

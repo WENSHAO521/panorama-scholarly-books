@@ -77,6 +77,7 @@ const copy = {
     updated: "Updated",
     readPolicy: "Read policy",
     contactPrefix: "For policy-related questions, complaints, or appeals, please contact the Books Division at",
+    contactButton: "Contact us",
     contactSuffix: "Panorama Scholarly Books aims to respond to policy-related correspondence within 10 business days.",
   },
   "zh-Hant": {
@@ -87,6 +88,7 @@ const copy = {
     updated: "更新於",
     readPolicy: "閱讀政策",
     contactPrefix: "如有政策相關問題、投訴或申訴，請聯絡圖書出版部，電郵",
+    contactButton: "聯絡我們",
     contactSuffix: "Panorama Scholarly Books 致力於在10個工作天內回覆政策相關來函。",
   },
   "zh-Hans": {
@@ -97,6 +99,7 @@ const copy = {
     updated: "更新于",
     readPolicy: "阅读政策",
     contactPrefix: "如有政策相关问题、投诉或申诉，请联系图书出版部，电邮",
+    contactButton: "联系我们",
     contactSuffix: "Panorama Scholarly Books 致力于在10个工作日内回复政策相关来函。",
   },
 } as const;
@@ -141,14 +144,20 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
             ))}
           </ul>
 
-          <div className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 mt-12 lg:mt-16">
-            <p className="text-body text-ink-2 leading-relaxed max-w-[48em]">
-              {t.contactPrefix}{" "}
-              <a href="mailto:books@panorama-sg.com?subject=Policy Inquiry" className="link">
-                books@panorama-sg.com
-              </a>
-              {locale === "en" ? ". " : "。"}{t.contactSuffix}
-            </p>
+          <div className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 mt-12 lg:mt-16 flex flex-col md:flex-row md:items-center justify-between gap-x-10 gap-y-5">
+            <div className="min-w-0">
+              <p className="text-body text-ink-2 leading-relaxed">
+                {t.contactPrefix}{" "}
+                <a href="mailto:books@panorama-sg.com?subject=Policy Inquiry" className="link">
+                  books@panorama-sg.com
+                </a>
+                {locale === "en" ? "." : "。"}
+              </p>
+              <p className="meta mt-1.5">{t.contactSuffix}</p>
+            </div>
+            <Link href={localeHref("/contact", locale)} className="btn btn-secondary shrink-0 self-start md:self-auto">
+              {t.contactButton}
+            </Link>
           </div>
         </div>
       </Container>

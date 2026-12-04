@@ -145,8 +145,8 @@ export default function Footer() {
   return (
     <footer className="band-ink mt-[clamp(4rem,2.5rem+6vw,8rem)]">
       {showClose && (
-        <div className="site-container pt-16 pb-14 lg:pt-24 lg:pb-20 border-b border-footer-line">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8 items-end">
+        <div className="site-container">
+          <div className="pt-16 pb-14 lg:pt-24 lg:pb-20 border-b border-footer-line grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8 items-end">
             <div className="lg:col-span-8">
               <p className="kicker mb-5">{t.closeKicker}</p>
               <p className="type-h1 max-w-[18em]">{t.closeTitle}</p>
@@ -167,8 +167,8 @@ export default function Footer() {
       )}
 
       <div className="site-container pt-14 pb-10 lg:pt-20">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.5fr_repeat(5,minmax(0,1fr))] gap-x-8 gap-y-12">
-          <div className="col-span-2 md:col-span-3 lg:col-span-1">
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-[minmax(14rem,1fr)_repeat(5,auto)] gap-x-8 gap-y-12">
+          <div className="col-span-2 md:col-span-3 xl:col-span-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/books-logo-light-trimmed.svg" alt="Panorama Scholarly Books" width={250} height={300} className="block w-[76px] h-auto -ml-1.5" />
             <p className="font-sans text-ui text-on-footer-2 leading-relaxed max-w-[30ch] mt-4">{t.statement}</p>
@@ -194,7 +194,7 @@ export default function Footer() {
             <p className="font-sans text-meta text-on-footer-2 mb-3">{t.seriesHeading}</p>
             <ul className="space-y-1.5">
               {series.map((s) => (
-                <li key={s.id} className="leading-snug">
+                <li key={s.id} className="leading-snug keep-words">
                   <Link href={localeHref(`/book-series/${s.id}`, locale)} className={linkCls}>
                     {s.title[locale]}
                   </Link>

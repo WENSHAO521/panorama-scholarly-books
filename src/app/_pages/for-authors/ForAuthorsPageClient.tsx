@@ -102,7 +102,7 @@ const requiredDocs = [
   { en: "Author or editor CV", "zh-Hant": "作者或主編學術履歷", "zh-Hans": "作者或主编学术简历" },
   { en: "Sample chapters or full manuscript", "zh-Hant": "樣章或完整書稿", "zh-Hans": "样章或完整书稿" },
   { en: "Table of contents", "zh-Hant": "目錄", "zh-Hans": "目录" },
-  { en: "Abstract and book description (200–400 words)", "zh-Hant": "摘要及內容簡介（200–400字）", "zh-Hans": "摘要及内容简介（200–400字）" },
+  { en: "Abstract and book description (200–400 words)", "zh-Hant": "摘要及內容簡介（200至400字）", "zh-Hans": "摘要及内容简介（200至400字）" },
   { en: "Statement of target readership", "zh-Hant": "目標讀者說明", "zh-Hans": "目标读者说明" },
   { en: "Statement of publication purpose and scholarly contribution", "zh-Hant": "出版目的與學術貢獻說明", "zh-Hans": "出版目的与学术贡献说明" },
   { en: "Declaration of originality", "zh-Hant": "原創性聲明", "zh-Hans": "原创性声明" },
@@ -288,7 +288,7 @@ const copy = {
     eyebrow: "作者專區",
     heading: "作者及主編投稿指南",
     subheading: "向 Panorama Scholarly Books 投稿的作者及主編須知，包括投稿要求、審稿流程及書稿規範。",
-    onThisPage: "本頁目錄",
+    onThisPage: "本頁內容",
     readyToSubmit: "投稿由圖書編輯部統一受理。",
     contactEditorialTeam: "聯絡編輯部",
     whatWePublish: "出版範圍",
@@ -313,7 +313,7 @@ const copy = {
     eyebrow: "作者专区",
     heading: "作者及主编投稿指南",
     subheading: "向 Panorama Scholarly Books 投稿的作者及主编须知，包括投稿要求、审稿流程及书稿规范。",
-    onThisPage: "本页目录",
+    onThisPage: "本页内容",
     readyToSubmit: "投稿由图书编辑部统一受理。",
     contactEditorialTeam: "联系编辑部",
     whatWePublish: "出版范围",
@@ -529,15 +529,15 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
                   {t.submitProposal}
                 </a>
               </div>
-              <div className="mt-4 border-b border-line pb-5">
-                <p className="font-serif text-meta text-ink-3 leading-relaxed">
-                  {t.allowResponse}{" "}
-                  <Link href={localeHref("/publishing-services", locale)} className="link">
-                    {t.publishingServicesPage}
-                  </Link>{" "}
-                  {t.pageSuffix}
-                </p>
-              </div>
+              <p className="mt-4 font-sans text-meta text-ink-3 leading-relaxed">
+                {t.allowResponse}
+                {locale === "en" ? " " : ""}
+                <Link href={localeHref("/publishing-services", locale)} className="link">
+                  {t.publishingServicesPage}
+                </Link>
+                {locale === "en" ? " " : ""}
+                {t.pageSuffix}
+              </p>
             </section>
           </main>
         </div>

@@ -590,7 +590,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                   />
                 </div>
               </div>
-              <p className="font-serif text-meta text-ink-3 leading-relaxed">
+              <p className="font-sans text-meta text-ink-3 leading-relaxed">
                 {t.fileNote}
               </p>
             </div>
@@ -616,7 +616,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
               required
               className="mt-1 shrink-0 border-line"
             />
-            <label htmlFor="consent" className="font-serif text-meta text-ink-3 leading-relaxed">
+            <label htmlFor="consent" className="font-sans text-meta text-ink-3 leading-relaxed">
               {t.consent}
             </label>
           </div>
@@ -629,7 +629,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
               required
               className="mt-1 shrink-0 border-line"
             />
-            <label htmlFor="declaration" className="font-serif text-meta text-ink-3 leading-relaxed">
+            <label htmlFor="declaration" className="font-sans text-meta text-ink-3 leading-relaxed">
               {t.declaration}
             </label>
           </div>
@@ -651,12 +651,12 @@ export default function ContactForm({ locale }: { locale: Locale }) {
           </div>
         </form>
 
-        <p className="font-serif text-meta text-ink-3 mt-6 leading-relaxed">
+        <p className="font-sans text-meta text-ink-3 mt-6 leading-relaxed">
           {t.alternative}{" "}
           <a href="mailto:books@panorama-sg.com" className="link">
             books@panorama-sg.com
           </a>
-          .
+          {locale === "en" ? "." : "。"}
         </p>
       </section>
     </>

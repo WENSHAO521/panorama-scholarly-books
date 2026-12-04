@@ -140,8 +140,15 @@ html[lang="zh-Hant"] {
     overflow-wrap: break-word;
   }
 
-  p {
+  p, li, dd {
     text-wrap: pretty;
+  }
+
+  /* Short names such as series titles: break between words ("Panorama" /
+     公共政策研究叢書), not inside the Chinese name, unless it cannot fit. */
+  .keep-words {
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   /* Chinese needs more leading than Latin for comfortable reading. */
@@ -168,6 +175,10 @@ html[lang="zh-Hant"] {
   :focus-visible {
     outline: 2px solid var(--color-brand);
     outline-offset: 3px;
+  }
+  /* Crimson is too dark to see on the ink bands (footer, process band). */
+  .band-ink :focus-visible {
+    outline-color: var(--color-on-footer);
   }
 
   * {
@@ -255,9 +266,17 @@ html[lang="zh-Hant"] {
     letter-spacing: 0.01em;
     line-height: 1.3;
   }
+  /* A Chinese display line is a run of square glyphs with no spaces: on a
+     phone it must still fit one clause (about ten characters) per line. */
+  :lang(zh) .type-display {
+    font-size: clamp(1.875rem, 1.2rem + 3vw, 3.75rem);
+  }
   /* Chinese serif headings at 500: the CJK faces load at 400/500/700. */
   .type-display:lang(zh), .type-h1:lang(zh), .type-h2:lang(zh) {
     font-weight: 500;
+    /* Fraunces is variable: keep Latin words such as "Panorama" at regular
+       weight so they don't look bolder than the static CJK face beside them. */
+    font-variation-settings: "SOFT" 30, "wght" 400;
   }
 
   .lede {
@@ -419,12 +438,12 @@ html[lang="zh-Hant"] {
     font-size: var(--text-ui);
     color: var(--color-brand);
     text-decoration-line: underline;
-    text-decoration-color: rgb(47 45 42 / 0.22);
+    text-decoration-color: rgb(163 31 52 / 0.35);
     text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
+    text-underline-offset: 0.22em;
     transition: text-decoration-color 150ms var(--ease-quiet);
   }
-  .link-arrow:hover { text-decoration-color: var(--color-seal); color: var(--color-seal); }
+  .link-arrow:hover { text-decoration-color: var(--color-brand); color: var(--color-brand-deep); }
 
   /* Small labels / chips ────────────────────────────────────────────────── */
   .tag {

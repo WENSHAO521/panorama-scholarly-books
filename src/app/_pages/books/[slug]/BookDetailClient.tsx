@@ -431,7 +431,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
             </p>
 
             <p className="meta mt-2">
-              <span className="sr-only">{metadataFieldLabel("Subject Area", locale)}: </span>
+              <span className="sr-only">{metadataFieldLabel("Subject Area", locale)}{locale === "en" ? ": " : "："}</span>
               {book.subjectArea.map((x) => subjectLabel(x, locale)).join(joiner)}
             </p>
           </div>
@@ -666,7 +666,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
 
             <section id="rights" aria-labelledby="h-rights" className="scroll-mt-28">
               <SectionHeading id="rights">{t.rightsPermissions}</SectionHeading>
-              <div className="border-b border-line pb-5 prose-reading">
+              <div className="prose-reading">
                 {isOpenAccess ? (
                   <>
                     <p className="font-medium text-ink">{t.ccTitle}</p>
