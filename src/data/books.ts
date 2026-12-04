@@ -1160,7 +1160,7 @@ export const books: Book[] = [
     authorBio: [],
     hasSampleChapter: false,
     coverTone: "light",
-    coverImage: "https://image.panorama-sg.com/image/The%20Weight%20of%20Institutions.jpg",
+    coverImage: "https://image.panorama-sg.com/image/weight-of-institutions.jpg",
     coverSize: [2400, 3291],
     citationEligible: true,
     license: "All Rights Reserved",
