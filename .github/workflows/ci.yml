@@ -1,0 +1,34 @@
+name: CI
+
+# Quality gate for PSG Books 2.0. Cloudflare Pages still builds and deploys
+# the site; this workflow only blocks changes that break data, routes or build.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Publication data and unit tests
+        run: npm test
+      - name: Production build (static export)
+        run: npm run build
+      - name: Permanent routes still exported
+        run: npm run validate:routes
