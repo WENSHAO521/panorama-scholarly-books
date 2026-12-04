@@ -18,7 +18,6 @@ const columns: { heading: L; links: FooterLink[] }[] = [
       { href: "/book-series", label: { en: "Book series", "zh-Hant": "書系", "zh-Hans": "书系" } },
       { href: "/authors", label: { en: "Authors & editors", "zh-Hant": "作者與主編", "zh-Hans": "作者与主编" }, hardNav: true },
       { href: "/distribution", label: { en: "Distribution & orders", "zh-Hant": "發行與訂購", "zh-Hans": "发行与订购" } },
-      { href: "/feed.xml", label: { en: "New titles feed", "zh-Hant": "新書訂閱", "zh-Hans": "新书订阅" }, external: true, rss: true },
     ],
   },
   {
@@ -69,6 +68,7 @@ const copy = {
     publisher: "legal publisher of Panorama Scholarly Books",
     credits: "Photo credits",
     top: "Back to top",
+    rss: "RSS feed of new titles",
   },
   "zh-Hant": {
     closeKicker: "出版計劃書",
@@ -85,6 +85,7 @@ const copy = {
     publisher: "（本品牌法定出版者）",
     credits: "圖片來源",
     top: "回到頁首",
+    rss: "新書 RSS 訂閱",
   },
   "zh-Hans": {
     closeKicker: "出版计划书",
@@ -101,6 +102,7 @@ const copy = {
     publisher: "（本品牌法定出版者）",
     credits: "图片来源",
     top: "回到页首",
+    rss: "新书 RSS 订阅",
   },
 } as const;
 
@@ -213,6 +215,9 @@ export default function Footer() {
             <Link href={`${localeHref("/about", locale)}#photo-credits`} className="draw">{t.credits}</Link>
           </p>
           <div className="flex flex-wrap items-center gap-4">
+            <a href="/feed.xml" type="application/rss+xml" title={t.rss} aria-label={t.rss} className="inline-flex items-center justify-center w-11 h-11 rounded-md transition-transform hover:-translate-y-0.5">
+              <RssIcon size={20} />
+            </a>
             <a href="#main" className="inline-flex items-center gap-1.5 min-h-[44px] px-2 hover:text-on-footer">
               <ArrowUp size={14} aria-hidden="true" />
               {t.top}

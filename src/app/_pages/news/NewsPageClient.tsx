@@ -1,4 +1,3 @@
-import RssIcon from "@/components/RssIcon";
 import Container from "@/components/Container";
 import PageHeader, { Photo } from "@/components/PageHeader";
 import { getAllAnnouncements } from "@/data/announcements";
@@ -18,7 +17,7 @@ export default function NewsPageClient({ locale }: { locale: Locale }) {
       <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.lede} aside={<Photo name="nbu-reading-room" ratio="4 / 3" priority />} />
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-10 pt-6 lg:pt-10">
-          <div className="lg:col-span-8 grid gap-5 content-start">
+          <div className="lg:col-span-9 grid gap-5 content-start">
             {items.length === 0 && <p className="text-ink-2">{t.empty}</p>}
             {items.map((a) => {
               const reason = pickLocale(a.reason, a.reasonZh, a.reasonZhHans, locale);
@@ -45,16 +44,6 @@ export default function NewsPageClient({ locale }: { locale: Locale }) {
               );
             })}
           </div>
-          <aside className="lg:col-span-4">
-            <div className="lg:sticky lg:top-24 rounded-[var(--radius-lg)] bg-stone-soft p-6">
-              <p className="font-sans font-medium text-ui text-ink inline-flex items-center gap-2">
-                <RssIcon size={20} />
-                {t.feed}
-              </p>
-              <p className="meta mt-2">{t.feedNote}</p>
-              <a href="/news/feed.xml" className="link font-sans text-ui mt-3 inline-block break-all">https://books.panorama-sg.com/news/feed.xml</a>
-            </div>
-          </aside>
         </div>
       </Container>
     </>

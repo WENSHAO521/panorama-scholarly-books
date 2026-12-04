@@ -57,6 +57,10 @@ export default async function LocaleRootLayout({
 
   return (
     <html lang={HTML_LANG[locale]} className={fontVariables}>
+      <head>
+        <link rel="alternate" type="application/rss+xml" title="Panorama Scholarly Books: new titles" href="/feed.xml" />
+        <link rel="alternate" type="application/rss+xml" title="Panorama Scholarly Books: news and notices" href="/news/feed.xml" />
+      </head>
       <body>
         <AnalyticsScripts />
         <SiteChrome>{children}</SiteChrome>
