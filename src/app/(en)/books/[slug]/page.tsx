@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { catalogue, getBookBySlug } from "@/data/books";
+import { bookPages, getBookBySlug } from "@/data/books";
 import BookDetailClient from "@/app/_pages/books/[slug]/BookDetailClient";
 import { bookJsonLd, bookMetadata } from "@/lib/bookMetadata";
 
 export async function generateStaticParams() {
-  return catalogue.map((book) => ({ slug: book.slug }));
+  return bookPages.map((book) => ({ slug: book.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

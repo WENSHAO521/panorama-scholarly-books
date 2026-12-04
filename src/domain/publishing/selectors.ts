@@ -9,6 +9,7 @@ import type {
   BookVolume,
   BookWork,
   Contributor,
+  FeaturedPublication,
   PublicationSet,
 } from "./types";
 
@@ -118,4 +119,74 @@ export function getOpenAccessWorks(set: PublicationSet): BookWork[] {
 export function getWorkIsbns(set: PublicationSet, workId: string): string[] {
   const editionIds = new Set(getEditions(set, workId).map((e) => e.id));
   return set.products.filter((p) => editionIds.has(p.editionId) && p.isbn).map((p) => p.isbn!);
+}
+
+// ─── Homepage ───────────────────────────────────────────────────────────────
+
+export interface FeaturedSelection {
+  work: BookWork;
+  edition: BookEdition;
+  volume?: BookVolume;
+  /** "configured" when the editors' choice was used, else which fallback. */
+  source: "configured" | "latest-published" | "forthcoming";
+}
+
+function newestFirst(set: PublicationSet, works: BookWork[]): BookWork[] {
+  return [...works].sort((a, b) => {
+    const ya = editionYear(getPrimaryEdition(set, a.id)!) ?? 0;
+    const yb = editionYear(getPrimaryEdition(set, b.id)!) ?? 0;
+    return yb - ya || a.title.localeCompare(b.title) || a.id.localeCompare(b.id);
+  });
+}
+
+/**
+ * The editors' featured works that can actually be shown, best first:
+ * enabled, public, and pointing at an existing, non-withdrawn edition
+ * (and volume, if one is named).
+ */
+export function getFeaturedWorks(set: PublicationSet, config: FeaturedPublication[]): FeaturedSelection[] {
+  return [...config]
+    .filter((c) => c.enabled)
+    .sort((a, b) => (a.priority ?? Infinity) - (b.priority ?? Infinity))
+    .flatMap((c): FeaturedSelection[] => {
+      const work = getWork(set, c.workId);
+      if (!work || !isPublicWork(work)) return [];
+      const edition = c.editionId ? set.editions.find((e) => e.id === c.editionId && e.workId === work.id) : getPrimaryEdition(set, work.id);
+      if (!edition || edition.publicationStatus === "withdrawn") return [];
+      const volume = c.volumeId ? getVolumes(set, edition.id).find((v) => v.id === c.volumeId) : undefined;
+      if (c.volumeId && !volume) return [];
+      return [{ work, edition, volume, source: "configured" }];
+    });
+}
+
+/** Configured feature, else the newest published work, else a forthcoming one. */
+export function selectFeatured(set: PublicationSet, config: FeaturedPublication[]): FeaturedSelection | undefined {
+  const configured = getFeaturedWorks(set, config)[0];
+  if (configured) return configured;
+  const published = newestFirst(set, getPublishedWorks(set))[0];
+  if (published) return { work: published, edition: getPrimaryEdition(set, published.id)!, source: "latest-published" };
+  const forthcoming = newestFirst(set, getForthcomingWorks(set))[0];
+  if (forthcoming) return { work: forthcoming, edition: getPrimaryEdition(set, forthcoming.id)!, source: "forthcoming" };
+  return undefined;
+}
+
+export interface HomeSections {
+  featured?: FeaturedSelection;
+  /** Published works other than the featured one, newest first. */
+  published: BookWork[];
+  /** Forthcoming works other than the featured one, soonest/newest first. */
+  forthcoming: BookWork[];
+  openAccess: BookWork[];
+}
+
+/** Works per homepage section. Each work appears at most once outside the feature. */
+export function getHomeSections(set: PublicationSet, config: FeaturedPublication[]): HomeSections {
+  const featured = selectFeatured(set, config);
+  const notFeatured = (w: BookWork) => w.id !== featured?.work.id;
+  return {
+    featured,
+    published: newestFirst(set, getPublishedWorks(set)).filter(notFeatured),
+    forthcoming: newestFirst(set, getForthcomingWorks(set)).filter(notFeatured),
+    openAccess: newestFirst(set, getOpenAccessWorks(set)).filter(notFeatured),
+  };
 }

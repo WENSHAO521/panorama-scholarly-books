@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { catalogue, getAllAuthors } from "@/data/books";
+import { bookPages, getAllAuthors } from "@/data/books";
 import { LOCALES } from "@/lib/locale";
 import { urlFor, localeAlternates } from "@/lib/seo";
 
@@ -36,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // The public catalogue is the only source: it never holds fixtures,
   // drafts or hidden records.
-  const bookEntries: MetadataRoute.Sitemap = catalogue
+  const bookEntries: MetadataRoute.Sitemap = bookPages
     .flatMap((book) =>
       LOCALES.map((locale) => ({
         url: urlFor(`/books/${book.slug}`, locale),

@@ -11,7 +11,10 @@
  */
 import type { Book, BookType } from "@/data/books";
 import type {
+  BookEdition,
   BookProduct,
+  BookVolume,
+  BookWork,
   BookTypeId,
   ContributorCredit,
   LocalizedText,
@@ -20,7 +23,7 @@ import type {
   TocNode,
   TocNodeType,
 } from "./types";
-import { editionYear, getContributor, getVolumeProducts, getVolumes } from "./selectors";
+import { editionYear, getContributor, getPrimaryEdition, getSetProducts, getVolumeProducts, getVolumes } from "./selectors";
 import { canPublicDownload } from "./permissions";
 
 const LEGACY_BOOK_TYPE: Record<BookTypeId, BookType> = {
@@ -91,6 +94,71 @@ function compact<T extends object>(o: T): T {
   return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
 }
 
+function legacyRecord(set: PublicationSet, work: BookWork, edition: BookEdition, volume: BookVolume | undefined, products: BookProduct[]): Book {
+  const print = products.find((p) => PRINT.includes(p.format));
+  const digital = products.find((p) => DIGITAL.includes(p.format) && p.isbn);
+  const authors = creditedNames(set, work.contributors, "author");
+  const editors = creditedNames(set, work.contributors, "editor");
+  const isEdited = editors.length > 0 && authors.length === 0;
+  const abstract = pickText(volume?.abstract ?? work.abstract);
+  const bioNames = new Map(
+    work.contributors
+      .filter((c) => c.role === (isEdited ? "editor" : "author"))
+      .sort((a, b) => a.order - b.order)
+      .map((c) => [c.contributorId, c.creditedAs ?? getContributor(set, c.contributorId)?.displayName ?? c.contributorId]),
+  );
+  const authorBio = [...bioNames]
+    .map(([id, name]) => ({ name, bio: getContributor(set, id)?.biography }))
+    .filter((x) => x.bio?.en)
+    .map(({ name, bio }) => compact({ name, bio: bio!.en!, bioZh: bio!["zh-Hant"], bioZhHans: bio!["zh-Hans"] }));
+  const formats = products.map((p) => LEGACY_FORMAT[p.format]);
+  if (products.some((p) => p.accessModel === "open-access")) formats.push("Open Access");
+  const download = (f: ProductFormat) => products.find((p) => p.format === f && canPublicDownload(p, edition))?.download?.url;
+  const cover = volume ?? getVolumes(set, edition.id)[0];
+
+  return compact<Book>({
+    recordType: work.recordType,
+    visibility: work.visibility,
+    workId: work.id,
+    editionId: edition.id,
+    volumeId: volume?.id,
+    slug: volume?.slug ?? work.slug,
+    title: volume?.title ?? work.title,
+    titleTranslation: volume?.titleTranslations?.en ?? work.titleTranslations?.en,
+    subtitle: work.subtitle,
+    authors,
+    editors,
+    isEdited,
+    publisher: edition.publisher,
+    placeOfPublication: edition.placeOfPublication ?? "",
+    publicationYear: editionYear(edition),
+    isbn: print?.isbn ?? "",
+    eisbn: digital?.isbn,
+    doi: normalizeOptionalDoi(edition.doi ?? products.find((p) => p.doi)?.doi),
+    language: LEGACY_LANGUAGE[edition.language] ?? edition.language,
+    pages: volume?.pages,
+    format: formats,
+    subjectArea: work.subjectIds.map((id) => set.subjects.find((s) => s.id === id)?.label.en ?? id),
+    bookType: LEGACY_BOOK_TYPE[work.bookType],
+    status: edition.publicationStatus === "published" ? "Published" : "Forthcoming",
+    abstract: abstract.en ?? "",
+    abstractZh: abstract.zhHant,
+    abstractZhHans: abstract.zhHans,
+    ...legacyToc(volume?.tableOfContents, edition.language),
+    authorBio,
+    hasSampleChapter: volume?.sampleChapterOnRequest ?? false,
+    coverTone: cover?.coverTone ?? "white",
+    coverImage: cover?.coverImage,
+    coverSize: cover?.coverSize,
+    citationEligible: edition.citationEligible,
+    // An open-access product's licence governs the downloadable text,
+    // so it wins over a print product's all-rights-reserved notice.
+    license: (products.find((p) => p.accessModel === "open-access" && p.license) ?? print ?? products[0])?.license ?? "All Rights Reserved",
+    pdfUrl: download("pdf"),
+    epubUrl: download("epub"),
+  });
+}
+
 export function toLegacyBooks(set: PublicationSet): Book[] {
   const books: Book[] = [];
   for (const work of set.works) {
@@ -99,74 +167,39 @@ export function toLegacyBooks(set: PublicationSet): Book[] {
       // shown by legacy pages. (None exist in the official data.)
       if (edition.publicationStatus === "withdrawn") continue;
       for (const volume of getVolumes(set, edition.id)) {
-        const products: BookProduct[] = getVolumeProducts(set, volume.id);
-        const print = products.find((p) => PRINT.includes(p.format));
-        const digital = products.find((p) => DIGITAL.includes(p.format) && p.isbn);
-        const authors = creditedNames(set, work.contributors, "author");
-        const editors = creditedNames(set, work.contributors, "editor");
-        const isEdited = editors.length > 0 && authors.length === 0;
-        const abstract = pickText(volume.abstract ?? work.abstract);
-        const bioNames = new Map(
-          work.contributors
-            .filter((c) => c.role === (isEdited ? "editor" : "author"))
-            .sort((a, b) => a.order - b.order)
-            .map((c) => [c.contributorId, c.creditedAs ?? getContributor(set, c.contributorId)?.displayName ?? c.contributorId]),
-        );
-        const authorBio = [...bioNames]
-          .map(([id, name]) => ({ name, bio: getContributor(set, id)?.biography }))
-          .filter((x) => x.bio?.en)
-          .map(({ name, bio }) => compact({ name, bio: bio!.en!, bioZh: bio!["zh-Hant"], bioZhHans: bio!["zh-Hans"] }));
-        const formats = products.map((p) => LEGACY_FORMAT[p.format]);
-        if (products.some((p) => p.accessModel === "open-access")) formats.push("Open Access");
-        const download = (f: ProductFormat) => products.find((p) => p.format === f && canPublicDownload(p, edition))?.download?.url;
-
-        books.push(
-          compact<Book>({
-            recordType: work.recordType,
-            visibility: work.visibility,
-            workId: work.id,
-            editionId: edition.id,
-            volumeId: volume.id,
-            slug: volume.slug,
-            title: volume.title ?? work.title,
-            titleTranslation: volume.titleTranslations?.en ?? work.titleTranslations?.en,
-            subtitle: work.subtitle,
-            authors,
-            editors,
-            isEdited,
-            publisher: edition.publisher,
-            placeOfPublication: edition.placeOfPublication ?? "",
-            publicationYear: editionYear(edition),
-            isbn: print?.isbn ?? "",
-            eisbn: digital?.isbn,
-            doi: normalizeOptionalDoi(edition.doi ?? products.find((p) => p.doi)?.doi),
-            language: LEGACY_LANGUAGE[edition.language] ?? edition.language,
-            pages: volume.pages,
-            format: formats,
-            subjectArea: work.subjectIds.map((id) => set.subjects.find((s) => s.id === id)?.label.en ?? id),
-            bookType: LEGACY_BOOK_TYPE[work.bookType],
-            status: edition.publicationStatus === "published" ? "Published" : "Forthcoming",
-            abstract: abstract.en ?? "",
-            abstractZh: abstract.zhHant,
-            abstractZhHans: abstract.zhHans,
-            ...legacyToc(volume.tableOfContents, edition.language),
-            authorBio,
-            hasSampleChapter: volume.sampleChapterOnRequest ?? false,
-            coverTone: volume.coverTone ?? "white",
-            coverImage: volume.coverImage,
-            coverSize: volume.coverSize,
-            citationEligible: edition.citationEligible,
-            // An open-access product's licence governs the downloadable text,
-            // so it wins over a print product's all-rights-reserved notice.
-            license: (products.find((p) => p.accessModel === "open-access" && p.license) ?? print ?? products[0])?.license ?? "All Rights Reserved",
-            pdfUrl: download("pdf"),
-            epubUrl: download("epub"),
-          }),
-        );
+        books.push(legacyRecord(set, work, edition, volume, getVolumeProducts(set, volume.id)));
       }
     }
   }
   return books;
+}
+
+/**
+ * One record per multi-volume work, for its set page (/books/{work.slug}/).
+ * It carries the work's own title, abstract and set-level products only;
+ * nothing is copied up from a single volume except the first volume's
+ * cover for cards. Volume pages keep their own records (toLegacyBooks).
+ */
+export function toLegacySetBooks(set: PublicationSet): Book[] {
+  const out: Book[] = [];
+  for (const work of set.works) {
+    const edition = getPrimaryEdition(set, work.id);
+    if (!edition || edition.publicationStatus === "withdrawn") continue;
+    const volumes = getVolumes(set, edition.id);
+    if (volumes.length < 2 || volumes.some((v) => v.slug === work.slug)) continue;
+    const memberProducts = volumes.flatMap((v) => getVolumeProducts(set, v.id));
+    const record = legacyRecord(set, work, edition, undefined, getSetProducts(set, edition.id));
+    // Formats and licence describe what the set is published in.
+    const formats = Array.from(new Set(memberProducts.map((p) => LEGACY_FORMAT[p.format])));
+    if (memberProducts.some((p) => p.accessModel === "open-access")) formats.push("Open Access");
+    out.push({
+      ...record,
+      format: record.format.length ? record.format : formats,
+      license: getSetProducts(set, edition.id)[0]?.license ?? memberProducts[0]?.license ?? record.license,
+      volumeSlugs: volumes.map((v) => v.slug),
+    });
+  }
+  return out;
 }
 
 // ─── Table of contents: legacy string[] → TocNode[] ─────────────────────────

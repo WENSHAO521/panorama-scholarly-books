@@ -41,7 +41,7 @@ test("search then sort by title, URL keeps both, reload reproduces", async () =>
   const p = await page();
   await p.goto(`${BASE}/books/`, { waitUntil: "networkidle" });
   await p.locator("aside #catalogue-search").fill("Chengwen Song");
-  assert.equal(await count(p), 3);
+  assert.equal(await count(p), 2);
   await p.locator("main select").selectOption("title");
   const url = new URL(p.url());
   assert.equal(url.searchParams.get("q"), "Chengwen Song");
@@ -49,26 +49,26 @@ test("search then sort by title, URL keeps both, reload reproduces", async () =>
   const first = await p.locator("main ul h2").first().innerText();
   await p.reload({ waitUntil: "networkidle" });
   assert.equal(await p.locator("main ul h2").first().innerText(), first);
-  assert.equal(await count(p), 3);
+  assert.equal(await count(p), 2);
 });
 
 test("filters: OR within, AND across; back button undoes; chips clear one at a time", async () => {
   const p = await page();
   await p.goto(`${BASE}/books/`, { waitUntil: "networkidle" });
   await p.locator("aside").getByLabel("Forthcoming").check();
-  assert.equal(await count(p), 3);
+  assert.equal(await count(p), 2);
   await p.locator("aside").getByLabel("English").check();
   assert.equal(await count(p), 1);
   assert.match(p.url(), /status=forthcoming/);
   assert.match(p.url(), /lang=en/);
   await p.goBack();
   await p.waitForTimeout(200);
-  assert.equal(await count(p), 3);
+  assert.equal(await count(p), 2);
   await p.goForward();
   await p.waitForTimeout(200);
   assert.equal(await count(p), 1);
   await p.getByRole("button", { name: /Remove filter: Language/ }).click();
-  assert.equal(await count(p), 3);
+  assert.equal(await count(p), 2);
   assert.ok(await p.locator("aside").getByLabel("Forthcoming").isChecked());
 });
 
@@ -90,7 +90,8 @@ test("view toggle works with one result and is remembered", async () => {
 test("invalid URL parameters are ignored without errors", async () => {
   const p = await page();
   await p.goto(`${BASE}/books/?sort=sideways&status=bogus&view=3d&year=abc&lang=%00`, { waitUntil: "networkidle" });
-  assert.equal(await count(p), 4);
+  // Three works (the two-volume set counts once).
+  assert.equal(await count(p), 3);
   assert.deepEqual(p.errors, []);
 });
 
@@ -140,7 +141,8 @@ test("language switch keeps search and filters", async () => {
   const url = new URL(p.url());
   assert.equal(url.searchParams.get("status"), "forthcoming");
   assert.equal(url.searchParams.get("q"), "宋成文");
-  assert.equal(await count(p), 3);
+  // The two-volume work is one entry (Stage 3), plus The Weight of Institutions.
+  assert.equal(await count(p), 2);
 });
 
 test("header search dialog uses the same engine", async () => {

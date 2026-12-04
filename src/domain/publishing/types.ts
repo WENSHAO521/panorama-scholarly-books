@@ -194,6 +194,16 @@ export interface BookProduct {
   externalPurchaseUrl?: string;
 }
 
+/** Editorial choice for the homepage feature (src/data/featured.ts). */
+export interface FeaturedPublication {
+  workId: string;
+  editionId?: string;
+  volumeId?: string;
+  enabled: boolean;
+  /** Lower comes first. */
+  priority?: number;
+}
+
 /** A complete, self-contained set of publication records. */
 export interface PublicationSet {
   works: BookWork[];

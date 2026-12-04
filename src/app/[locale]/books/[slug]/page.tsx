@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { catalogue, getBookBySlug } from "@/data/books";
+import { bookPages, getBookBySlug } from "@/data/books";
 import BookDetailClient from "@/app/_pages/books/[slug]/BookDetailClient";
 import { urlSegmentToLocale } from "@/lib/locale";
 import { bookJsonLd, bookMetadata } from "@/lib/bookMetadata";
 
 export function generateStaticParams() {
-  return ["zh-hant", "zh-hans"].flatMap((locale) => catalogue.map((book) => ({ locale, slug: book.slug })));
+  return ["zh-hant", "zh-hans"].flatMap((locale) => bookPages.map((book) => ({ locale, slug: book.slug })));
 }
 
 type Params = Promise<{ locale: string; slug: string }>;

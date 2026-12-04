@@ -3,9 +3,9 @@
  * official dataset. Pages use these instead of reaching into the data files.
  */
 import { publications } from "@/data/publications";
-import { getVolumeProducts, getSetProducts, resolveBookSlug, type ResolvedPage } from "@/domain/publishing/selectors";
+import { getVolumeProducts, getSetProducts, getVolumes, resolveBookSlug, type ResolvedPage } from "@/domain/publishing/selectors";
 import { resolvePublicationActions, type ResolvedActions } from "@/domain/publishing/availability";
-import type { BookProduct } from "@/domain/publishing/types";
+import type { BookProduct, BookVolume } from "@/domain/publishing/types";
 import { buildSearchDocuments, search, type SearchDocument } from "@/lib/search/engine";
 import { buildEntries, type CatalogueEntry, type Vocabulary } from "@/lib/catalogueQuery";
 import { subjectLabel } from "@/lib/i18nLabels";
@@ -22,6 +22,25 @@ export function getBookPageModel(slug: string): BookPageModel | undefined {
   const products = page.volume ? getVolumeProducts(publications, page.volume.id) : getSetProducts(publications, page.edition.id);
   const actions = resolvePublicationActions({ work: page.work, edition: page.edition, volume: page.volume, products });
   return { ...page, products, actions };
+}
+
+export interface VolumeNav {
+  /** Set page of the work; absent if the work has no separate set page. */
+  setSlug?: string;
+  setTitle: string;
+  /** The volume this page is for; undefined on the set page. */
+  currentId?: string;
+  volumes: BookVolume[];
+}
+
+/** Volumes of the page's edition, for the volume switcher. Undefined for single-volume books. */
+export function getVolumeNav(slug: string): VolumeNav | undefined {
+  const page = resolveBookSlug(publications, slug);
+  if (!page) return undefined;
+  const volumes = getVolumes(publications, page.edition.id);
+  if (volumes.length < 2) return undefined;
+  const setSlug = volumes.some((v) => v.slug === page.work.slug) ? undefined : page.work.slug;
+  return { setSlug, setTitle: page.work.title, currentId: page.volume?.id, volumes };
 }
 
 // ─── Discovery (search, filters) ────────────────────────────────────────────

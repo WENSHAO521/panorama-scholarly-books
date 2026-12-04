@@ -5,9 +5,17 @@ import BookCover from "@/components/BookCover";
 import { localeHref, pickLocale, type Locale } from "@/lib/locale";
 import { bookTypeLabel, licenseLabel, statusLabel } from "@/lib/i18nLabels";
 
+/** "2 volumes" for a multi-volume set page. */
+export function volumeCountLabel(n: number, locale: Locale): string {
+  return locale === "en" ? `${n} volumes` : locale === "zh-Hant" ? `全 ${n} 冊` : `全 ${n} 册`;
+}
+
 function Flags({ book, locale }: { book: Book; locale: Locale }) {
   return (
     <>
+      {book.volumeSlugs && book.volumeSlugs.length > 1 && (
+        <span className="font-sans text-meta text-ink-3">{volumeCountLabel(book.volumeSlugs.length, locale)}</span>
+      )}
       {book.status === "Forthcoming" && <span className="font-sans text-meta text-ink-3">{statusLabel("Forthcoming", locale)}</span>}
       {book.license === "CC BY-NC-ND 4.0" && <span className="tag">{licenseLabel("Open Access", locale)}</span>}
     </>
@@ -32,6 +40,29 @@ export default function BookCard({ book, locale }: { book: Book; locale: Locale 
           {book.title}
         </h3>
         <p className="font-sans text-ui text-ink-2 mt-1.5" lang={lang}>{bookCredit(book)}</p>
+        <div className="flex flex-wrap gap-1.5 mt-3 empty:hidden">
+          <Flags book={book} locale={locale} />
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+/** Cover beside the record: two titles side by side on the homepage. */
+export function BookRow({ book, locale }: { book: Book; locale: Locale }) {
+  const lang = bookLangTag(book);
+  return (
+    <Link href={localeHref(`/books/${book.slug}`, locale)} className="group grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)] sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] gap-x-5 sm:gap-x-8 items-start rounded-sm">
+      <BookCover book={book} />
+      <div className="min-w-0">
+        <p className="meta">
+          {bookTypeLabel(book.bookType, locale)}{book.publicationYear ? ` · ${book.publicationYear}` : ""}
+        </p>
+        <h3 className="font-serif font-semibold text-lead leading-snug text-ink mt-1.5 group-hover:text-brand group-hover:underline underline-offset-4 decoration-1 decoration-line-strong" lang={lang}>
+          {book.title}
+        </h3>
+        {book.subtitle && <p className="font-serif text-ui text-ink-2 mt-1.5 leading-snug" lang={lang}>{book.subtitle}</p>}
+        <p className="font-sans text-ui text-ink-2 mt-3" lang={lang}>{bookCredit(book)}</p>
         <div className="flex flex-wrap gap-1.5 mt-3 empty:hidden">
           <Flags book={book} locale={locale} />
         </div>
@@ -83,7 +114,7 @@ export function BookEntry({
         </p>
       </div>
       <div className="col-span-2 lg:col-span-8 lg:col-start-5 min-w-0">
-        <p className="prose-reading line-clamp-4">{abstract}</p>
+        {abstract && <p className="prose-reading line-clamp-4">{abstract}</p>}
         <Link href={href} className="link-arrow mt-5">
           {moreLabel}
         </Link>
