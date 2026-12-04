@@ -268,8 +268,8 @@ export default function ContactForm({ locale }: { locale: Locale }) {
   if (status === "success") {
     return (
       <div className="border border-line p-8 md:p-12 rounded-lg">
-        <p className="font-serif text-2xl text-ink font-medium mb-3">{t.successTitle}</p>
-        <p className="font-serif text-base text-ink-2 mb-6 leading-relaxed">
+        <p className="font-serif text-h4 text-ink font-medium mb-3">{t.successTitle}</p>
+        <p className="font-serif text-body text-ink-2 mb-6 leading-relaxed">
           {t.successBody}
         </p>
         <button
@@ -295,7 +295,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
               key={item.subject}
               className="border-b border-line py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
-              <p className="font-serif text-base text-ink font-medium">{item.label[locale]}</p>
+              <p className="font-serif text-body text-ink font-medium">{item.label[locale]}</p>
               <a
                 href={`mailto:books@panorama-sg.com?subject=${encodeURIComponent(item.subject)}`}
                 className="btn btn-quiet shrink-0"
@@ -310,7 +310,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
       {/* Contact form */}
       <section>
         <h2 className="type-h3 mb-2">{t.contactFormHeading}</h2>
-        <p className="font-serif text-sm text-ink-3 mb-6">
+        <p className="font-serif text-body text-ink-2 mb-6">
           {t.contactFormNote}
         </p>
 
@@ -376,7 +376,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
               required
               value={inquiryType}
               onChange={(e) => setInquiryType(e.target.value)}
-              className="font-serif text-sm text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
+              className="font-serif text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
             >
               <option value="">{t.selectInquiryType}</option>
               {inquiryTypes.map((item) => (
@@ -412,7 +412,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                   <select
                     name="book_type"
                     defaultValue=""
-                    className="font-serif text-sm text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
+                    className="font-serif text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
                   >
                     <option value="">{t.selectBookType}</option>
                     {bookTypeOptions.map((opt) => (
@@ -491,7 +491,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                   <select
                     name="manuscript_status"
                     defaultValue=""
-                    className="font-serif text-sm text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
+                    className="font-serif text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
                   >
                     <option value="">{t.selectStatus}</option>
                     {manuscriptStatusOptions.map((opt) => (
@@ -506,7 +506,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                   <select
                     name="product_format"
                     defaultValue=""
-                    className="font-serif text-sm text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
+                    className="font-serif text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
                   >
                     <option value="">{t.selectFormat}</option>
                     {productFormatOptions.map((opt) => (
@@ -524,7 +524,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                   <select
                     name="publishing_package"
                     defaultValue=""
-                    className="font-serif text-sm text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
+                    className="font-serif text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
                   >
                     <option value="">{t.selectPackage}</option>
                     {publishingPackageOptions.map((opt) => (
@@ -578,7 +578,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                     type="file"
                     name="proposal_file"
                     accept=".pdf,.doc,.docx"
-                    className="font-sans text-[14px] text-ink-2 border border-line rounded-md px-4 py-3 bg-surface file:mr-3 file:border file:border-line file:rounded-md file:bg-stone file:text-ink file:px-3 file:py-1.5 file:font-sans file:text-[14px] file:cursor-pointer"
+                    className="font-sans text-meta text-ink-2 border border-line rounded-md px-4 py-3 bg-surface file:mr-3 file:border file:border-line file:rounded-md file:bg-stone file:text-ink file:px-3 file:py-1.5 file:font-sans file:text-meta file:cursor-pointer"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -589,11 +589,11 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                     type="file"
                     name="manuscript_file"
                     accept=".pdf,.doc,.docx"
-                    className="font-sans text-[14px] text-ink-2 border border-line rounded-md px-4 py-3 bg-surface file:mr-3 file:border file:border-line file:rounded-md file:bg-stone file:text-ink file:px-3 file:py-1.5 file:font-sans file:text-[14px] file:cursor-pointer"
+                    className="font-sans text-meta text-ink-2 border border-line rounded-md px-4 py-3 bg-surface file:mr-3 file:border file:border-line file:rounded-md file:bg-stone file:text-ink file:px-3 file:py-1.5 file:font-sans file:text-meta file:cursor-pointer"
                   />
                 </div>
               </div>
-              <p className="font-serif text-xs text-ink-3 leading-relaxed">
+              <p className="font-serif text-meta text-ink-3 leading-relaxed">
                 {t.fileNote}
               </p>
             </div>
@@ -619,7 +619,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
               required
               className="mt-1 shrink-0 border-line"
             />
-            <label htmlFor="consent" className="font-serif text-xs text-ink-3 leading-relaxed">
+            <label htmlFor="consent" className="font-serif text-meta text-ink-3 leading-relaxed">
               {t.consent}
             </label>
           </div>
@@ -632,13 +632,13 @@ export default function ContactForm({ locale }: { locale: Locale }) {
               required
               className="mt-1 shrink-0 border-line"
             />
-            <label htmlFor="declaration" className="font-serif text-xs text-ink-3 leading-relaxed">
+            <label htmlFor="declaration" className="font-serif text-meta text-ink-3 leading-relaxed">
               {t.declaration}
             </label>
           </div>
 
           {status === "error" && (
-            <p className="font-serif text-sm text-[#9b1c1c]">
+            <p className="font-serif text-body text-[#9b1c1c]">
               {t.errorMessage}
             </p>
           )}
@@ -654,7 +654,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
           </div>
         </form>
 
-        <p className="font-serif text-xs text-ink-3 mt-6 leading-relaxed">
+        <p className="font-serif text-meta text-ink-3 mt-6 leading-relaxed">
           {t.alternative}{" "}
           <a href="mailto:books@panorama-sg.com" className="text-ink-2 underline underline-offset-2">
             books@panorama-sg.com

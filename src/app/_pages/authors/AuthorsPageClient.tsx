@@ -39,9 +39,10 @@ export default function AuthorsPageClient({ authors, locale }: { authors: Author
 
   return (
     <>
-      <section className="border-b border-line pt-16 pb-12">
+      <section className="pt-10 pb-12 lg:pt-16 lg:pb-16">
         <Container>
-          <p className="eyebrow mb-4">
+          <span className="rule-ww mb-8 lg:mb-10" aria-hidden="true" />
+          <p className="rubric mb-4">
             {t.eyebrow}
           </p>
           <h1 className="type-h1 mb-4">
@@ -56,7 +57,7 @@ export default function AuthorsPageClient({ authors, locale }: { authors: Author
       <Container narrow>
         <div className="py-12 lg:py-16">
           {authors.length === 0 ? (
-            <p className="font-serif text-base text-ink-3">
+            <p className="font-serif text-body text-ink-2">
               {t.empty}
             </p>
           ) : (
@@ -73,16 +74,16 @@ export default function AuthorsPageClient({ authors, locale }: { authors: Author
                   <div className="flex items-center gap-5">
                     <Monogram name={author.name} />
                     <div>
-                    <p className="font-serif text-lg text-ink font-medium group-hover:text-brand transition-colors">
+                    <p className="font-serif text-lead text-ink font-medium group-hover:text-seal transition-colors">
                       {author.name}
                     </p>
-                    <p className="font-serif text-xs text-ink-3 mt-1">
+                    <p className="font-serif text-meta text-ink-3 mt-1">
                       {locale === "en" && nameRomanizations[author.name] && <>{nameRomanizations[author.name]} · </>}
                       {author.books.length} {author.books.length === 1 ? t.title : t.titles}
                     </p>
                     </div>
                   </div>
-                  <span className="font-sans text-[14px] text-ink-3 shrink-0">{commonLabel("View", locale)}</span>
+                  <span className="font-sans text-meta text-ink-3 shrink-0">{commonLabel("View", locale)}</span>
                 </a>
               ))}
             </div>

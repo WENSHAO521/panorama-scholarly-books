@@ -341,9 +341,10 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
   return (
     <>
       {/* Page header */}
-      <section className="border-b border-line pt-16 pb-12">
+      <section className="pt-10 pb-12 lg:pt-16 lg:pb-16">
         <Container>
-          <p className="eyebrow mb-4">
+          <span className="rule-ww mb-8 lg:mb-10" aria-hidden="true" />
+          <p className="rubric mb-4">
             {t.eyebrow}
           </p>
           <h1 className="type-h1 mb-4">
@@ -356,9 +357,9 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
       </section>
 
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 py-12 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 pb-12 lg:pb-16">
           {/* Sidebar */}
-          <aside className="lg:col-span-1 lg:border-r border-line lg:pr-10 mb-12 lg:mb-0">
+          <aside className="lg:col-span-3 mb-12 lg:mb-0 border-t border-ink pt-6">
             <div className="sticky top-24">
               <p className="eyebrow mb-4">
                 {t.onThisPage}
@@ -368,7 +369,7 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
                   <li key={item.href}>
                     <a
                       href={item.href}
-                      className="font-serif text-sm text-ink-2 hover:text-brand transition-colors"
+                      className="font-serif text-body text-ink-2 hover:text-seal transition-colors"
                     >
                       {item.label[locale]}
                     </a>
@@ -376,7 +377,7 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
                 ))}
               </ul>
               <div className="border-t border-line mt-8 pt-8">
-                <p className="font-serif text-sm text-ink-3 mb-3">
+                <p className="font-serif text-body text-ink-2 mb-3">
                   {t.readyToSubmit}
                 </p>
                 <a
@@ -390,14 +391,14 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
           </aside>
 
           {/* Main content */}
-          <main className="lg:col-span-2 lg:pl-10">
+          <main className="lg:col-span-8 lg:col-start-5 border-t border-ink pt-6">
 
             {/* What we publish */}
             <section id="what-we-publish" className="mb-14 scroll-mt-24">
               <h2 className="type-h2 mb-6">
                 {t.whatWePublish}
               </h2>
-              <p className="font-serif text-base text-ink-2 leading-relaxed mb-8">
+              <p className="font-serif text-body text-ink-2 leading-relaxed mb-8">
                 {t.whatWePublishIntro}
               </p>
               <div className="flex flex-col gap-0 border-t border-line">
@@ -406,10 +407,10 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
                     key={item.type.en}
                     className="border-b border-line py-5 grid grid-cols-1 sm:grid-cols-3 gap-2"
                   >
-                    <p className="font-serif text-sm text-ink font-medium sm:col-span-1">
+                    <p className="font-serif text-body text-ink font-medium sm:col-span-1">
                       {item.type[locale]}
                     </p>
-                    <p className="font-serif text-sm text-ink-2 leading-relaxed sm:col-span-2">
+                    <p className="font-serif text-body text-ink-2 leading-relaxed sm:col-span-2">
                       {item.desc[locale]}
                     </p>
                   </div>
@@ -424,12 +425,12 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
               <h2 className="type-h2 mb-6">
                 {t.whoCanSubmit}
               </h2>
-              <p className="font-serif text-base text-ink-2 leading-relaxed mb-4">
+              <p className="font-serif text-body text-ink-2 leading-relaxed mb-4">
                 {t.whoCanSubmitIntro}
               </p>
               <ul className="flex flex-col gap-2">
                 {whoCanSubmit.map((item) => (
-                  <li key={item.en} className="font-serif text-sm text-ink-2 flex gap-3 border-b border-line-soft pb-3 last:border-0">
+                  <li key={item.en} className="font-serif text-body text-ink-2 flex gap-3 border-b border-line-soft pb-3 last:border-0">
                     <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
                     {item[locale]}
                   </li>
@@ -444,18 +445,16 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
               <h2 className="type-h2 mb-6">
                 {t.requiredDocuments}
               </h2>
-              <div className="bg-stone-soft border border-line p-6 mb-6 rounded-lg">
-                <p className="font-serif text-sm text-ink-3 mb-1">
-                  {t.submissionsMustInclude}
-                </p>
-              </div>
+              <p className="font-serif text-body text-ink-2 mb-6">
+                {t.submissionsMustInclude}
+              </p>
               <ul className="flex flex-col gap-0 border-t border-line">
                 {requiredDocs.map((doc, i) => (
                   <li
                     key={i}
-                    className="font-serif text-sm text-ink-2 flex gap-3 border-b border-line py-4"
+                    className="font-serif text-body text-ink-2 flex gap-3 border-b border-line py-4"
                   >
-                    <span className="text-line-strong shrink-0 tabular-nums text-xs pt-0.5">
+                    <span className="text-ink-3 font-sans shrink-0 tabular-nums text-meta pt-0.5">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     {doc[locale]}
@@ -471,12 +470,12 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
               <h2 className="type-h2 mb-6">
                 {t.bookProposalContent}
               </h2>
-              <p className="font-serif text-base text-ink-2 leading-relaxed mb-6">
+              <p className="font-serif text-body text-ink-2 leading-relaxed mb-6">
                 {t.proposalContentIntro}
               </p>
               <ul className="flex flex-col gap-2">
                 {proposalContent.map((item) => (
-                  <li key={item.en} className="font-serif text-sm text-ink-2 flex gap-3 border-b border-line-soft pb-3 last:border-0">
+                  <li key={item.en} className="font-serif text-body text-ink-2 flex gap-3 border-b border-line-soft pb-3 last:border-0">
                     <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
                     {item[locale]}
                   </li>
@@ -495,14 +494,14 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
                 {processSteps.map((item, i) => (
                   <div key={item.step.en} className="border-b border-line py-5 grid grid-cols-1 sm:grid-cols-4 gap-2 items-start">
                     <div className="sm:col-span-1 flex items-start gap-3">
-                      <span className="font-serif text-xs text-line-strong tabular-nums shrink-0 pt-0.5">
+                      <span className="font-sans text-meta text-ink-3 tabular-nums shrink-0 pt-0.5">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <p className="font-serif text-sm text-ink font-medium">
+                      <p className="font-serif text-body text-ink font-medium">
                         {item.step[locale]}
                       </p>
                     </div>
-                    <p className="font-serif text-sm text-ink-2 leading-relaxed sm:col-span-3">
+                    <p className="font-serif text-body text-ink-2 leading-relaxed sm:col-span-3">
                       {item.desc[locale]}
                     </p>
                   </div>
@@ -517,14 +516,14 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
               <h2 className="type-h2 mb-6">
                 {t.manuscriptRequirementsHeading}
               </h2>
-              <div className="flex flex-col gap-4">
+              <dl className="flex flex-col border-t border-line">
                 {manuscriptRequirements.map((item) => (
-                  <div key={item.label.en} className="border border-line p-5 rounded-lg">
-                    <p className="eyebrow mb-2">{item.label[locale]}</p>
-                    <p className="font-serif text-sm text-ink-2 leading-relaxed">{item.text[locale]}</p>
+                  <div key={item.label.en} className="border-b border-line py-5 grid grid-cols-1 sm:grid-cols-4 gap-2">
+                    <dt className="font-serif text-body text-ink font-medium">{item.label[locale]}</dt>
+                    <dd className="font-serif text-body text-ink-2 leading-relaxed sm:col-span-3">{item.text[locale]}</dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </section>
 
             <div className="w-full h-px bg-line mb-14" />
@@ -534,15 +533,15 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
               <h2 className="type-h2 mb-6">
                 {t.submitInquiry}
               </h2>
-              <p className="font-serif text-base text-ink-2 leading-relaxed mb-8">
+              <p className="font-serif text-body text-ink-2 leading-relaxed mb-8">
                 {t.submitIntro}
               </p>
-              <div className="border border-line p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-lg">
+              <div className="bg-stone p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <p className="font-serif text-sm text-ink-3 mb-1">{t.booksEditorialTeam}</p>
+                  <p className="font-serif text-body text-ink-2 mb-1">{t.booksEditorialTeam}</p>
                   <a
                     href="mailto:books@panorama-sg.com"
-                    className="font-serif text-base text-ink hover:text-brand transition-colors"
+                    className="font-serif text-h4 text-ink hover:text-seal transition-colors"
                   >
                     books@panorama-sg.com
                   </a>
@@ -554,8 +553,8 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
                   {t.submitProposal}
                 </a>
               </div>
-              <div className="mt-4 border border-line bg-stone-soft p-5 rounded-lg">
-                <p className="font-serif text-xs text-ink-3 leading-relaxed">
+              <div className="mt-4 border-b border-line pb-5">
+                <p className="font-serif text-meta text-ink-3 leading-relaxed">
                   {t.allowResponse}{" "}
                   <Link href={localeHref("/publishing-services", locale)} className="link">
                     {t.publishingServicesPage}

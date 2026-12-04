@@ -70,10 +70,10 @@ export default function LanguageMenu({ inline = false }: { inline?: boolean }) {
         {LOCALES.map((loc) =>
           option(
             loc,
-            `inline-flex items-center gap-2 min-h-[44px] px-5 font-sans text-[15px] border rounded-full transition-colors ${
+            `inline-flex items-center gap-2 min-h-[44px] px-5 font-sans text-ui border rounded-full transition-colors ${
               loc === current
                 ? "border-brand bg-brand-tint text-brand font-medium"
-                : "border-line text-ink-2 hover:border-brand hover:text-brand"
+                : "border-line text-ink-2 hover:border-brand hover:text-seal"
             }`
           )
         )}
@@ -90,7 +90,7 @@ export default function LanguageMenu({ inline = false }: { inline?: boolean }) {
         aria-expanded={open}
         aria-controls={listId}
         aria-label={`${BUTTON_LABEL[current]}: ${NATIVE[current]}`}
-        className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-sm font-sans text-[14px] font-medium text-ink-2 hover:text-brand hover:bg-stone-soft transition-colors"
+        className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-sm font-sans text-meta font-medium text-ink-2 hover:text-seal hover:bg-stone-soft transition-colors"
       >
         <Globe size={16} weight="regular" aria-hidden="true" />
         <span>{SHORT[current]}</span>
@@ -104,8 +104,8 @@ export default function LanguageMenu({ inline = false }: { inline?: boolean }) {
         {LOCALES.map((loc) =>
           option(
             loc,
-            `flex items-center justify-between gap-4 px-3 py-2.5 rounded-sm font-sans text-[15px] transition-colors ${
-              loc === current ? "text-brand font-medium" : "text-ink-2 hover:bg-stone-soft hover:text-brand"
+            `flex items-center justify-between gap-4 px-3 py-2.5 rounded-sm font-sans text-ui transition-colors ${
+              loc === current ? "text-brand font-medium" : "text-ink-2 hover:bg-stone-soft hover:text-seal"
             }`
           )
         )}

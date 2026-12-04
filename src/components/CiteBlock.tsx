@@ -69,10 +69,10 @@ export default function CiteBlock({ formats, locale }: { formats: CitationFormat
               select(next);
               tabRefs.current[next]?.focus();
             }}
-            className={`relative shrink-0 px-5 min-h-[48px] font-sans text-[15px] transition-colors ${
+            className={`relative shrink-0 px-5 min-h-[48px] font-sans text-ui transition-colors ${
               i === active
                 ? "text-brand font-medium after:absolute after:inset-x-3 after:bottom-[-1px] after:h-[2px] after:bg-brand"
-                : "text-ink-2 hover:text-brand"
+                : "text-ink-2 hover:text-seal"
             }`}
           >
             {f.label}
@@ -83,7 +83,7 @@ export default function CiteBlock({ formats, locale }: { formats: CitationFormat
         <pre
           ref={textRef}
           className={`whitespace-pre-wrap break-words text-ink ${
-            current.mono ? "font-mono text-[13px] leading-relaxed" : "font-serif text-[16px] leading-relaxed"
+            current.mono ? "font-mono text-caption leading-relaxed" : "font-serif text-ui leading-relaxed"
           }`}
         >
           {current.text}

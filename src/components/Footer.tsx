@@ -74,7 +74,7 @@ const copy = {
   },
 } as const;
 
-const linkCls = "inline-flex items-center gap-1 py-1 font-sans text-[15px] text-on-footer hover:underline underline-offset-4 decoration-footer-accent";
+const linkCls = "inline-flex items-center gap-1 py-1 font-sans text-ui text-on-footer hover:underline underline-offset-4 decoration-footer-accent";
 
 export default function Footer() {
   const pathname = usePathname() || "/";
@@ -84,14 +84,15 @@ export default function Footer() {
 
   return (
     <footer className="bg-footer text-on-footer mt-24 lg:mt-32">
-      <div className="site-container pt-16 pb-10 lg:pt-20">
+      <div className="site-container pt-10 pb-10 lg:pt-14">
+        <span className="rule-ww on-dark mb-12 lg:mb-16" aria-hidden="true" />
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 gap-x-8 gap-y-12">
           <div className="col-span-2 md:col-span-4 lg:col-span-4">
-            <p className="font-serif text-[20px] font-medium leading-tight">Panorama Scholarly Books</p>
-            <p className="font-serif text-[16px] text-on-footer-2 leading-relaxed max-w-[34ch] mt-3">{t.statement}</p>
-            <dl className="mt-8 space-y-4 font-sans text-[15px]">
+            <p className="font-serif text-h4 leading-tight">Panorama Scholarly Books</p>
+            <p className="font-serif text-body text-on-footer-2 leading-relaxed max-w-[34ch] mt-3">{t.statement}</p>
+            <dl className="mt-8 space-y-4 font-sans text-ui">
               <div>
-                <dt className="text-[14px] text-on-footer-2">{t.email}</dt>
+                <dt className="text-meta text-on-footer-2">{t.email}</dt>
                 <dd className="mt-1">
                   <a href="mailto:books@panorama-sg.com" className="hover:underline underline-offset-4 decoration-footer-accent">
                     books@panorama-sg.com
@@ -99,7 +100,7 @@ export default function Footer() {
                 </dd>
               </div>
               <div>
-                <dt className="text-[14px] text-on-footer-2">{t.addressLabel}</dt>
+                <dt className="text-meta text-on-footer-2">{t.addressLabel}</dt>
                 <dd className="mt-1 text-on-footer-2 leading-relaxed max-w-[36ch]">{t.address}</dd>
               </div>
             </dl>
@@ -107,7 +108,7 @@ export default function Footer() {
 
           {columns.map((col) => (
             <nav key={col.heading.en} aria-label={col.heading[locale]} className="lg:col-span-2">
-              <p className="font-sans text-[14px] text-on-footer-2 mb-3">
+              <p className="font-sans text-meta text-on-footer-2 mb-3">
                 {col.heading[locale]}
               </p>
               <ul className="space-y-1">
@@ -133,7 +134,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-16 pt-6 border-t border-footer-line flex flex-col md:flex-row md:items-start md:justify-between gap-3 font-sans text-[13px] text-on-footer-2">
+        <div className="mt-16 pt-6 border-t border-footer-line flex flex-col md:flex-row md:items-start md:justify-between gap-3 font-sans text-caption text-on-footer-2">
           <p>
             &copy; {year} Panorama Scholarly Group Limited. {t.rights}
           </p>

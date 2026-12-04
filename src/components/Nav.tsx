@@ -85,7 +85,7 @@ export default function Nav() {
       <a href="#main" className="skip-link">{t.skip}</a>
       <header
         className={`sticky top-0 z-40 bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85 border-b transition-colors duration-200 ${
-          scrolled || menuOpen ? "border-line" : "border-transparent"
+          scrolled || menuOpen ? "border-line-strong/60" : "border-line"
         }`}
       >
         <div className="site-container">
@@ -96,7 +96,7 @@ export default function Nav() {
               aria-label="Panorama Scholarly Books — Home"
             >
               <LogoMark height={28} />
-              <span className="font-serif text-[17px] lg:text-[18px] font-medium leading-none text-ink">
+              <span className="font-serif text-lead lg:text-lead leading-none text-ink">
                 Panorama Scholarly Books
               </span>
             </Link>
@@ -111,9 +111,9 @@ export default function Nav() {
                         item={item}
                         href={localeHref(item.href, locale)}
                         current={active}
-                        className={`relative inline-flex items-center h-10 px-3 font-sans text-[15px] whitespace-nowrap transition-colors rounded-sm after:absolute after:left-3 after:right-3 after:-bottom-[1px] after:h-[2px] after:transition-colors ${
+                        className={`relative inline-flex items-center h-10 px-3 font-sans text-ui whitespace-nowrap transition-colors rounded-sm after:absolute after:left-3 after:right-3 after:-bottom-[1px] after:h-[2px] after:transition-colors ${
                           active
-                            ? "text-ink after:bg-brand"
+                            ? "text-ink after:bg-seal"
                             : "text-ink-2 hover:text-ink after:bg-transparent"
                         }`}
                       >
@@ -129,14 +129,14 @@ export default function Nav() {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="inline-flex items-center gap-2 h-9 px-2.5 rounded-md font-sans text-[15px] text-ink-2 hover:text-ink hover:bg-stone transition-colors"
+                className="inline-flex items-center gap-2 h-9 px-2.5 rounded-md font-sans text-ui text-ink-2 hover:text-ink hover:bg-stone transition-colors"
                 aria-haspopup="dialog"
                 aria-keyshortcuts="/"
               >
                 <MagnifyingGlass size={16} aria-hidden="true" />
                 <span className="hidden xl:inline">{t.search}</span>
                 <span className="sr-only xl:hidden">{t.search}</span>
-                <kbd className="hidden xl:inline-flex items-center justify-center min-w-5 h-5 px-1 text-[12px] font-sans border border-line-strong/40 border-b-2 rounded-[4px] text-ink-3 bg-paper">/</kbd>
+                <kbd className="hidden xl:inline-flex items-center justify-center min-w-5 h-5 px-1 text-caption font-sans border border-line-strong/40 border-b-2 rounded-[4px] text-ink-3 bg-paper">/</kbd>
               </button>
               <div className="hidden sm:block">
                 <LanguageMenu />
@@ -174,7 +174,7 @@ export default function Nav() {
                       item={item}
                       href={localeHref(item.href, locale)}
                       current={active}
-                      className={`flex items-center justify-between min-h-[56px] font-serif text-[22px] ${
+                      className={`flex items-center justify-between min-h-[56px] font-serif text-h4 ${
                         active ? "text-brand" : "text-ink"
                       }`}
                     >
@@ -192,7 +192,7 @@ export default function Nav() {
                     item={item}
                     href={localeHref(item.href, locale)}
                     current={isActive(item, path)}
-                    className="flex items-center min-h-[44px] font-sans text-[16px] text-ink-2 hover:text-brand aria-[current=page]:text-ink"
+                    className="flex items-center min-h-[44px] font-sans text-ui text-ink-2 hover:text-seal aria-[current=page]:text-ink"
                   >
                     {item.label[locale]}
                   </NavLink>

@@ -147,3 +147,28 @@ A second pass with the unslop process (Damir Sokolovsky, CC BY 4.0) kept the pal
 - **Signature:** catalogue records set like a colophon page (`.colophon`): muted label, value, hairline.
 - **Secondary actions** are a raised neutral with a hairline; green is kept for the one primary action.
 - **Motion:** one easing curve, `cubic-bezier(0.22, 1, 0.36, 1)`, one entrance on the homepage hero, no hover lifts.
+
+## G. Homepage restructure (December 2026)
+
+The homepage is now organised around the questions authors ask before sending a proposal. Palette, type families, logo and the other pages are unchanged.
+
+- **Hero:** the headline rests at the base of the first screen (`.type-hero`), with *Submit a book proposal* as the one primary action and the latest cover at its true ratio beside it (`.hero-cover`).
+- **Latest publication:** the catalogue record, set as a colophon, with a contents excerpt. Further titles appear as a card row once the catalogue has more than one book.
+- **Five questions authors ask:** assessment, response time, ISBN, open access and fees (`.type-question`). Every answer restates published guidelines or policies.
+- **Series index:** the seven series as a table of name and accepted book types (`.series-index`).
+- **Close:** a stone band with the books editorial office email (`.send-mail`) and the author guidelines.
+- Removed from the homepage: the subject-areas row, the four "pillars" and the news list (their facts now sit in the questions and the series index; `data/news.ts` is kept).
+
+## H. Publisher redesign (December 2026)
+
+A full redesign with the unslop process (Damir Sokolovsky, CC BY 4.0), asked for as "make it look like a book publisher's website". It replaces the palette and Latin type of sections C and E; the logo, content and page structure are kept.
+
+- **Direction.** Character: learned, steady, bookish. World: the printed book, its paper, ink and the cinnabar seal on a Chinese colophon.
+- **Palette.** Uncoated paper `#f7f5ef`, warm black ink `#1e1c19` for text and actions, and one accent, cinnabar `seal #a3321e`, used only for rubrics, the current nav item, forthcoming status and link hover. The green is retired; the footer is set in ink.
+- **Type.** EB Garamond for Latin headings and reading text (body 18px), Noto Serif TC/SC for Chinese, Source Sans 3 for interface text and metadata.
+- **Signature.** The 文武線 (`.rule-ww`), the thick-and-thin double rule of traditionally printed Chinese books, opens every page header and homepage section, and the footer. Section labels above it are cinnabar rubrics (`.rubric`).
+- **Moment.** The homepage opens with the whole list on one shelf (`.shelf-row`): every real cover at one height and its true ratio, standing on a ledge, published and forthcoming together.
+- **Homepage order.** Opening line and shelf, latest publication (cover, jacket copy, colophon, contents), book series, five questions authors ask, proposal close.
+- **Inner pages.** Square corners (controls 4px), secondary buttons outlined in ink, pricing packages as ruled columns with no highlighted card or badge, tables without zebra stripes or boxes, side-stripe notices replaced by ruled notes, manuscript requirements as a ruled list, small grey serif text raised to 16–18px in `ink-2`.
+- **Book detail.** One filled action, citation as an outlined button, sample chapter and order enquiry as text links. Subject areas are translated on Chinese pages (`subjectLabel` in `lib/i18nLabels.ts`).
+- **Type scale.** Ten named steps in `@theme` (`text-caption` … `text-display`), and no pixel sizes in components: caption 14 · meta 15 · ui 16 · body 17–18 · lead 20 · h4 24 · h3 30 · h2 40 · h1 52 · display 72. Nothing a reader needs is below 15px; reading text is 18px on desktop and 17px on phones in every language; sans interface text (nav, buttons, table cells) is 16px; headings step by about 1.25. Chinese text on `text-body` and `text-lead` gets extra leading.

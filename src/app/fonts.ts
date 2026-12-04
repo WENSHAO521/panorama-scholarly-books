@@ -1,5 +1,5 @@
 import {
-  Source_Serif_4,
+  EB_Garamond,
   Source_Sans_3,
   Noto_Serif_SC,
   Noto_Serif_TC,
@@ -7,15 +7,15 @@ import {
   Noto_Sans_TC,
 } from "next/font/google";
 
-// Source Serif 4 + Source Sans 3 are a matched superfamily (SIL OFL), with
-// full Latin Extended coverage so German (ä ö ü ß) and other European
-// languages render in the same face. Source Serif's optical-size axis keeps
-// small metadata crisp and large display headings refined.
-const sourceSerif = Source_Serif_4({
+// EB Garamond is the book face: a Garamond revival drawn from sixteenth-century
+// specimens, the type academic presses have set books in for centuries. It
+// covers Latin Extended, so German and other European titles stay in one face.
+// Source Sans 3 is kept for small interface text and catalogue metadata.
+const garamond = EB_Garamond({
   subsets: ["latin", "latin-ext"],
+  weight: ["400", "500"],
   style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-source-serif",
+  variable: "--font-garamond",
   display: "swap",
 });
 
@@ -56,4 +56,4 @@ const notoSansTC = Noto_Sans_TC({
   display: "swap",
 });
 
-export const fontVariables = `${sourceSerif.variable} ${sourceSans.variable} ${notoSerifSC.variable} ${notoSerifTC.variable} ${notoSansSC.variable} ${notoSansTC.variable}`;
+export const fontVariables = `${garamond.variable} ${sourceSans.variable} ${notoSerifSC.variable} ${notoSerifTC.variable} ${notoSansSC.variable} ${notoSansTC.variable}`;

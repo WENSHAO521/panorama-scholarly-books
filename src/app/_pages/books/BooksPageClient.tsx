@@ -8,7 +8,7 @@ import Container from "@/components/Container";
 import PageHeader from "@/components/PageHeader";
 import { searchBooks } from "@/lib/search";
 import { type Locale } from "@/lib/locale";
-import { bookTypeLabel } from "@/lib/i18nLabels";
+import { bookTypeLabel, subjectLabel } from "@/lib/i18nLabels";
 
 type SortKey = "newest" | "oldest" | "title";
 
@@ -240,7 +240,7 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t.searchPlaceholder}
-              className="field !min-h-[52px] !pl-11 !text-[17px]"
+              className="field !min-h-[52px] !pl-11 !text-body"
               enterKeyHint="search"
             />
           </div>
@@ -252,7 +252,7 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
         {!fewTitles && (
           <fieldset className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 py-6 border-b border-line">
             <legend className="sr-only">{t.filters}</legend>
-            <Select label={t.subject} value={subject} onChange={setSubject} options={[{ value: "", label: t.any }, ...subjects.map((s) => ({ value: s, label: s }))]} />
+            <Select label={t.subject} value={subject} onChange={setSubject} options={[{ value: "", label: t.any }, ...subjects.map((s) => ({ value: s, label: subjectLabel(s, locale) }))]} />
             <Select
               label={t.language}
               value={language}
@@ -293,7 +293,7 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
                 </button>
               ))}
               {chips.length > 1 && (
-                <button type="button" onClick={clearAll} className="font-sans text-[14px] font-medium text-brand underline underline-offset-4 px-1 min-h-[32px]">
+                <button type="button" onClick={clearAll} className="font-sans text-meta font-medium text-brand underline underline-offset-4 px-1 min-h-[32px]">
                   {t.clearAll}
                 </button>
               )}
