@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { List, MagnifyingGlass, X } from "@phosphor-icons/react/dist/ssr";
-import { LogoMark } from "@/components/Logo";
+import { LogoLockup } from "@/components/Logo";
 import LanguageMenu from "@/components/LanguageMenu";
 import SearchDialog from "@/components/SearchDialog";
 import { getLocaleFromPathname, localeHref, stripLocalePrefix } from "@/lib/locale";
@@ -111,12 +111,8 @@ export default function Nav() {
         <div className="site-container">
           <div className="flex items-center justify-between gap-8 h-16 xl:h-[92px]">
             <Link href={localeHref("/", locale)} className="flex items-center gap-3 shrink-0 rounded-sm" aria-label="Panorama Scholarly Books — Home">
-              <LogoMark height={30} className="xl:hidden" />
-              <LogoMark height={44} className="hidden xl:block" />
-              <span className="grid">
-                <span className="font-serif font-semibold text-lead xl:text-[1.75rem] leading-none text-ink tracking-[-0.01em]">Panorama</span>
-                <span className="font-sans text-caption xl:text-meta leading-none text-ink-3 mt-1 xl:mt-1.5">Scholarly Books</span>
-              </span>
+              <span className="xl:hidden"><LogoLockup size="sm" /></span>
+              <span className="hidden xl:block"><LogoLockup size="lg" /></span>
             </Link>
 
             <button

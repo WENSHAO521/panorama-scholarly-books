@@ -440,7 +440,7 @@ function Th({ children }: { children: React.ReactNode }) {
 
 function Td({ children }: { children: React.ReactNode }) {
   return (
-    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink-2 align-top last-of-type:border-b-0">
+    <td className="pr-5 py-4 border-b border-line font-serif text-body text-ink-2 align-top">
       {children}
     </td>
   );
