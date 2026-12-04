@@ -21,6 +21,7 @@ import type {
   TocNodeType,
 } from "./types";
 import { editionYear, getContributor, getVolumeProducts, getVolumes } from "./selectors";
+import { canPublicDownload } from "./permissions";
 
 const LEGACY_BOOK_TYPE: Record<BookTypeId, BookType> = {
   monograph: "Monograph",
@@ -110,7 +111,7 @@ export function toLegacyBooks(set: PublicationSet): Book[] {
           .map(({ name, bio }) => compact({ name, bio: bio!.en!, bioZh: bio!["zh-Hant"], bioZhHans: bio!["zh-Hans"] }));
         const formats = products.map((p) => LEGACY_FORMAT[p.format]);
         if (products.some((p) => p.accessModel === "open-access")) formats.push("Open Access");
-        const download = (f: ProductFormat) => products.find((p) => p.format === f && p.download?.publicAccess)?.download?.url;
+        const download = (f: ProductFormat) => products.find((p) => p.format === f && canPublicDownload(p, edition))?.download?.url;
 
         books.push(
           compact<Book>({

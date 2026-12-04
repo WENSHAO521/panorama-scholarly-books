@@ -27,12 +27,43 @@ function fullTitle(book: Book) {
   return book.subtitle ? `${book.title}: ${book.subtitle}` : book.title;
 }
 
+/** A forthcoming title is cited as forthcoming, never with its tentative year. */
+function isForthcoming(book: Book) {
+  return book.status === "Forthcoming";
+}
+
 export function apaCitation(book: Book): string {
   const names = book.isEdited ? book.editors : book.authors;
   const who = joinApa(names) + (book.isEdited ? (names.length === 1 ? " (Ed.)." : " (Eds.).") : "");
   const sep = who.endsWith(".") ? " " : ". ";
   const doi = book.doi ? ` https://doi.org/${book.doi}` : "";
-  return `${who}${sep}(${book.publicationYear}). ${fullTitle(book)}. ${PUBLISHER}.${doi}`;
+  const date = isForthcoming(book) ? "in press" : String(book.publicationYear);
+  return `${who}${sep}(${date}). ${fullTitle(book)}. ${PUBLISHER}.${doi}`;
+}
+
+// PSG Format — the house citation style (Chicago author-date structure
+// with APA-style digital elements).
+function invertAuthorName(name: string): string {
+  const parts = name.trim().split(" ");
+  if (parts.length < 2) return name;
+  const surname = parts.pop();
+  return `${surname}, ${parts.join(" ")}`;
+}
+
+function formatPSGAuthorList(names: string[]): string {
+  if (names.length === 0) return "";
+  if (names.length === 1) return invertAuthorName(names[0]);
+  const [first, ...rest] = names;
+  const inverted = invertAuthorName(first);
+  if (rest.length === 1) return `${inverted}, and ${rest[0]}`;
+  return `${inverted}, ${rest.slice(0, -1).join(", ")}, and ${rest[rest.length - 1]}`;
+}
+
+export function psgCitation(book: Book): string {
+  const names = book.isEdited ? book.editors : book.authors;
+  const list = formatPSGAuthorList(names) + (book.isEdited ? (names.length === 1 ? ", ed." : ", eds.") : "");
+  const date = isForthcoming(book) ? "Forthcoming" : String(book.publicationYear);
+  return `${list.replace(/\.$/, "")}. ${date}. ${fullTitle(book)}. ${book.placeOfPublication}: ${PUBLISHER}.${book.doi ? ` https://doi.org/${book.doi}` : ""}`;
 }
 
 export function bibtexCitation(book: Book): string {
@@ -44,13 +75,13 @@ export function bibtexCitation(book: Book): string {
   const slugWords = book.slug.split("-");
   const titleWord = slugWords.find((w) => !/^(the|a|an|of|and|in|on|for|cn)$/.test(w)) ?? "";
   const volume = slugWords.find((w) => /^vol\d+$/.test(w)) ?? "";
-  const key = `${keyName}${book.publicationYear}${titleWord}${volume}`;
+  const key = `${keyName}${isForthcoming(book) ? "forthcoming" : book.publicationYear}${titleWord}${volume}`;
   const lines = [
     `  ${book.isEdited ? "editor" : "author"} = {${names.join(" and ")}}`,
     `  title = {${book.title}${book.subtitle ? `: ${book.subtitle}` : ""}}`,
     `  publisher = {${PUBLISHER}}`,
     `  address = {${book.placeOfPublication}}`,
-    `  year = {${book.publicationYear}}`,
+    isForthcoming(book) ? `  year = {forthcoming}` : `  year = {${book.publicationYear}}`,
     ...(/^\d/.test(book.isbn) ? [`  isbn = {${book.isbn}}`] : []),
     ...(book.doi ? [`  doi = {${book.doi}}`] : []),
   ];
