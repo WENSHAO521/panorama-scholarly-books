@@ -10,14 +10,23 @@ export function volumeCountLabel(n: number, locale: Locale): string {
   return locale === "en" ? `${n} volumes` : locale === "zh-Hant" ? `全 ${n} 冊` : `全 ${n} 册`;
 }
 
+function flagNotes(book: Book, locale: Locale): string[] {
+  return [
+    book.volumeSlugs && book.volumeSlugs.length > 1 ? volumeCountLabel(book.volumeSlugs.length, locale) : null,
+    book.status === "Forthcoming" ? statusLabel("Forthcoming", locale) : null,
+  ].filter((n): n is string => Boolean(n));
+}
+
+function OpenAccessTag({ book, locale }: { book: Book; locale: Locale }) {
+  return book.license === "CC BY-NC-ND 4.0" ? <span className="tag">{licenseLabel("Open Access", locale)}</span> : null;
+}
+
 function Flags({ book, locale }: { book: Book; locale: Locale }) {
+  const notes = flagNotes(book, locale);
   return (
     <>
-      {book.volumeSlugs && book.volumeSlugs.length > 1 && (
-        <span className="font-sans text-meta text-ink-3">{volumeCountLabel(book.volumeSlugs.length, locale)}</span>
-      )}
-      {book.status === "Forthcoming" && <span className="font-sans text-meta text-ink-3">{statusLabel("Forthcoming", locale)}</span>}
-      {book.license === "CC BY-NC-ND 4.0" && <span className="tag">{licenseLabel("Open Access", locale)}</span>}
+      {notes.length > 0 && <span className="font-sans text-meta text-ink-3">{notes.join(" · ")}</span>}
+      <OpenAccessTag book={book} locale={locale} />
     </>
   );
 }
@@ -95,8 +104,8 @@ export function BookEntry({
       </Link>
       <div className="lg:col-span-8 lg:col-start-5 min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <p className="eyebrow">{bookTypeLabel(book.bookType, locale)}</p>
-          <Flags book={book} locale={locale} />
+          <p className="eyebrow">{[bookTypeLabel(book.bookType, locale), ...flagNotes(book, locale)].join(" · ")}</p>
+          <OpenAccessTag book={book} locale={locale} />
         </div>
         <H className="font-serif text-[clamp(1.125rem,1rem+0.4vw,1.375rem)] leading-tight text-ink mt-3" lang={lang}>
           <Link href={href} className="hover:underline underline-offset-4 decoration-1 decoration-line-strong">

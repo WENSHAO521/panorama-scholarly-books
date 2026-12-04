@@ -165,7 +165,7 @@ export default function SeriesDetailClient({ series: s, locale }: { series: Book
               <ul className="grid">
                 {others.map((o) => (
                   <li key={o.id} className="border-b border-line-soft">
-                    <Link href={localeHref(`/book-series/${o.id}`, locale)} className="block py-2.5 font-sans text-ui text-ink-2 hover:text-brand">
+                    <Link href={localeHref(`/book-series/${o.id}`, locale)} className="keep-words block py-2.5 font-sans text-ui text-ink-2 hover:text-brand">
                       {o.title[locale]}
                     </Link>
                   </li>

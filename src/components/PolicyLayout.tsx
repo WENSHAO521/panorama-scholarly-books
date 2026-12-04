@@ -25,7 +25,7 @@ export interface PolicyContent {
 }
 
 const chrome = {
-  en: { lastUpdated: "Last updated:", contents: "Contents", others: "Policies" },
+  en: { lastUpdated: "Last updated:", contents: "On this page", others: "Policies" },
   "zh-Hant": { lastUpdated: "最後更新：", contents: "本頁內容", others: "出版政策" },
   "zh-Hans": { lastUpdated: "最后更新：", contents: "本页内容", others: "出版政策" },
 } as const;

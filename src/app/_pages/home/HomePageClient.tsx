@@ -226,7 +226,14 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8 items-end enter">
             <div className="lg:col-span-7">
-              <h1 id="home-title" className="type-display max-w-[14em]">{u.h1}</h1>
+              <h1 id="home-title" className="type-display max-w-[14em]">
+                {/* Break Chinese headlines at the comma, never mid-phrase. */}
+                {locale === "en"
+                  ? u.h1
+                  : u.h1.split(/(?<=，)/).map((part) => (
+                      <span key={part} className="inline-block">{part}</span>
+                    ))}
+              </h1>
             </div>
             <div className="lg:col-span-5">
               <p className="lede">{u.lead}</p>

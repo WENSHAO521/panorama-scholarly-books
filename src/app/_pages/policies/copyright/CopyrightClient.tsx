@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/locale";
 const mailLink = (
   <a
     href="mailto:books@panorama-sg.com?subject=Rights and Permissions"
-    className="text-ink underline underline-offset-2"
+    className="link"
   >
     books@panorama-sg.com
   </a>

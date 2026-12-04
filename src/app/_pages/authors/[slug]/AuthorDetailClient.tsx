@@ -40,11 +40,11 @@ export default function AuthorDetailClient({ author, locale }: { author: AuthorS
 
       <section className="pt-8 pb-2 lg:pt-12 lg:pb-4">
         <Container>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-6 items-start">
-            <div className="md:col-span-2">
+          <div className="flex flex-col sm:flex-row sm:items-start gap-x-8 gap-y-6">
+            <div className="shrink-0">
               <Monogram name={name} size="lg" />
             </div>
-            <div className="md:col-span-9">
+            <div className="min-w-0">
               <p className="kicker mb-3">{author.roles.map((r) => roleLabel(r, locale)).join(locale === "en" ? " · " : "、")}</p>
               <h1 className="type-h1">{name}</h1>
               {locale === "en" && author.romanizedName && author.romanizedName !== name && (

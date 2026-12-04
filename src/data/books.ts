@@ -186,7 +186,10 @@ export function getRelatedBooks(book: Book, limit = 3): Book[] {
 }
 
 export function bookCredit(book: Book): string {
-  return (book.isEdited ? book.editors : book.authors).join(", ");
+  const names = book.isEdited ? book.editors : book.authors;
+  // Chinese names are listed with the enumeration comma, as in print.
+  const allCjk = names.length > 0 && names.every((n) => /^[\u3400-\u9fff·•\s]+$/.test(n));
+  return names.join(allCjk ? "、" : ", ");
 }
 
 // Latin-script forms of CJK contributor names, taken from the published
