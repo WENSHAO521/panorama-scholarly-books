@@ -1,15 +1,14 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getAllAuthors, getAuthorBySlug } from "@/data/books";
+import { getAuthorBySlug, getAuthorPageSlugs } from "@/data/authors";
 import AuthorDetailClient from "@/app/_pages/authors/[slug]/AuthorDetailClient";
 import { urlSegmentToLocale, pickLocale } from "@/lib/locale";
 import { localeAlternates } from "@/lib/seo";
+import { authorBreadcrumb, personJsonLd } from "@/lib/structuredData";
 
 export function generateStaticParams() {
-  const authors = getAllAuthors();
-  return ["zh-hant", "zh-hans"].flatMap((locale) =>
-    authors.map((author) => ({ locale, slug: author.slug }))
-  );
+  const slugs = getAuthorPageSlugs();
+  return ["zh-hant", "zh-hans"].flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
 }
 
 export async function generateMetadata({
@@ -31,6 +30,9 @@ export async function generateMetadata({
   return {
     title: author.name,
     description: bio ? bio.slice(0, 160) : fallbackDescription,
+    // An older alias URL renders the same page, pointing search engines
+    // at the primary one.
+    ...(slug !== author.slug ? { robots: { index: false, follow: true } } : {}),
     alternates: localeAlternates(`/authors/${author.slug}`, locale),
   };
 }
@@ -45,5 +47,11 @@ export default async function LocaleAuthorPage({
   const author = getAuthorBySlug(slug);
   if (!author) notFound();
 
-  return <AuthorDetailClient author={author} locale={locale} />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(author, locale)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(authorBreadcrumb(author, locale)) }} />
+      <AuthorDetailClient author={author} locale={locale} />
+    </>
+  );
 }

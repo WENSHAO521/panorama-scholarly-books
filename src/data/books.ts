@@ -158,6 +158,17 @@ export function getFeatureBook(sel: FeatureRef): Book | undefined {
   return resolveFeatureBook({ sets: setBooks, volumes: catalogue, shelf }, sel);
 }
 
+/** Works filed in a series, as browsed (one record per work). */
+export function getSeriesBooks(seriesId: string): Book[] {
+  const ids = new Set(publications.works.filter((w) => w.seriesId === seriesId && w.visibility === "public").map((w) => w.id));
+  return shelf.filter((b) => b.workId && ids.has(b.workId));
+}
+
+/** Series id of the work a page belongs to. */
+export function getBookSeriesId(book: Book): string | undefined {
+  return publications.works.find((w) => w.id === book.workId)?.seriesId;
+}
+
 /** Volume records of a set page, in volume order. */
 export function getSetVolumes(set: Book): Book[] {
   return (set.volumeSlugs ?? []).map((s) => catalogue.find((b) => b.slug === s)).filter((b): b is Book => !!b);
@@ -201,15 +212,6 @@ export function getBooksByType(type: BookType | "All" | "Forthcoming"): Book[] {
   return catalogue.filter((b) => b.bookType === type);
 }
 
-export interface AuthorSummary {
-  name: string;
-  slug: string;
-  bio?: string;
-  bioZh?: string;
-  bioZhHans?: string;
-  books: Book[];
-}
-
 // Slugs are kept ASCII-only, even for CJK names — this Next.js version has
 // a static-export bug where a raw non-ASCII generateStaticParams() value
 // doesn't reliably match back up with the params the page component
@@ -232,32 +234,3 @@ export function slugifyName(name: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-// Author pages are built from the public catalogue only, so a draft or
-// hidden manuscript never exposes its contributors.
-export function getAllAuthors(): AuthorSummary[] {
-  const bySlug = new Map<string, AuthorSummary>();
-  for (const book of catalogue) {
-    const names = book.isEdited ? book.editors : book.authors;
-    for (const name of names) {
-      const slug = slugifyName(name);
-      const authorBio = book.authorBio.find((b) => b.name === name);
-      const bio = authorBio?.bio;
-      const bioZh = authorBio?.bioZh;
-      const bioZhHans = authorBio?.bioZhHans;
-      const existing = bySlug.get(slug);
-      if (existing) {
-        existing.books.push(book);
-        if (!existing.bio && bio) existing.bio = bio;
-        if (!existing.bioZh && bioZh) existing.bioZh = bioZh;
-        if (!existing.bioZhHans && bioZhHans) existing.bioZhHans = bioZhHans;
-      } else {
-        bySlug.set(slug, { name, slug, bio, bioZh, bioZhHans, books: [book] });
-      }
-    }
-  }
-  return Array.from(bySlug.values()).sort((a, b) => a.name.localeCompare(b.name));
-}
-
-export function getAuthorBySlug(slug: string): AuthorSummary | undefined {
-  return getAllAuthors().find((a) => a.slug === slug);
-}

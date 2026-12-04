@@ -18,7 +18,30 @@ export function seriesTypeLabel(key: string, locale: Locale) {
   return key.charAt(0) + key.slice(1).toLowerCase();
 }
 
-export const series = [
+type L = Record<Locale, string>;
+
+/** A person formally appointed to a series. Only real appointments. */
+export interface SeriesPerson {
+  name: string;
+  affiliation?: Partial<L>;
+}
+
+export interface BookSeries {
+  /** Stable id; also the URL segment /book-series/{id}/ and the old anchor #{id}. */
+  id: string;
+  title: L;
+  scope: L;
+  types: string[];
+  status: L;
+  /** Research topics, when the editors have published a list. */
+  topics?: Partial<L>[];
+  /** Series editor(s), once formally appointed. */
+  editors?: SeriesPerson[];
+  /** Editorial board, once formally constituted. */
+  board?: SeriesPerson[];
+}
+
+export const series: BookSeries[] = [
   {
     id: "panorama-studies-education",
     title: { en: "Panorama Studies in Education", "zh-Hant": "Panorama 教育研究叢書", "zh-Hans": "Panorama 教育研究丛书" },
@@ -97,3 +120,7 @@ export const series = [
     status: { en: "Open for submissions", "zh-Hant": "徵稿中", "zh-Hans": "征稿中" },
   },
 ];
+
+export function getSeries(id: string): BookSeries | undefined {
+  return series.find((s) => s.id === id);
+}

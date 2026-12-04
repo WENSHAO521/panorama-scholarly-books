@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getAllAuthors } from "@/data/books";
+import { getAllAuthors } from "@/data/authors";
 import AuthorsPageClient from "@/app/_pages/authors/AuthorsPageClient";
 import { urlSegmentToLocale } from "@/lib/locale";
 import { localeAlternates } from "@/lib/seo";
