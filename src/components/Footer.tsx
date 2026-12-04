@@ -143,7 +143,7 @@ export default function Footer() {
   const showClose = !NO_CLOSE.some((r) => path === r || path.startsWith(`${r}/`));
 
   return (
-    <footer className="band-ink mt-24 lg:mt-32">
+    <footer className="band-ink mt-[clamp(4rem,2.5rem+6vw,8rem)]">
       {showClose && (
         <div className="site-container pt-16 pb-14 lg:pt-24 lg:pb-20 border-b border-footer-line">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8 items-end">

@@ -764,6 +764,8 @@ html[lang="zh-Hant"] {
   .section { padding-block: clamp(4rem, 2.5rem + 6vw, 8rem); }
   .section-sm { padding-block: clamp(3rem, 2rem + 4vw, 5.5rem); }
   .section:not(.band-ink):not(.band-stone) + .section:not(.band-ink):not(.band-stone) { padding-top: 0; }
+  /* The footer brings its own top margin, so a plain closing section adds none below. */
+  .section:not(.band-ink):not(.band-stone):last-child { padding-bottom: 0; }
 
   .section-head {
     display: flex;
