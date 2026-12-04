@@ -33,6 +33,7 @@ const formatLabels: Record<string, { zhHant: string; zhHans: string }> = {
 const languageLabels: Record<string, { zhHant: string; zhHans: string }> = {
   English: { zhHant: "英文", zhHans: "英文" },
   "Chinese (Simplified)": { zhHant: "簡體中文", zhHans: "简体中文" },
+  "Chinese (Traditional)": { zhHant: "繁體中文", zhHans: "繁体中文" },
 };
 
 function formatLabel(key: string, locale: Locale) {

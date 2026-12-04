@@ -16,7 +16,7 @@ const SONG = "u5b8b-u6210-u6587";
 test("宋成文 and Chengwen Song are one person with both works", () => {
   const a = getAuthorBySlug(SONG)!;
   assert.equal(a.id, "song-chengwen");
-  assert.deepEqual(a.books.map((b) => b.slug).sort(), ["china-development-strategy-policy-practice-cn", "weight-of-institutions"]);
+  assert.deepEqual(a.books.map((b) => b.slug).sort(), ["century-of-reform-modern-china-1912-2022", "china-development-strategy-policy-practice-cn", "weight-of-institutions"]);
   assert.deepEqual(a.roles, ["author", "editor"]);
   assert.equal(getAllAuthors().filter((x) => x.romanizedName === "Chengwen Song").length, 1);
 });

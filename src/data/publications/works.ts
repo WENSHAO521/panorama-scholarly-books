@@ -53,4 +53,23 @@ export const works: BookWork[] = [
     visibility: "public",
     recordType: "production",
   },
+  {
+    // Cover: image.panorama-sg.com/image/CHRMC_1912-2022.jpg (uploaded 2026-12-04).
+    // Title, subtitle and credit line are as printed on the cover. No abstract,
+    // English title or subject list has been supplied yet; none is written here.
+    id: "century-of-reform-modern-china",
+    slug: "century-of-reform-modern-china-1912-2022",
+    title: "近代中國的百年改革史（1912–2022）",
+    subtitle: "從中華民國到中華人民共和國的百年制度變革與國家治理演進",
+    abstract: {},
+    contributors: [
+      { contributorId: "song-chengwen", role: "author", order: 1 },
+      { contributorId: "liu-leyuan", role: "author", order: 2 },
+    ],
+    subjectIds: [],
+    bookType: "monograph",
+    originalLanguage: "zh-Hant",
+    visibility: "public",
+    recordType: "production",
+  },
 ];

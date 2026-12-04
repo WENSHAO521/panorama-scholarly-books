@@ -169,4 +169,12 @@ export const volumes: BookVolume[] = [
     coverSize: [2400, 3291],
     coverTone: "light",
   },
+  {
+    id: "century-of-reform-modern-china-ed1-v",
+    editionId: "century-of-reform-modern-china-ed1",
+    slug: "century-of-reform-modern-china-1912-2022",
+    coverImage: "https://image.panorama-sg.com/image/CHRMC_1912-2022.jpg",
+    coverSize: [2400, 3386],
+    coverTone: "light",
+  },
 ];

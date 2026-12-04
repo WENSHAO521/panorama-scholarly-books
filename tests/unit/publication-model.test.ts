@@ -58,7 +58,7 @@ test("status selectors follow publication status, not year", () => {
   assert.deepEqual(sel.getPublishedWorks(publications).map((w) => w.id), ["chan-buddhism-sinicization-essays"]);
   assert.deepEqual(
     sel.getForthcomingWorks(publications).map((w) => w.id).sort(),
-    ["china-development-strategy-policy-practice", "weight-of-institutions"],
+    ["century-of-reform-modern-china", "china-development-strategy-policy-practice", "weight-of-institutions"],
   );
 });
 

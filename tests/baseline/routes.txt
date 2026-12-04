@@ -2,6 +2,7 @@
 /about/
 /authors/
 /authors/chengwen-song/
+/authors/u5289-u6a02-u6e90/
 /authors/u5434-u68a6-u821f/
 /authors/u5b8b-u6210-u6587/
 /authors/u5f90-u8363-u5229/
@@ -17,6 +18,7 @@
 /book-series/panorama-studies-global-society/
 /book-series/panorama-studies-public-policy/
 /books/
+/books/century-of-reform-modern-china-1912-2022/
 /books/chan-buddhism-sinicization-collected-essays-cn/
 /books/china-development-strategy-policy-practice-cn/
 /books/china-development-strategy-policy-practice-vol1-cn/
@@ -39,6 +41,7 @@
 /zh-hans/about/
 /zh-hans/authors/
 /zh-hans/authors/chengwen-song/
+/zh-hans/authors/u5289-u6a02-u6e90/
 /zh-hans/authors/u5434-u68a6-u821f/
 /zh-hans/authors/u5b8b-u6210-u6587/
 /zh-hans/authors/u5f90-u8363-u5229/
@@ -54,6 +57,7 @@
 /zh-hans/book-series/panorama-studies-global-society/
 /zh-hans/book-series/panorama-studies-public-policy/
 /zh-hans/books/
+/zh-hans/books/century-of-reform-modern-china-1912-2022/
 /zh-hans/books/chan-buddhism-sinicization-collected-essays-cn/
 /zh-hans/books/china-development-strategy-policy-practice-cn/
 /zh-hans/books/china-development-strategy-policy-practice-vol1-cn/
@@ -76,6 +80,7 @@
 /zh-hant/about/
 /zh-hant/authors/
 /zh-hant/authors/chengwen-song/
+/zh-hant/authors/u5289-u6a02-u6e90/
 /zh-hant/authors/u5434-u68a6-u821f/
 /zh-hant/authors/u5b8b-u6210-u6587/
 /zh-hant/authors/u5f90-u8363-u5229/
@@ -91,6 +96,7 @@
 /zh-hant/book-series/panorama-studies-global-society/
 /zh-hant/book-series/panorama-studies-public-policy/
 /zh-hant/books/
+/zh-hant/books/century-of-reform-modern-china-1912-2022/
 /zh-hant/books/chan-buddhism-sinicization-collected-essays-cn/
 /zh-hant/books/china-development-strategy-policy-practice-cn/
 /zh-hant/books/china-development-strategy-policy-practice-vol1-cn/

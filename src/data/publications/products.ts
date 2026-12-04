@@ -57,4 +57,14 @@ export const products: BookProduct[] = [
     accessModel: "inquiry-only",
     license: "All Rights Reserved",
   },
+  {
+    id: "century-of-reform-modern-china-ed1-pb",
+    editionId: "century-of-reform-modern-china-ed1",
+    volumeId: "century-of-reform-modern-china-ed1-v",
+    scope: "single-volume",
+    format: "paperback",
+    availability: "not-released",
+    accessModel: "inquiry-only",
+    license: "All Rights Reserved",
+  },
 ];

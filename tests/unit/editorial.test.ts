@@ -58,7 +58,7 @@ test("priority orders configured features; a named volume must exist", () => {
 test("homepage sections: status-derived, no work twice, featured excluded", () => {
   const h = getHomeSections(publications, featuredPublications);
   assert.deepEqual(h.published.map((w) => w.id), []);
-  assert.deepEqual(h.forthcoming.map((w) => w.id).sort(), ["china-development-strategy-policy-practice", "weight-of-institutions"]);
+  assert.deepEqual(h.forthcoming.map((w) => w.id).sort(), ["century-of-reform-modern-china", "china-development-strategy-policy-practice", "weight-of-institutions"]);
   const all = [h.featured!.work.id, ...h.published.map((w) => w.id), ...h.forthcoming.map((w) => w.id)];
   assert.equal(new Set(all).size, all.length);
 });
@@ -88,8 +88,8 @@ test("the two-volume work has one set page; both volume URLs remain", () => {
 test("the shelf lists each work once, the set in place of its volumes", () => {
   const slugs = shelf.map((b) => b.slug);
   assert.ok(slugs.includes(SET) && !slugs.includes(V1) && !slugs.includes(V2));
-  assert.equal(shelf.length, 3);
-  assert.equal(catalogue.length, 4);
+  assert.equal(shelf.length, 4);
+  assert.equal(catalogue.length, 5);
 });
 
 test("the set record copies no volume's ISBN, pages or abstract", () => {
