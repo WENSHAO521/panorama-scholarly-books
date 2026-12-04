@@ -147,3 +147,14 @@ A second pass with the unslop process (Damir Sokolovsky, CC BY 4.0) kept the pal
 - **Signature:** catalogue records set like a colophon page (`.colophon`): muted label, value, hairline.
 - **Secondary actions** are a raised neutral with a hairline; green is kept for the one primary action.
 - **Motion:** one easing curve, `cubic-bezier(0.22, 1, 0.36, 1)`, one entrance on the homepage hero, no hover lifts.
+
+## G. Homepage restructure (December 2026)
+
+The homepage is now organised around the questions authors ask before sending a proposal. Palette, type families, logo and the other pages are unchanged.
+
+- **Hero:** the headline rests at the base of the first screen (`.type-hero`), with *Submit a book proposal* as the one primary action and the latest cover at its true ratio beside it (`.hero-cover`).
+- **Latest publication:** the catalogue record, set as a colophon, with a contents excerpt. Further titles appear as a card row once the catalogue has more than one book.
+- **Five questions authors ask:** assessment, response time, ISBN, open access and fees (`.type-question`). Every answer restates published guidelines or policies.
+- **Series index:** the seven series as a table of name and accepted book types (`.series-index`).
+- **Close:** a stone band with the books editorial office email (`.send-mail`) and the author guidelines.
+- Removed from the homepage: the subject-areas row, the four "pillars" and the news list (their facts now sit in the questions and the series index; `data/news.ts` is kept).
