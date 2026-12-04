@@ -80,64 +80,55 @@ export default function Nav() {
     };
   }, [menuOpen]);
 
-  const cta = { en: "Submit a proposal", "zh-Hant": "提交出版計劃書", "zh-Hans": "提交出版计划书" }[locale];
-  const searchHint = { en: "Search titles, authors, ISBN", "zh-Hant": "搜尋書名、作者、ISBN", "zh-Hans": "搜索书名、作者、ISBN" }[locale];
-  const imprint = { en: "An imprint of Panorama Scholarly Group, Hong Kong", "zh-Hant": "全景學術集團旗下學術圖書出版品牌・香港", "zh-Hans": "全景学术集团旗下学术图书出版品牌・香港" }[locale];
 
   return (
     <>
       <a href="#main" className="skip-link">{t.skip}</a>
       <header className={`sticky top-0 xl:static z-40 bg-paper border-b ${scrolled || menuOpen ? "border-line-strong/50" : "border-line"} xl:border-line`}>
-        {/* Utility bar: imprint line, secondary links and language, as on most press sites */}
-        <div className="hidden xl:block bg-footer text-on-footer">
-          <div className="site-container flex items-center justify-between h-9 font-sans text-meta">
-            <p className="text-on-footer-2">{imprint}</p>
-            <div className="flex items-center gap-6">
-              <ul className="flex items-center gap-5">
-                {secondaryNav.map((item) => (
-                  <li key={item.href}>
-                    <NavLink item={item} href={localeHref(item.href, locale)} current={isActive(item, path)} className="text-on-footer-2 hover:text-on-footer aria-[current=page]:text-on-footer transition-colors">
-                      {item.label[locale]}
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
-              <div className="on-dark-menu"><LanguageMenu /></div>
-            </div>
-          </div>
-        </div>
-
-        {/* Masthead: wordmark, a real search field, the one call to action */}
+        {/* One masthead row, as on small presses (Fitzcarraldo, Verso):
+            the imprint on the left, five sections, search and language on
+            the right. Secondary pages live in the footer. */}
         <div className="site-container">
-          <div className="flex items-center justify-between gap-8 h-16 xl:h-[92px]">
-            <Link href={localeHref("/", locale)} className="flex items-center gap-3 shrink-0 rounded-sm" aria-label="Panorama Scholarly Books — Home">
-              <span className="xl:hidden"><LogoLockup size="sm" /></span>
-              <span className="hidden xl:block"><LogoLockup size="lg" /></span>
+          <div className="flex items-center justify-between gap-3 xl:gap-8 h-16 xl:h-[88px]">
+            <Link href={localeHref("/", locale)} className="flex items-center shrink-0 rounded-sm" aria-label="Panorama Scholarly Books — Home">
+              <span className="xl:hidden"><LogoLockup size="sm" locale={locale} /></span>
+              <span className="hidden xl:block"><LogoLockup size="lg" locale={locale} /></span>
             </Link>
 
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="hidden xl:flex items-center gap-3 flex-1 max-w-[520px] h-12 px-4 rounded-md border border-line-strong/70 bg-paper text-left font-sans text-ui text-ink-3 hover:border-ink transition-colors"
-              aria-haspopup="dialog"
-              aria-keyshortcuts="/"
-            >
-              <MagnifyingGlass size={18} aria-hidden="true" className="text-ink-2" />
-              <span className="flex-1">{searchHint}</span>
-              <kbd className="inline-flex items-center justify-center min-w-5 h-5 px-1 text-caption font-sans border border-line-strong/50 rounded-[4px] text-ink-3">/</kbd>
-            </button>
+            <nav className="hidden xl:block h-full" aria-label="Main">
+              <ul className="flex items-center gap-9 h-full">
+                {primaryNav.map((item) => {
+                  const active = isActive(item, path);
+                  return (
+                    <li key={item.href} className="h-full">
+                      <NavLink
+                        item={item}
+                        href={localeHref(item.href, locale)}
+                        current={active}
+                        className={`relative inline-flex items-center h-full font-sans text-ui whitespace-nowrap transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] ${
+                          active ? "text-ink after:bg-ink" : "text-ink-2 hover:text-ink after:bg-transparent"
+                        }`}
+                      >
+                        {item.label[locale]}
+                      </NavLink>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
 
-            <div className="flex items-center gap-1 xl:gap-3">
-              <Link href={localeHref("/for-authors", locale)} className="hidden xl:inline-flex btn btn-primary">{cta}</Link>
+            <div className="flex items-center gap-1 xl:gap-2">
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-md text-ink hover:bg-stone"
+                className="inline-flex items-center justify-center gap-2 h-11 min-w-11 xl:px-3 rounded-md font-sans text-ui text-ink-2 hover:text-ink hover:bg-stone-soft transition-colors"
                 aria-haspopup="dialog"
+                aria-keyshortcuts="/"
               >
                 <MagnifyingGlass size={20} aria-hidden="true" />
-                <span className="sr-only">{t.search}</span>
+                <span className="sr-only xl:not-sr-only">{t.search}</span>
               </button>
+              <div className="hidden xl:block"><LanguageMenu /></div>
               <button
                 type="button"
                 className="xl:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-md text-ink hover:bg-stone"
@@ -151,29 +142,6 @@ export default function Nav() {
             </div>
           </div>
         </div>
-
-        {/* Section navigation on its own row */}
-        <nav className="hidden xl:block border-t border-line" aria-label="Main">
-          <ul className="site-container flex items-center gap-8 h-14">
-            {primaryNav.map((item) => {
-              const active = isActive(item, path);
-              return (
-                <li key={item.href} className="h-full">
-                  <NavLink
-                    item={item}
-                    href={localeHref(item.href, locale)}
-                    current={active}
-                    className={`relative inline-flex items-center h-full font-sans font-medium text-ui whitespace-nowrap transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] ${
-                      active ? "text-ink after:bg-brand" : "text-ink-2 hover:text-brand after:bg-transparent"
-                    }`}
-                  >
-                    {item.label[locale]}
-                  </NavLink>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
 
         {/* Mobile / tablet menu sheet under the 64px bar */}
         <div
@@ -199,7 +167,6 @@ export default function Nav() {
                 );
               })}
             </ul>
-            <Link href={localeHref("/for-authors", locale)} className="btn btn-primary btn-lg w-full mt-6">{cta}</Link>
             <p className="eyebrow mt-8 mb-2">{t.more}</p>
             <ul className="grid grid-cols-2 gap-x-6">
               {secondaryNav.map((item) => (

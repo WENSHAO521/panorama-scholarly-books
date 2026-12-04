@@ -9,7 +9,7 @@ import { bookTypeLabel, licenseLabel, statusLabel } from "@/lib/i18nLabels";
 function Flags({ book, locale }: { book: Book; locale: Locale }) {
   return (
     <>
-      {book.status === "Forthcoming" && <span className="font-sans text-meta text-seal">{statusLabel("Forthcoming", locale)}</span>}
+      {book.status === "Forthcoming" && <span className="font-sans text-meta text-ink-3">{statusLabel("Forthcoming", locale)}</span>}
       {book.license === "CC BY-NC-ND 4.0" && <span className="tag">{licenseLabel("Open Access", locale)}</span>}
       <SampleBadge book={book} />
     </>

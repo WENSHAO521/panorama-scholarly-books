@@ -82,25 +82,25 @@
    overrides below reach every element. */
 @theme {
   /* Latin face first; CJK faces catch Chinese per character. */
-  --font-serif: var(--font-source-serif), var(--font-noto-serif-sc), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-source-sans), var(--font-noto-sans-sc), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif, "Source Serif 4"), var(--font-noto-serif-sc, "Noto Serif SC"), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-source-sans, "Source Sans 3"), var(--font-noto-sans-sc, "Noto Sans SC"), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Traditional Chinese pages swap in TC glyph shapes for every element. */
 html[lang="zh-Hant"] {
-  --font-serif: var(--font-source-serif), var(--font-noto-serif-tc), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-source-sans), var(--font-noto-sans-tc), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif, "Source Serif 4"), var(--font-noto-serif-tc, "Noto Serif TC"), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-source-sans, "Source Sans 3"), var(--font-noto-sans-tc, "Noto Sans TC"), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Inline Simplified-Chinese content (e.g. a book title) on a TC page keeps
    SC glyphs, and vice versa. */
 :lang(zh-Hans) {
-  --font-serif: var(--font-source-serif), var(--font-noto-serif-sc), Georgia, serif;
-  --font-sans: var(--font-source-sans), var(--font-noto-sans-sc), system-ui, sans-serif;
+  --font-serif: var(--font-source-serif, "Source Serif 4"), var(--font-noto-serif-sc, "Noto Serif SC"), Georgia, serif;
+  --font-sans: var(--font-source-sans, "Source Sans 3"), var(--font-noto-sans-sc, "Noto Sans SC"), system-ui, sans-serif;
 }
 :lang(zh-Hant) {
-  --font-serif: var(--font-source-serif), var(--font-noto-serif-tc), Georgia, serif;
-  --font-sans: var(--font-source-sans), var(--font-noto-sans-tc), system-ui, sans-serif;
+  --font-serif: var(--font-source-serif, "Source Serif 4"), var(--font-noto-serif-tc, "Noto Serif TC"), Georgia, serif;
+  --font-sans: var(--font-source-sans, "Source Sans 3"), var(--font-noto-sans-tc, "Noto Sans TC"), system-ui, sans-serif;
 }
 
 @layer base {
@@ -234,6 +234,13 @@ html[lang="zh-Hant"] {
   :lang(zh) .type-display, :lang(zh) .type-h1, :lang(zh) .type-h2 {
     letter-spacing: 0.02em;
     line-height: 1.3;
+  }
+  /* Chinese serif headings at 500. The CJK faces are loaded at 400/500/700,
+     so 600 fell through to 700 and large titles read as poster type. Chinese
+     book titles on press sites are set at regular or medium weight and get
+     their presence from size and space. */
+  .type-display:lang(zh), .type-h1:lang(zh), .type-h2:lang(zh) {
+    font-weight: 500;
   }
 
   .lede {
@@ -681,7 +688,6 @@ html[lang="zh-Hant"] {
   body { background: #fff; }
 }
 
-/* Homepage accordion */
-.faq summary::-webkit-details-marker { display: none; }
-.faq[open] .faq-icon { transform: rotate(45deg); }
-.faq summary:hover span { color: var(--color-brand); }
+/* Same rule for serif titles set with the font-semibold utility (book cards,
+   lists); unlayered so it wins over the utility. */
+.font-serif.font-semibold:lang(zh) { font-weight: 500; }
