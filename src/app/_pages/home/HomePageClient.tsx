@@ -114,10 +114,10 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
               <div className="lg:col-span-5 lg:col-start-7 order-1 lg:order-2 enter-2">
                 <Link
                   href={bookHref}
-                  className="flex items-center justify-center bg-stone px-[14%] py-10 sm:py-14 lg:py-16"
+                  className="flex items-center justify-center bg-stone px-[14%] py-10 sm:py-12 lg:py-14"
                   aria-label={locale === "en" && book.titleTranslation ? book.titleTranslation : book.title}
                 >
-                  <span className="hero-cover block w-[min(300px,58vw)] lg:w-[min(340px,100%)]">
+                  <span className="hero-cover block w-[min(260px,56vw)] lg:w-[min(280px,100%)]">
                     {book.coverImage ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={book.coverImage} width={cw} height={ch} alt="" fetchPriority="high" />

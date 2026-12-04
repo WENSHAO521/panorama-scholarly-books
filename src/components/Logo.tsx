@@ -88,8 +88,8 @@ export function LogoLockup({ size = "lg", locale }: { size?: "sm" | "lg"; locale
   return (
     <span className={`flex items-center ${lg ? "gap-4" : "gap-2.5"}`}>
       <svg
-        width={lg ? 40 : 28}
-        height={lg ? 49 : 34}
+        width={lg ? 34 : 28}
+        height={lg ? 42 : 34}
         viewBox="100 80 180 220"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
@@ -101,14 +101,14 @@ export function LogoLockup({ size = "lg", locale }: { size?: "sm" | "lg"; locale
       </svg>
       <span className="flex flex-col" style={{ fontFamily: "Helvetica, Arial, sans-serif" }}>
         <span
-          className={`${lg ? "text-[1.5rem]" : "text-[1.0625rem]"} leading-none font-black text-ink uppercase`}
+          className={`${lg ? "text-[1.3125rem]" : "text-[1.0625rem]"} leading-none font-black text-ink uppercase`}
           style={{ letterSpacing: "0.08em" }}
         >
           Panorama
         </span>
         <span className={`block h-px bg-ink ${lg ? "my-1.5" : "my-1"}`} aria-hidden="true" />
         <span
-          className={`${lg ? "text-[0.6875rem]" : "text-[0.5625rem]"} leading-none font-light text-ink-3 uppercase`}
+          className={`${lg ? "text-[0.625rem]" : "text-[0.5625rem]"} leading-none font-light text-ink-3 uppercase`}
           style={{ letterSpacing: "0.22em" }}
         >
           Scholarly Books
@@ -116,8 +116,8 @@ export function LogoLockup({ size = "lg", locale }: { size?: "sm" | "lg"; locale
       </span>
       {zh && (
         <span lang={locale} className={`max-[379px]:hidden flex flex-col justify-center border-l border-line-strong/60 font-serif text-ink ${lg ? "pl-4 ml-1 gap-1" : "pl-2.5 gap-0.5"}`}>
-          <span className={`${lg ? "text-[1.0625rem] tracking-[0.12em]" : "text-[0.75rem] tracking-[0.04em]"} leading-none font-medium whitespace-nowrap`}>{zh[0]}</span>
-          <span className={`${lg ? "text-[0.8125rem] tracking-[0.2em]" : "text-[0.625rem] tracking-[0.1em]"} leading-none text-ink-3 whitespace-nowrap`}>{zh[1]}</span>
+          <span className={`${lg ? "text-[0.9375rem] tracking-[0.12em]" : "text-[0.75rem] tracking-[0.04em]"} leading-none font-medium whitespace-nowrap`}>{zh[0]}</span>
+          <span className={`${lg ? "text-[0.75rem] tracking-[0.2em]" : "text-[0.625rem] tracking-[0.1em]"} leading-none text-ink-3 whitespace-nowrap`}>{zh[1]}</span>
         </span>
       )}
     </span>

@@ -89,7 +89,7 @@ export default function Nav() {
             the imprint on the left, five sections, search and language on
             the right. Secondary pages live in the footer. */}
         <div className="site-container">
-          <div className="flex items-center justify-between gap-3 xl:gap-8 h-16 xl:h-[88px]">
+          <div className="flex items-center justify-between gap-3 xl:gap-8 h-16 xl:h-[76px]">
             <Link href={localeHref("/", locale)} className="flex items-center shrink-0 rounded-sm" aria-label="Panorama Scholarly Books — Home">
               <span className="xl:hidden"><LogoLockup size="sm" locale={locale} /></span>
               <span className="hidden xl:block"><LogoLockup size="lg" locale={locale} /></span>

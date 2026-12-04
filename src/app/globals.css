@@ -62,20 +62,21 @@
   --ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Type scale. Ten steps, nothing in between. Sized for Chinese first:
-     nothing a reader needs is set below 15px, reading text is 18px (17px for
-     Chinese, whose glyphs fill the em), and headings step by about 1.25.
-       caption 14 · meta 15 · ui 16 · body 18 · lead 20 · h4 24
-       h3 30 · h2 40 · h1 52 · display 72                                   */
-  --text-caption: 0.875rem;  --text-caption--line-height: 1.5;
-  --text-meta: 0.9375rem;    --text-meta--line-height: 1.55;
-  --text-ui: 1rem;           --text-ui--line-height: 1.5;
-  --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);     --text-body--line-height: 1.7;
-  --text-lead: 1.25rem;      --text-lead--line-height: 1.6;
-  --text-h4: 1.5rem;         --text-h4--line-height: 1.35;
-  --text-h3: 1.875rem;       --text-h3--line-height: 1.25;
-  --text-h2: 2.5rem;         --text-h2--line-height: 1.15;
-  --text-h1: 3.25rem;        --text-h1--line-height: 1.1;
-  --text-display: 4.5rem;    --text-display--line-height: 1.04;
+     December 2026: one step smaller after review. Chinese glyphs fill the
+     em, so 18px Chinese read far larger than 18px Latin on press sites;
+     reading text is now 16px, interface text 15px, as on CUHK Press and Yale.
+       caption 13 · meta 14 · ui 15 · body 16 · lead 18 · h4 20
+       h3 24 · h2 32 · h1 40 · display 52                                   */
+  --text-caption: 0.8125rem; --text-caption--line-height: 1.5;
+  --text-meta: 0.875rem;     --text-meta--line-height: 1.55;
+  --text-ui: 0.9375rem;      --text-ui--line-height: 1.5;
+  --text-body: 1rem;         --text-body--line-height: 1.7;
+  --text-lead: 1.125rem;     --text-lead--line-height: 1.6;
+  --text-h4: 1.25rem;        --text-h4--line-height: 1.35;
+  --text-h3: 1.5rem;         --text-h3--line-height: 1.25;
+  --text-h2: 2rem;           --text-h2--line-height: 1.15;
+  --text-h1: 2.5rem;         --text-h1--line-height: 1.1;
+  --text-display: 3.25rem;   --text-display--line-height: 1.04;
 }
 
 /* Not `inline`: utilities must reference var(--font-serif) so the per-language
@@ -203,7 +204,7 @@ html[lang="zh-Hant"] {
   .type-display {
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: clamp(2.75rem, 1.6rem + 3.6vw, 4.5rem);
+    font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
     line-height: 1.04;
     letter-spacing: -0.015em;
     color: var(--color-ink);
@@ -211,7 +212,7 @@ html[lang="zh-Hant"] {
   .type-h1 {
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem);
+    font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.5rem);
     line-height: 1.06;
     letter-spacing: -0.012em;
     color: var(--color-ink);
@@ -219,7 +220,7 @@ html[lang="zh-Hant"] {
   .type-h2 {
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: clamp(1.875rem, 1.4rem + 1.5vw, 2.5rem);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
     line-height: 1.14;
     letter-spacing: -0.008em;
     color: var(--color-ink);
@@ -227,7 +228,7 @@ html[lang="zh-Hant"] {
   .type-h3 {
     font-family: var(--font-serif);
     font-weight: 500;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     line-height: 1.3;
     color: var(--color-ink);
   }
@@ -245,11 +246,11 @@ html[lang="zh-Hant"] {
 
   .lede {
     font-family: var(--font-serif);
-    font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
     line-height: 1.55;
     color: var(--color-ink-2);
   }
-  :lang(zh) .lede { font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); line-height: 1.8; }
+  :lang(zh) .lede { font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem); line-height: 1.8; }
 
   /* A short crimson tab above each page and section label. */
   .rule-ww {
@@ -529,7 +530,7 @@ html[lang="zh-Hant"] {
   .type-hero {
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: clamp(2.75rem, 1.6rem + 3.6vw, 4.5rem);
+    font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
     line-height: 1;
     letter-spacing: -0.02em;
     color: var(--color-ink);
@@ -538,7 +539,7 @@ html[lang="zh-Hant"] {
   .type-section {
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: clamp(1.875rem, 1.4rem + 1.5vw, 2.5rem);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
     line-height: 1.06;
     letter-spacing: -0.015em;
     color: var(--color-ink);
@@ -546,14 +547,14 @@ html[lang="zh-Hant"] {
   .type-record {
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: clamp(1.875rem, 1.4rem + 1.5vw, 2.5rem);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
     line-height: 1.15;
     color: var(--color-ink);
   }
   .type-question {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: clamp(1.375rem, 1.25rem + 0.4vw, 1.5rem);
+    font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
     line-height: 1.3;
     color: var(--color-ink);
   }
@@ -604,7 +605,7 @@ html[lang="zh-Hant"] {
   .series-index td:first-child { width: 55%; padding-right: 2.5rem; }
   .series-index td:first-child a {
     font-family: var(--font-serif);
-    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
     line-height: 1.3;
     color: var(--color-ink);
     text-decoration: none;
@@ -621,7 +622,7 @@ html[lang="zh-Hant"] {
 
   .send-mail {
     font-family: var(--font-serif);
-    font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    font-size: clamp(1.25rem, 1rem + 1.2vw, 2rem);
     line-height: 1.1;
     color: var(--color-ink);
     text-decoration: underline;
@@ -678,7 +679,7 @@ html[lang="zh-Hant"] {
 
 /* Chinese takes more leading than the scale's Latin defaults. */
 @layer utilities {
-  :lang(zh) .text-body, :lang(zh).text-body { line-height: 1.9; }
+  :lang(zh) .text-body, :lang(zh).text-body { line-height: 1.85; }
   :lang(zh) .text-lead, :lang(zh).text-lead { line-height: 1.75; }
 }
 

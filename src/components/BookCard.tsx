@@ -69,7 +69,7 @@ export function BookEntry({
           <p className="eyebrow">{bookTypeLabel(book.bookType, locale)}</p>
           <Flags book={book} locale={locale} />
         </div>
-        <H className="font-serif text-[clamp(1.375rem,1.1rem+1.2vw,2rem)] leading-tight text-ink mt-3" lang={lang}>
+        <H className="font-serif text-[clamp(1.25rem,1.1rem+0.6vw,1.5rem)] leading-tight text-ink mt-3" lang={lang}>
           <Link href={href} className="hover:underline underline-offset-4 decoration-1 decoration-line-strong">
             {book.title}
           </Link>
