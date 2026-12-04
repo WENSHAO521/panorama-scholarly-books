@@ -1,6 +1,7 @@
 "use client";
 
 import Container from "@/components/Container";
+import PageHeader, { Photo } from "@/components/PageHeader";
 import { type Locale } from "@/lib/locale";
 
 const copy = {
@@ -132,8 +133,8 @@ const copy = {
   },
 } as const;
 
-const h2 = "type-h3 mb-6 border-t border-ink pt-5 scroll-mt-6";
-const para = "font-serif text-body text-ink-2 leading-relaxed";
+const h2 = "type-h2 mb-6 scroll-mt-24";
+const para = "text-body text-ink-2 leading-relaxed";
 
 function RuledList({ items }: { items: readonly string[] }) {
   return (
@@ -161,23 +162,17 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <section className="pt-10 pb-2 lg:pt-16 lg:pb-4">
-        <Container>
-          <p className="rubric mb-4">{t.eyebrow}</p>
-          <h1 className="type-h1 mb-4">{t.heading}</h1>
-          <p className="lede max-w-[44em]">{t.subheading}</p>
-        </Container>
-      </section>
+      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="finland-shelves" ratio="4 / 3" priority />} />
 
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 pt-12 pb-12 lg:pt-16 lg:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 pt-6 pb-8 lg:pt-10">
           <aside className="lg:col-span-3 mb-12 lg:mb-0">
-            <div className="sticky top-28 border-t border-ink pt-5">
+            <div className="sticky top-24 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft">
               <p className="eyebrow mb-4">{t.onThisPage}</p>
               <ul className="flex flex-col gap-2">
                 {sections.map((s) => (
                   <li key={s.id}>
-                    <a href={`#${s.id}`} className="font-serif text-body text-ink-2 hover:text-seal transition-colors">
+                    <a href={`#${s.id}`} className="text-body text-ink-2 hover:text-seal transition-colors">
                       {s.label}
                     </a>
                   </li>
@@ -185,7 +180,7 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
               </ul>
               <div className="border-t border-line mt-8 pt-8">
                 <p className="font-sans text-meta text-ink-3 mb-1">{t.booksDepartment}</p>
-                <a href="mailto:books@panorama-sg.com?subject=Book Order Inquiry" className="link font-serif text-body block mb-4 break-all">
+                <a href="mailto:books@panorama-sg.com?subject=Book Order Inquiry" className="link text-body block mb-4 break-all">
                   books@panorama-sg.com
                 </a>
                 <a href="mailto:books@panorama-sg.com?subject=Book Order Inquiry" className="btn btn-primary">
@@ -206,7 +201,7 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
             <section>
               <h2 id="order" className={h2}>{t.directOrderHeading}</h2>
               <p className={`${para} mb-6`}>{t.directOrderBody}</p>
-              <div className="bg-stone-soft p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <p className="font-sans text-meta text-ink-3 mb-1">{t.booksDepartment}</p>
                   <a href="mailto:books@panorama-sg.com?subject=Book Order Inquiry" className="link font-serif text-lead break-all">
@@ -245,7 +240,7 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
               <RuledList items={t.futureItems} />
             </section>
 
-            <section id="notice" className="bg-stone-soft p-6 md:p-8 scroll-mt-6">
+            <section id="notice" className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 scroll-mt-6">
               <h2 className="font-serif text-h4 text-ink font-semibold mb-4">{t.noticeHeading}</h2>
               <p className={`${para} mb-3`}>{t.noticeP1}</p>
               <p className={para}>{t.noticeP2}</p>

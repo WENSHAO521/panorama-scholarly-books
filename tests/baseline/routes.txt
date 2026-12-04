@@ -24,7 +24,9 @@
 /books/weight-of-institutions/
 /contact/
 /distribution/
+/faq/
 /for-authors/
+/news/
 /policies/
 /policies/ai-use-policy/
 /policies/authorship/
@@ -59,7 +61,9 @@
 /zh-hans/books/weight-of-institutions/
 /zh-hans/contact/
 /zh-hans/distribution/
+/zh-hans/faq/
 /zh-hans/for-authors/
+/zh-hans/news/
 /zh-hans/policies/
 /zh-hans/policies/ai-use-policy/
 /zh-hans/policies/authorship/
@@ -94,7 +98,9 @@
 /zh-hant/books/weight-of-institutions/
 /zh-hant/contact/
 /zh-hant/distribution/
+/zh-hant/faq/
 /zh-hant/for-authors/
+/zh-hant/news/
 /zh-hant/policies/
 /zh-hant/policies/ai-use-policy/
 /zh-hant/policies/authorship/

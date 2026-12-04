@@ -32,11 +32,11 @@ export default function BookCard({ book, locale }: { book: Book; locale: Locale 
           <BookCover book={book} />
         </div>
       </div>
-      <div className="pt-4">
+      <div className="pt-5">
         <p className="meta">
           {bookTypeLabel(book.bookType, locale)}{book.publicationYear ? ` · ${book.publicationYear}` : ""}
         </p>
-        <h3 className="font-serif font-semibold text-lead leading-snug text-ink mt-1.5 group-hover:text-brand group-hover:underline underline-offset-4 decoration-1 decoration-line-strong" lang={lang}>
+        <h3 className="font-serif font-medium text-lead leading-snug text-ink mt-2 group-hover:underline underline-offset-4 decoration-1 decoration-line-strong" lang={lang}>
           {book.title}
         </h3>
         <p className="font-sans text-ui text-ink-2 mt-1.5" lang={lang}>{bookCredit(book)}</p>
@@ -58,7 +58,7 @@ export function BookRow({ book, locale }: { book: Book; locale: Locale }) {
         <p className="meta">
           {bookTypeLabel(book.bookType, locale)}{book.publicationYear ? ` · ${book.publicationYear}` : ""}
         </p>
-        <h3 className="font-serif font-semibold text-lead leading-snug text-ink mt-1.5 group-hover:text-brand group-hover:underline underline-offset-4 decoration-1 decoration-line-strong" lang={lang}>
+        <h3 className="font-serif font-medium text-lead leading-snug text-ink mt-2 group-hover:underline underline-offset-4 decoration-1 decoration-line-strong" lang={lang}>
           {book.title}
         </h3>
         {book.subtitle && <p className="font-serif text-ui text-ink-2 mt-1.5 leading-snug" lang={lang}>{book.subtitle}</p>}

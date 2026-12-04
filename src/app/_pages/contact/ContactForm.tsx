@@ -269,7 +269,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
     return (
       <div className="border border-line p-8 md:p-12 rounded-lg">
         <p className="font-serif text-h4 text-ink font-medium mb-3">{t.successTitle}</p>
-        <p className="font-serif text-body text-ink-2 mb-6 leading-relaxed">
+        <p className="text-body text-ink-2 mb-6 leading-relaxed">
           {t.successBody}
         </p>
         <button
@@ -286,7 +286,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
     <>
       {/* Inquiry type quick-links */}
       <section className="mb-14 lg:mb-16">
-        <h2 className="type-h3 mb-6 border-t border-ink pt-5">
+        <h2 className="type-h2 mb-6">
           {t.selectInquiryHeading}
         </h2>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-line border border-line">
@@ -296,7 +296,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                 href={`mailto:books@panorama-sg.com?subject=${encodeURIComponent(item.subject)}`}
                 className="group flex h-full items-center justify-between gap-4 px-5 py-4 hover:bg-stone-soft transition-colors"
               >
-                <span className="font-serif text-body text-ink font-semibold group-hover:text-brand transition-colors">{item.label[locale]}</span>
+                <span className="text-body text-ink font-semibold group-hover:text-brand transition-colors">{item.label[locale]}</span>
                 <span className="font-sans text-meta text-brand shrink-0">{t.sendEmail}</span>
               </a>
             </li>
@@ -306,12 +306,12 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
       {/* Contact form */}
       <section>
-        <h2 className="type-h3 mb-2 border-t border-ink pt-5">{t.contactFormHeading}</h2>
-        <p className="font-serif text-body text-ink-2 mb-6">
+        <h2 className="type-h2 mb-2">{t.contactFormHeading}</h2>
+        <p className="text-body text-ink-2 mb-6">
           {t.contactFormNote}
         </p>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5 bg-stone-soft p-5 sm:p-8">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5 rounded-[var(--radius-lg)] bg-stone-soft p-5 sm:p-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="flex flex-col gap-1.5">
               <label className="eyebrow">
@@ -373,7 +373,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
               required
               value={inquiryType}
               onChange={(e) => setInquiryType(e.target.value)}
-              className="font-serif text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
+              className="text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
             >
               <option value="">{t.selectInquiryType}</option>
               {inquiryTypes.map((item) => (
@@ -409,7 +409,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                   <select
                     name="book_type"
                     defaultValue=""
-                    className="font-serif text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
+                    className="text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
                   >
                     <option value="">{t.selectBookType}</option>
                     {bookTypeOptions.map((opt) => (
@@ -488,7 +488,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                   <select
                     name="manuscript_status"
                     defaultValue=""
-                    className="font-serif text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
+                    className="text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
                   >
                     <option value="">{t.selectStatus}</option>
                     {manuscriptStatusOptions.map((opt) => (
@@ -503,7 +503,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                   <select
                     name="product_format"
                     defaultValue=""
-                    className="font-serif text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
+                    className="text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
                   >
                     <option value="">{t.selectFormat}</option>
                     {productFormatOptions.map((opt) => (
@@ -521,7 +521,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                   <select
                     name="publishing_package"
                     defaultValue=""
-                    className="font-serif text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
+                    className="text-body text-ink border border-line px-4 py-3 bg-surface focus:outline-none focus:border-brand transition-colors appearance-none"
                   >
                     <option value="">{t.selectPackage}</option>
                     {publishingPackageOptions.map((opt) => (
@@ -635,7 +635,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
           </div>
 
           {status === "error" && (
-            <p className="font-serif text-body text-brand">
+            <p className="text-body text-brand">
               {t.errorMessage}
             </p>
           )}

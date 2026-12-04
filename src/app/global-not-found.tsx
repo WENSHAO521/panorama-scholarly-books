@@ -4,6 +4,7 @@ import "./globals.css";
 import { fontVariables } from "./fonts";
 import SiteChrome from "@/components/SiteChrome";
 import Container from "@/components/Container";
+import { Photo } from "@/components/PageHeader";
 
 export const metadata: Metadata = {
   title: "Page not found | Panorama Scholarly Books",
@@ -21,22 +22,29 @@ export default function GlobalNotFound() {
     <html lang="en" className={fontVariables}>
       <body>
         <SiteChrome>
-          <section className="bg-stone-soft border-b border-line pt-10 pb-12 lg:pt-14 lg:pb-16">
+          <section className="pt-14 pb-10 lg:pt-24 lg:pb-14">
             <Container>
-              <span className="rule-ww mb-5" aria-hidden="true" />
-              <p className="rubric mb-4">404</p>
-              <h1 className="type-h1">Page not found</h1>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-10 items-center">
+                <div className="lg:col-span-7 enter">
+                  <p className="kicker mb-5">404</p>
+                  <h1 className="type-display">Page not found</h1>
+                  <p lang="zh-Hant" className="type-h2 !text-ink-3 mt-3">找不到頁面</p>
+                </div>
+                <div className="lg:col-span-5 enter-2">
+                  <Photo name="old-books" ratio="4 / 3" priority />
+                </div>
+              </div>
             </Container>
           </section>
           <Container>
-            <ul className="grid grid-cols-1 md:grid-cols-3 gap-px bg-line border border-line mt-12 lg:mt-16">
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {lines.map((l) => (
-                <li key={l.lang} lang={l.lang} className="bg-paper p-6 lg:p-8">
-                  <p className="font-serif text-h4 text-ink font-semibold mb-3">{l.heading}</p>
-                  <p className="font-serif text-body text-ink-2 leading-relaxed mb-6">{l.body}</p>
-                  <div className="flex flex-wrap gap-x-6 gap-y-2">
-                    <Link href={`${l.home}books/`} className="link font-sans text-ui">{l.books}</Link>
-                    <Link href={l.home} className="link font-sans text-ui">{l.homeLabel}</Link>
+                <li key={l.lang} lang={l.lang} className="card p-6 lg:p-8 flex flex-col">
+                  <p className="type-h3 mb-3">{l.heading}</p>
+                  <p className="text-ink-2 leading-relaxed mb-6 flex-1">{l.body}</p>
+                  <div className="flex flex-wrap gap-3">
+                    <Link href={`${l.home}books/`} className="btn btn-primary btn-sm">{l.books}</Link>
+                    <Link href={l.home} className="btn btn-secondary btn-sm">{l.homeLabel}</Link>
                   </div>
                 </li>
               ))}

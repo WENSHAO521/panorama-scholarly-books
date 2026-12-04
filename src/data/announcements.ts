@@ -3,6 +3,8 @@ export interface Announcement {
   title: string;
   titleZh?: string;
   titleZhHans?: string;
+  /** ISO date the notice takes effect; orders the News page and feed. */
+  date: string;
   effectiveDate: string;
   effectiveDateZh?: string;
   effectiveDateZhHans?: string;
@@ -24,6 +26,7 @@ export interface Announcement {
 export const announcements: Announcement[] = [
   {
     id: "2026-08-fee-update",
+    date: "2026-08-01",
     title: "Updated Book Publishing Fees",
     titleZh: "圖書出版費用更新",
     titleZhHans: "图书出版费用更新",
@@ -49,4 +52,9 @@ export const announcements: Announcement[] = [
 export function getActiveAnnouncement(): Announcement | undefined {
   const now = Date.now();
   return announcements.find((a) => now < new Date(a.expiresAt).getTime());
+}
+
+/** Every notice, newest first, for the News page and its feed (expired ones stay listed). */
+export function getAllAnnouncements(): Announcement[] {
+  return [...announcements].sort((a, b) => b.date.localeCompare(a.date));
 }

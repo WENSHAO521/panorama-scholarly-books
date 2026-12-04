@@ -2,6 +2,7 @@
 
 import { roleLabel, type AuthorSummary } from "@/data/authors";
 import Container from "@/components/Container";
+import PageHeader, { Photo } from "@/components/PageHeader";
 import Monogram from "@/components/Monogram";
 import { localeHref, type Locale } from "@/lib/locale";
 import { commonLabel } from "@/lib/i18nLabels";
@@ -38,24 +39,12 @@ export default function AuthorsPageClient({ authors, locale }: { authors: Author
 
   return (
     <>
-      <section className="pt-10 pb-2 lg:pt-16 lg:pb-4">
-        <Container>
-          <p className="rubric mb-4">
-            {t.eyebrow}
-          </p>
-          <h1 className="type-h1 mb-4">
-            {t.heading}
-          </h1>
-          <p className="lede max-w-[62ch]">
-            {t.subheading}
-          </p>
-        </Container>
-      </section>
+      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="latrobe-desks" ratio="4 / 3" priority />} />
 
       <Container>
-        <div className="py-12 lg:py-16">
+        <div className="pt-6 pb-8 lg:pt-10">
           {authors.length === 0 ? (
-            <p className="font-serif text-body text-ink-2">
+            <p className="text-body text-ink-2">
               {t.empty}
             </p>
           ) : (
@@ -67,12 +56,12 @@ export default function AuthorsPageClient({ authors, locale }: { authors: Author
                 <a
                   key={author.slug}
                   href={`${localeHref(`/authors/${author.slug}`, locale)}/`}
-                  className="group flex items-center justify-between gap-4 border border-line p-6 hover:border-brand transition-colors"
+                  className="card group flex items-center justify-between gap-4 p-6"
                 >
                   <div className="flex items-center gap-5">
                     <Monogram name={author.localizedNames?.[locale] ?? author.name} />
                     <div>
-                    <p className="font-serif text-lead text-ink font-semibold group-hover:text-brand transition-colors">
+                    <p className="font-serif text-lead text-ink font-medium">
                       {author.localizedNames?.[locale] ?? author.name}
                     </p>
                     <p className="font-sans text-meta text-ink-3 mt-1">
@@ -82,7 +71,7 @@ export default function AuthorsPageClient({ authors, locale }: { authors: Author
                     </p>
                     </div>
                   </div>
-                  <span className="font-sans text-meta text-brand shrink-0">{commonLabel("View", locale)}</span>
+                  <span className="font-sans text-meta text-ink-2 shrink-0 transition-transform group-hover:translate-x-1">{commonLabel("View", locale)} →</span>
                 </a>
               ))}
             </div>

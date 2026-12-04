@@ -25,13 +25,15 @@ export const primaryNav: NavItem[] = [
   {
     href: "/about",
     label: { en: "About", "zh-Hant": "關於我們", "zh-Hans": "关于我们" },
-    match: ["/policies", "/contact"],
+    match: ["/policies", "/contact", "/news", "/faq"],
   },
 ];
 
 export const secondaryNav: NavItem[] = [
   { href: "/publishing-services", label: { en: "Publishing services", "zh-Hant": "出版服務", "zh-Hans": "出版服务" } },
   { href: "/distribution", label: { en: "Distribution", "zh-Hant": "發行資訊", "zh-Hans": "发行信息" } },
+  { href: "/news", label: { en: "News & notices", "zh-Hant": "新聞與公告", "zh-Hans": "新闻与公告" }, hardNav: true },
+  { href: "/faq", label: { en: "Questions & answers", "zh-Hant": "常見問題", "zh-Hans": "常见问题" }, hardNav: true },
   { href: "/policies", label: { en: "Policies", "zh-Hant": "出版政策", "zh-Hans": "出版政策" } },
   { href: "/contact", label: { en: "Contact", "zh-Hant": "聯絡我們", "zh-Hans": "联系我们" } },
 ];

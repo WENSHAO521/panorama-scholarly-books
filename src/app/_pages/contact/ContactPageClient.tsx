@@ -1,6 +1,7 @@
 "use client";
 
 import Container from "@/components/Container";
+import PageHeader, { Photo } from "@/components/PageHeader";
 import ContactForm from "./ContactForm";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import type { Locale } from "@/lib/locale";
@@ -64,24 +65,12 @@ export default function ContactPageClient({ locale }: { locale: Locale }) {
   return (
     <>
       <AnnouncementBanner locale={locale} />
-      <section className="pt-10 pb-2 lg:pt-16 lg:pb-4">
-        <Container>
-          <p className="rubric mb-4">
-            {t.eyebrow}
-          </p>
-          <h1 className="type-h1 mb-4">
-            {t.heading}
-          </h1>
-          <p className="lede max-w-[62ch]">
-            {t.subheading}
-          </p>
-        </Container>
-      </section>
+      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="reading-room-wwu" ratio="4 / 3" priority />} />
 
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 pt-12 pb-12 lg:pt-16 lg:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 pt-6 pb-8 lg:pt-10">
           <aside className="lg:col-span-3 mb-12 lg:mb-0">
-            <dl className="sticky top-28 border-t border-ink pt-5 flex flex-col gap-8">
+            <dl className="sticky top-24 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft flex flex-col gap-8">
               <div>
                 <dt className="eyebrow mb-2">{t.email}</dt>
                 <dd>
@@ -93,11 +82,11 @@ export default function ContactPageClient({ locale }: { locale: Locale }) {
               </div>
               <div className="border-t border-line pt-6">
                 <dt className="eyebrow mb-2">{t.location}</dt>
-                <dd className="font-serif text-body text-ink-2 leading-relaxed">{t.address}</dd>
+                <dd className="text-body text-ink-2 leading-relaxed">{t.address}</dd>
               </div>
               <div className="border-t border-line pt-6">
                 <dt className="eyebrow mb-2">{t.responseTime}</dt>
-                <dd className="font-serif text-body text-ink-2 leading-relaxed">{t.responseTimeText}</dd>
+                <dd className="text-body text-ink-2 leading-relaxed">{t.responseTimeText}</dd>
               </div>
             </dl>
           </aside>

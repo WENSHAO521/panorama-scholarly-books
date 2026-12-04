@@ -105,7 +105,7 @@ export default function SeriesDetailClient({ series: s, locale }: { series: Book
 
       <section className="pt-8 lg:pt-12">
         <Container>
-          <p className="rubric mb-4">{s.status[locale]}</p>
+          <p className="kicker mb-4">{s.status[locale]}</p>
           <h1 className="type-h1 mb-4 max-w-[24em]">{s.title[locale]}</h1>
           {locale !== "en" && <p className="meta" lang="en">{s.title.en}</p>}
         </Container>
@@ -115,7 +115,7 @@ export default function SeriesDetailClient({ series: s, locale }: { series: Book
         <div className="pt-8 pb-12 lg:pt-10 lg:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-14">
           <div className="lg:col-span-8 grid gap-14 content-start min-w-0">
             <section aria-labelledby="h-scope">
-              <h2 id="h-scope" className="type-h3 mb-5 border-t border-ink pt-5">{t.aimsScope}</h2>
+              <h2 id="h-scope" className="type-h2 mb-5">{t.aimsScope}</h2>
               <p className="prose-reading">{s.scope[locale]}</p>
               <dl className="grid gap-5 mt-6">
                 <div>
@@ -133,13 +133,13 @@ export default function SeriesDetailClient({ series: s, locale }: { series: Book
 
             {s.editors && s.editors.length > 0 && (
               <section aria-labelledby="h-editors">
-                <h2 id="h-editors" className="type-h3 mb-5 border-t border-ink pt-5">{t.editors}</h2>
+                <h2 id="h-editors" className="type-h2 mb-5">{t.editors}</h2>
                 <People people={s.editors} locale={locale} />
               </section>
             )}
             {s.board && s.board.length > 0 && (
               <section aria-labelledby="h-board">
-                <h2 id="h-board" className="type-h3 mb-5 border-t border-ink pt-5">{t.board}</h2>
+                <h2 id="h-board" className="type-h2 mb-5">{t.board}</h2>
                 <People people={s.board} locale={locale} />
               </section>
             )}
@@ -151,7 +151,7 @@ export default function SeriesDetailClient({ series: s, locale }: { series: Book
               .filter((sec) => sec.list.length > 0)
               .map((sec) => (
                 <section key={sec.id} aria-labelledby={`h-${sec.id}`}>
-                  <h2 id={`h-${sec.id}`} className="type-h3 mb-8 border-t border-ink pt-5">{sec.title}</h2>
+                  <h2 id={`h-${sec.id}`} className="type-h2 mb-8">{sec.title}</h2>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10">
                     {sec.list.map((b) => (
                       <BookCard key={b.slug} book={b} locale={locale} />
@@ -163,7 +163,7 @@ export default function SeriesDetailClient({ series: s, locale }: { series: Book
           </div>
 
           <aside className="lg:col-span-4 grid gap-10 content-start">
-            <section aria-labelledby="h-propose" className="bg-stone-soft p-6">
+            <section aria-labelledby="h-propose" className="rounded-[var(--radius-lg)] bg-stone-soft p-6">
               <h2 id="h-propose" className="type-h3 mb-3">{t.proposeHeading}</h2>
               <p className="text-ink-2 mb-5">{t.proposeBody}</p>
               <div className="flex flex-col gap-3">

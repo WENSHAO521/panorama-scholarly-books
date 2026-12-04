@@ -420,10 +420,10 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
       <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.lede} />
 
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-6 pt-8 lg:pt-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-6">
           {/* Desktop: search and filters on the left. */}
           <aside className="hidden lg:block lg:col-span-3" aria-label={t.filtersHeading}>
-            <div className="grid gap-6 pb-4">
+            <div className="grid gap-6 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft lg:sticky lg:top-24">
               {searchForm("catalogue-search")}
               <div className="border-t border-line pt-5">
                 <FilterGroups locale={locale} query={query} toggle={toggle} idPrefix="side" />
@@ -451,7 +451,7 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pb-4 border-b border-ink">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pb-4 border-b border-line">
               <p className="font-sans font-medium text-ui text-ink" role="status" aria-live="polite">
                 {ready ? t.results(results.length, catalogueEntries.length) : t.results(catalogueEntries.length, catalogueEntries.length)}
               </p>
@@ -492,9 +492,9 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
                 </button>
               </div>
             ) : view === "list" ? (
-              <ul className="divide-y divide-line">
+              <ul className="grid gap-5 pt-6">
                 {results.map((book) => (
-                  <li key={book.slug} data-result className="py-10 lg:py-12">
+                  <li key={book.slug} data-result className="card p-5 sm:p-7 lg:p-8">
                     <BookEntry book={book} locale={locale} headingLevel={2} moreLabel={t.viewBook} />
                   </li>
                 ))}
@@ -509,7 +509,7 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
               </ul>
             )}
 
-            <aside className="mt-6 border-t border-ink pt-5">
+            <aside className="mt-10 rounded-[var(--radius-lg)] bg-stone-soft p-6 lg:p-8">
               <h2 className="font-sans font-medium text-ui text-ink">{t.growingHeading}</h2>
               <p className="meta mt-2 max-w-[48em]">
                 {t.growing}{" "}

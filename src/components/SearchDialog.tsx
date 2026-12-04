@@ -136,7 +136,7 @@ export default function SearchDialog({
                     <BookCover book={book} />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-serif text-body leading-snug text-ink" lang={bookLangTag(book)}>
+                    <p className="text-body leading-snug text-ink" lang={bookLangTag(book)}>
                       {book.title}
                     </p>
                     <p className="meta mt-0.5">
