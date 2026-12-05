@@ -174,7 +174,7 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 pt-6 pb-8 lg:pt-10">
           <aside className="hidden lg:block lg:col-span-3">
-            <div className="sticky top-24 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft">
+            <div className="sticky top-24 p-5 rounded-panel bg-surface border border-line-soft">
               <p className="eyebrow mb-4">{t.onThisPage}</p>
               <ul className="flex flex-col gap-2">
                 {sections.map((s) => (
@@ -234,7 +234,7 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
 
             <section>
               <h2 id="contact" className={h2}>{t.contactHeading}</h2>
-              <div className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="rounded-panel bg-stone-soft p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <p className="font-sans text-meta text-ink-3 mb-1">{t.booksDepartment}</p>
                   <a href="mailto:books@panorama-sg.com" className="link font-serif text-lead break-all">

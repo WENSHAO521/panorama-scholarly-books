@@ -258,7 +258,7 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-10 items-center">
               <Link
                 href={bookHref}
-                className="group lg:col-span-5 flex items-center justify-center rounded-[var(--radius-xl)] bg-stone px-[18%] py-12 sm:py-16"
+                className="group lg:col-span-5 flex items-center justify-center rounded-panel bg-stone px-[18%] py-12 sm:py-16"
                 tabIndex={-1}
                 aria-hidden="true"
               >
@@ -334,7 +334,7 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
                 <li key={s.id}>
                   <Link
                     href={`${booksHref}?subject=${encodeURIComponent(s.id)}`}
-                    className="inline-flex items-center gap-2.5 min-h-[44px] px-4 rounded-full border border-line bg-surface font-sans text-ui text-ink hover:border-ink transition-colors"
+                    className="inline-flex items-center gap-2.5 min-h-[44px] px-4 rounded-control border border-line bg-surface font-sans text-ui text-ink hover:border-ink transition-colors"
                   >
                     {s.label}
                     <span className="text-meta text-ink-3 tabular-nums">{s.count}</span>
@@ -388,7 +388,7 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
           <SectionHead id="home-process" kicker={u.processKicker} title={u.processTitle} lead={u.processLead} href={`${localeHref("/for-authors", locale)}#review-process`} linkLabel={u.processLink} />
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {stages.map((st, i) => (
-              <li key={st.title.en} className="rounded-[var(--radius-lg)] bg-footer-2 border border-footer-line overflow-hidden flex flex-col">
+              <li key={st.title.en} className="rounded-panel bg-footer-2 border border-footer-line overflow-hidden flex flex-col">
                 <div className="p-6 lg:p-7 flex-1">
                   <span className="step-no">{i + 1}</span>
                   <h3 className="type-h3 mt-5">{st.title[locale]}</h3>
@@ -401,7 +401,7 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
                     ))}
                   </ul>
                 </div>
-                <Photo name={st.photo} ratio="16 / 10" className="!rounded-none" />
+                <Photo name={st.photo} ratio="16 / 10" />
               </li>
             ))}
           </ol>
@@ -425,7 +425,7 @@ export default function HomePageClient({ locale }: { locale: Locale }) {
                     <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
-                <Photo name={c.photo} ratio="4 / 3" className="!rounded-none sm:h-full sm:!aspect-auto max-sm:order-first" />
+                <Photo name={c.photo} ratio="4 / 3" className="sm:h-full sm:!aspect-auto max-sm:order-first" />
               </Link>
             ))}
           </div>

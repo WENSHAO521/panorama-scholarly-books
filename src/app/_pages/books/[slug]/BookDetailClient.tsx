@@ -446,13 +446,13 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                 altPrefix={t.coverOf}
               />
             ) : (
-              <div className="bg-stone rounded-[var(--radius-xl)] px-[14%] py-[14%]">
+              <div className="bg-stone rounded-panel px-[14%] py-[14%]">
                 <BookCover book={book} alt={coverAlt} eager />
               </div>
             )}
           </div>
 
-          <aside className="bo-access min-w-0 self-start rounded-[var(--radius-lg)] bg-surface border border-line-soft p-5 lg:p-6" aria-labelledby="h-access">
+          <aside className="bo-access min-w-0 self-start rounded-panel bg-surface border border-line-soft p-5 lg:p-6" aria-labelledby="h-access">
             <h2 id="h-access" className="font-sans font-medium text-ui text-ink mb-4">{t.editionsAccess}</h2>
 
             {editionLabel && <p className="font-sans text-ui text-ink mb-4">{editionLabel}</p>}
@@ -465,7 +465,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                       <Link
                         href={localeHref(`/books/${nav.setSlug}`, locale)}
                         aria-current={isSet ? "page" : undefined}
-                        className={`inline-flex items-center min-h-[36px] px-3 font-sans text-meta border rounded-full ${isSet ? "border-ink bg-ink text-paper" : "border-line text-ink-2 hover:border-ink hover:text-ink"}`}
+                        className={`inline-flex items-center min-h-[36px] px-3 font-sans text-meta border rounded-control ${isSet ? "border-ink bg-ink text-paper" : "border-line text-ink-2 hover:border-ink hover:text-ink"}`}
                       >
                         {t.completeSet}
                       </Link>
@@ -478,7 +478,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                         <Link
                           href={localeHref(`/books/${v.slug}`, locale)}
                           aria-current={current ? "page" : undefined}
-                          className={`inline-flex items-center min-h-[36px] px-3 font-sans text-meta border rounded-full ${current ? "border-ink bg-ink text-paper" : "border-line text-ink-2 hover:border-ink hover:text-ink"}`}
+                          className={`inline-flex items-center min-h-[36px] px-3 font-sans text-meta border rounded-control ${current ? "border-ink bg-ink text-paper" : "border-line text-ink-2 hover:border-ink hover:text-ink"}`}
                         >
                           {volumeLabel(v)}
                         </Link>
@@ -555,14 +555,14 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 pt-10 lg:pt-16">
           <aside className="lg:col-span-3">
-            <nav aria-label={t.onThisPage} className="lg:sticky lg:top-28 mb-10 lg:mb-0 lg:p-5 lg:rounded-[var(--radius-lg)] lg:bg-surface lg:border lg:border-line-soft">
+            <nav aria-label={t.onThisPage} className="lg:sticky lg:top-28 mb-10 lg:mb-0 lg:p-5 lg:rounded-panel lg:bg-surface lg:border lg:border-line-soft">
               <p className="eyebrow mb-3 lg:mb-4">{t.onThisPage}</p>
               <ul className="flex lg:flex-col gap-x-2 lg:gap-y-2 overflow-x-auto no-scrollbar -mx-1 px-1 pb-2 lg:pb-0 lg:mx-0 lg:px-0">
                 {visibleSections.map((id) => (
                   <li key={id} className="shrink-0">
                     <a
                       href={`#${id}`}
-                      className="block whitespace-nowrap lg:whitespace-normal px-3 py-2 lg:p-0 font-sans text-ui lg:text-body text-ink-2 hover:text-seal transition-colors rounded-full lg:rounded-none bg-stone-soft lg:bg-transparent"
+                      className="block whitespace-nowrap lg:whitespace-normal px-3 py-2 lg:p-0 font-sans text-ui lg:text-body text-ink-2 hover:text-seal transition-colors rounded-control lg:rounded-none bg-stone-soft lg:bg-transparent"
                     >
                       {sectionLabel[id]}
                     </a>

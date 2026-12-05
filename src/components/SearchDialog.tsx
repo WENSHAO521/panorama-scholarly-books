@@ -84,7 +84,7 @@ export default function SearchDialog({
         if (e.target === ref.current) onClose();
       }}
       aria-labelledby={titleId}
-      className="m-0 sm:mx-auto sm:mt-[10vh] w-full max-w-none sm:max-w-[640px] h-[100dvh] max-h-[100dvh] sm:h-fit sm:max-h-[80vh] overflow-hidden bg-surface text-ink sm:rounded-xl sm:border border-line shadow-[var(--shadow-raise)] p-0 backdrop:bg-ink/35 backdrop:backdrop-blur-[2px]"
+      className="m-0 sm:mx-auto sm:mt-[10vh] w-full max-w-none sm:max-w-[640px] h-[100dvh] max-h-[100dvh] sm:h-fit sm:max-h-[80vh] overflow-hidden bg-surface text-ink sm:rounded-panel sm:border border-line shadow-[var(--shadow-raise)] p-0 backdrop:bg-ink/35 backdrop:backdrop-blur-[2px]"
     >
       <div className="flex flex-col h-full sm:h-auto sm:max-h-[80vh]">
         <form
@@ -112,7 +112,7 @@ export default function SearchDialog({
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-sm text-ink-2 hover:bg-stone-soft hover:text-seal"
+            className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-control text-ink-2 hover:bg-stone-soft hover:text-seal"
             aria-label={t.close}
           >
             <X size={18} aria-hidden="true" />
@@ -130,7 +130,7 @@ export default function SearchDialog({
                 <Link
                   href={localeHref(`/books/${book.slug}`, locale)}
                   onClick={onClose}
-                  className="flex gap-4 items-start p-2.5 rounded-md hover:bg-stone-soft focus-visible:bg-stone-soft"
+                  className="flex gap-4 items-start p-2.5 rounded-control hover:bg-stone-soft focus-visible:bg-stone-soft"
                 >
                   <div className="w-11 shrink-0">
                     <BookCover book={book} />

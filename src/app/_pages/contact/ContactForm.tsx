@@ -267,7 +267,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
   if (status === "success") {
     return (
-      <div className="border border-line p-8 md:p-12 rounded-lg">
+      <div className="border border-line p-8 md:p-12 rounded-panel">
         <p className="font-serif text-h4 text-ink font-medium mb-3">{t.successTitle}</p>
         <p className="text-body text-ink-2 mb-6 leading-relaxed">
           {t.successBody}
@@ -311,7 +311,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
           {t.contactFormNote}
         </p>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5 rounded-[var(--radius-lg)] bg-stone-soft p-5 sm:p-8">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5 rounded-panel bg-stone-soft p-5 sm:p-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="flex flex-col gap-1.5">
               <label className="eyebrow">
@@ -575,7 +575,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                     type="file"
                     name="proposal_file"
                     accept=".pdf,.doc,.docx"
-                    className="font-sans text-meta text-ink-2 border border-line rounded-md px-4 py-3 bg-surface file:mr-3 file:border file:border-line file:rounded-md file:bg-stone file:text-ink file:px-3 file:py-1.5 file:font-sans file:text-meta file:cursor-pointer"
+                    className="font-sans text-meta text-ink-2 border border-line rounded-control px-4 py-3 bg-surface file:mr-3 file:border file:border-line file:rounded-control file:bg-stone file:text-ink file:px-3 file:py-1.5 file:font-sans file:text-meta file:cursor-pointer"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -586,7 +586,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                     type="file"
                     name="manuscript_file"
                     accept=".pdf,.doc,.docx"
-                    className="font-sans text-meta text-ink-2 border border-line rounded-md px-4 py-3 bg-surface file:mr-3 file:border file:border-line file:rounded-md file:bg-stone file:text-ink file:px-3 file:py-1.5 file:font-sans file:text-meta file:cursor-pointer"
+                    className="font-sans text-meta text-ink-2 border border-line rounded-control px-4 py-3 bg-surface file:mr-3 file:border file:border-line file:rounded-control file:bg-stone file:text-ink file:px-3 file:py-1.5 file:font-sans file:text-meta file:cursor-pointer"
                   />
                 </div>
               </div>

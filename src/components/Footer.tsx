@@ -213,11 +213,11 @@ export default function Footer() {
             &copy; {year} Panorama Scholarly Group Limited{locale === "en" ? `, ${t.publisher}. ` : `${t.publisher}。`}{t.rights}</p>
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-1">
-            <a href="/feed.xml" type="application/rss+xml" title={t.rss} aria-label={t.rss} className="inline-flex items-center justify-center w-11 h-11 rounded-md transition-transform hover:-translate-y-0.5">
+            <a href="/feed.xml" type="application/rss+xml" title={t.rss} aria-label={t.rss} className="inline-flex items-center justify-center w-11 h-11 rounded-control transition-transform hover:-translate-y-0.5">
               <RssIcon size={20} />
             </a>
             {socialAccounts.map((s) => (
-              <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer me" title={s.label[locale]} aria-label={s.label[locale]} className="inline-flex items-center justify-center w-11 h-11 rounded-md transition-transform hover:-translate-y-0.5">
+              <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer me" title={s.label[locale]} aria-label={s.label[locale]} className="inline-flex items-center justify-center w-11 h-11 rounded-control transition-transform hover:-translate-y-0.5">
                 <SocialIcon id={s.id} size={20} />
               </a>
             ))}

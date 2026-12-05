@@ -46,7 +46,7 @@ export default function PageHeader({
   );
 }
 
-/** A stock photograph in a rounded frame, for page openings and sections. */
+/** A stock photograph in a square frame, for page openings and sections. */
 export function Photo({ name, alt = "", ratio = "4 / 3", className = "", priority = false }: { name: string; alt?: string; ratio?: string; className?: string; priority?: boolean }) {
   return (
     <div className={`photo ${className}`} style={{ aspectRatio: ratio }}>

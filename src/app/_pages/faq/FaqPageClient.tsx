@@ -19,7 +19,7 @@ export default function FaqPageClient({ locale }: { locale: Locale }) {
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-10 pt-6 lg:pt-10">
           <nav aria-label={t.eyebrow} className="hidden lg:block lg:col-span-3">
-            <ul className="sticky top-24 grid gap-1 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft">
+            <ul className="sticky top-24 grid gap-1 p-5 rounded-panel bg-surface border border-line-soft">
               {faq.map((g) => (
                 <li key={g.id}>
                   <a href={`#${g.id}`} className="block py-1.5 font-sans text-ui text-ink-2 hover:text-ink">{g.title[locale]}</a>
@@ -33,7 +33,7 @@ export default function FaqPageClient({ locale }: { locale: Locale }) {
                 <h2 id={g.id} className="type-h2 mb-6 scroll-mt-24">{g.title[locale]}</h2>
                 <div className="grid gap-3">
                   {g.items.map((item) => (
-                    <details key={item.id} id={item.id} className="faq-item group rounded-[var(--radius-lg)] bg-surface border border-line-soft scroll-mt-24">
+                    <details key={item.id} id={item.id} className="faq-item group rounded-panel bg-surface border border-line-soft scroll-mt-24">
                       <summary className="flex items-center justify-between gap-6 cursor-pointer list-none px-5 sm:px-6 py-5 font-serif text-h4 text-ink">
                         {item.q[locale]}
                         <Plus size={18} aria-hidden="true" className="shrink-0 text-ink-3 transition-transform duration-300 group-open:rotate-45" />
@@ -54,7 +54,7 @@ export default function FaqPageClient({ locale }: { locale: Locale }) {
                 </div>
               </section>
             ))}
-            <div className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-panel bg-stone-soft p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <p className="text-ink">{t.more}</p>
               <Link href={localeHref("/contact", locale)} className="btn btn-primary shrink-0">
                 {t.contact}
