@@ -9,6 +9,9 @@ export const works: BookWork[] = [
     subtitle: "少林七十字辈、寺院传承与佛典翻译研究（2016—2026）",
     titleTranslations: { en: "Essays on Chan Buddhism and the Sinicization of Buddhism" },
     abstract: { en: "Essays on Chan Buddhism and the Sinicization of Buddhism is a collection of research articles by the monastic scholar Shi Yanhan on Chan Buddhism and the sinicization of Buddhism, bringing together more than sixteen essays written between 2016 and 2026. The essays address a range of topics within this field, including the Shaolin seventy-character generational lineage and the sinicization of Buddhism, Chongyuan Monastery in Suzhou and the sinicization of Buddhism, and the translation of Buddhist scriptures and its role in sinicization. The collection offers a valuable contribution to contemporary scholarship on Chan Buddhism and the sinicization of Buddhism.", "zh-Hant": "《禪宗與佛教中國化論集》是釋延晗法師關於禪宗與佛教中國化研究文章的結集，收錄了2016年至2026年間與禪宗及佛教中國化相關的文章共計十六餘篇。書中論述涉及禪宗與佛教中國化的諸多方面，包括少林七十字輩與佛教的中國化、蘇州重元寺與佛教中國化、佛教經典翻譯與佛教中國化等內容的探討，對當代禪宗與佛教中國化研究而言有一定的價值。", "zh-Hans": "《禅宗与佛教中国化论集》是释延晗法师关于禅宗与佛教中国化研究文章的结集，收录了2016年至2026年间与禅宗及佛教中国化相关的文章共计十六余篇。书中论述涉及禅宗与佛教中国化的诸多方面，包括少林七十字辈与佛教的中国化、苏州重元寺与佛教中国化、佛教经典翻译与佛教中国化等内容的探讨，对当代禅宗与佛教中国化研究而言有一定的价值。" },
+    // Confirmed by the publisher (2026-12-05): this overview is the book's
+    // formal, complete abstract in all three languages.
+    abstractKind: "scholarly",
     contributors: [{ contributorId: "shi-yanhan", role: "author", order: 1 }],
     subjectIds: ["chan-buddhism", "buddhist-studies", "sinicization-of-buddhism"],
     bookType: "monograph",

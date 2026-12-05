@@ -48,7 +48,8 @@ export function getVolumeNav(slug: string): VolumeNav | undefined {
 
 const LEGACY_LANG: Record<string, string> = { English: "en", "Chinese (Simplified)": "zh-Hans", "Chinese (Traditional)": "zh-Hant" };
 const LEGACY_TYPE: Record<string, string> = {
-  Monograph: "monograph", "Edited Volume": "edited-volume", Textbook: "textbook",
+  Monograph: "monograph", "Essay Collection": "essay-collection", "Edited Volume": "edited-volume", Textbook: "textbook",
+  "Reference Work": "reference-work",
   "Research Report": "research-report", "Conference Proceedings": "conference-proceedings",
 };
 
@@ -68,7 +69,7 @@ export const catalogueVocabulary: Vocabulary = {
     status: ["published", "forthcoming"],
     year: Array.from(new Set(catalogueEntries.map((e) => e.year).filter(Boolean).map(String))),
     lang: Array.from(new Set(catalogueEntries.map((e) => e.language))),
-    type: ["monograph", "edited-volume", "textbook", "research-report", "conference-proceedings"],
+    type: ["monograph", "essay-collection", "edited-volume", "textbook", "reference-work", "research-report", "conference-proceedings"],
     series: series.map((s) => s.id),
     format: ["hardcover", "paperback", "pdf", "epub", "other"],
     access: ["open"],

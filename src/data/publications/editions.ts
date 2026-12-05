@@ -12,6 +12,9 @@ export const editions: BookEdition[] = [
     placeOfPublication: "Hong Kong",
     language: "zh-Hans",
     citationEligible: true,
+    // Publisher's decision (2026-12-05): indexed from this site only; not
+    // submitted to Google Books. Distribution stays not-for-sale (products.ts).
+    indexing: { siteScholarly: true, googleBooks: false },
   },
   {
     id: "china-development-strategy-policy-practice-ed1",

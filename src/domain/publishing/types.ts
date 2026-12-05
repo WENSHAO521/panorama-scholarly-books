@@ -43,10 +43,35 @@ export type ContributorRole = "author" | "editor" | "translator" | "compiler" | 
 /** Book types are stable ids; display labels live in the UI layer. */
 export type BookTypeId =
   | "monograph"
+  | "essay-collection"
   | "edited-volume"
   | "textbook"
+  | "reference-work"
   | "research-report"
   | "conference-proceedings";
+
+/**
+ * Is a text a formal, complete scholarly abstract, or a descriptive blurb?
+ * Only "scholarly" is offered to indexes as an abstract (dcterms.abstract,
+ * Schema.org abstract). Unset means "descriptive": a text is never promoted
+ * to an abstract unless the publisher has confirmed it is one.
+ */
+export type AbstractKind = "scholarly" | "descriptive";
+
+/**
+ * How an edition may be indexed and distributed. Each switch is separate:
+ * none of them depends on Google Books, a DOI or a public PDF. Open access
+ * and commercial sale are not set here; they follow from the products.
+ */
+export interface IndexingPolicy {
+  /** Emit scholarly metadata (Highwire, Dublin Core) on this site's pages.
+      Default true: every public, citable edition inherits it. */
+  siteScholarly?: boolean;
+  /** The publisher distributes this edition through Google Books. Default false. */
+  googleBooks?: boolean;
+  /** Public Google Books page, once it exists (https only). */
+  googleBooksUrl?: string;
+}
 
 export type License = "All Rights Reserved" | "CC BY-NC-ND 4.0" | "Restricted — Not for Sale";
 
@@ -122,6 +147,8 @@ export interface BookWork {
   /** Official translations of the title (shown as auxiliary information). */
   titleTranslations?: LocalizedText;
   abstract: LocalizedText;
+  /** See AbstractKind. Unset = descriptive. */
+  abstractKind?: AbstractKind;
   contributors: ContributorCredit[];
   subjectIds: string[];
   seriesId?: string;
@@ -151,6 +178,8 @@ export interface BookEdition {
   doi?: string;
   /** May this edition be presented to scholarly indexes as citable? */
   citationEligible: boolean;
+  /** Indexing and distribution switches; defaults in IndexingPolicy. */
+  indexing?: IndexingPolicy;
 }
 
 export interface BookVolume {
@@ -171,6 +200,8 @@ export interface BookVolume {
   /** Neutral tone for the typographic fallback cover. */
   coverTone?: "white" | "light" | "medium";
   abstract?: LocalizedText;
+  /** Kind of this volume's own abstract. Unset = descriptive. */
+  abstractKind?: AbstractKind;
   tableOfContents?: TocNode[];
   /** A sample chapter can be requested from the publisher. */
   sampleChapterOnRequest?: boolean;

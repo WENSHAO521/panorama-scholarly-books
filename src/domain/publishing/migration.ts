@@ -28,8 +28,10 @@ import { canPublicDownload } from "./permissions";
 
 const LEGACY_BOOK_TYPE: Record<BookTypeId, BookType> = {
   monograph: "Monograph",
+  "essay-collection": "Essay Collection",
   "edited-volume": "Edited Volume",
   textbook: "Textbook",
+  "reference-work": "Reference Work",
   "research-report": "Research Report",
   "conference-proceedings": "Conference Proceedings",
 };

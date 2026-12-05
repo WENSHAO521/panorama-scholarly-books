@@ -3,8 +3,10 @@ import { toLegacyBooks, toLegacySetBooks } from "@/domain/publishing/migration";
 
 ﻿export type BookType =
   | "Monograph"
+  | "Essay Collection"
   | "Edited Volume"
   | "Textbook"
+  | "Reference Work"
   | "Research Report"
   | "Conference Proceedings"
   | "Open Access";
