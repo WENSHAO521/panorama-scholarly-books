@@ -512,7 +512,7 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
               <p className="text-body text-ink-2 leading-relaxed mb-8">
                 {t.submitIntro}
               </p>
-              <div className="bg-stone p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="rounded-[var(--radius-lg)] bg-stone p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <p className="text-body text-ink-2 mb-1">{t.booksEditorialTeam}</p>
                   <a
