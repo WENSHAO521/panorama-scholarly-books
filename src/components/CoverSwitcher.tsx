@@ -1,21 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import BookCover from "@/components/BookCover";
+import CoverZoom from "@/components/CoverZoom";
 import type { Book } from "@/data/books";
+import type { Locale } from "@/lib/locale";
 
 /**
  * Covers of a multi-volume set: one shown at a time, with a labelled button
  * per volume. Each volume keeps its own cover; nothing is composited.
  */
-export default function CoverSwitcher({ volumes, labels, groupLabel, altPrefix }: { volumes: Book[]; labels: string[]; groupLabel: string; altPrefix: string }) {
+export default function CoverSwitcher({ volumes, labels, groupLabel, altPrefix, locale }: { volumes: Book[]; labels: string[]; groupLabel: string; altPrefix: string; locale: Locale }) {
   const [i, setI] = useState(0);
-  const current = volumes[i];
   return (
     <div>
-      <div className="bg-stone rounded-[var(--radius-xl)] px-[14%] py-[14%]">
-        <BookCover book={current} alt={`${altPrefix}${current.title}`} eager />
-      </div>
+      <CoverZoom books={volumes} index={i} onIndexChange={setI} altPrefix={altPrefix} locale={locale} />
       <div role="group" aria-label={groupLabel} className="flex flex-wrap gap-2 mt-3">
         {volumes.map((v, k) => (
           <button

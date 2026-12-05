@@ -7,6 +7,7 @@ import BookCover from "@/components/BookCover";
 import ShareButton from "@/components/ShareButton";
 import BookCard, { volumeCountLabel } from "@/components/BookCard";
 import CoverSwitcher from "@/components/CoverSwitcher";
+import CoverZoom from "@/components/CoverZoom";
 import TableOfContents from "@/components/TableOfContents";
 import CiteBlock from "@/components/CiteBlock";
 import Monogram from "@/components/Monogram";
@@ -374,7 +375,6 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
   }));
 
   const statusNote = isForthcoming ? t.forthcomingNote : isRestricted ? t.restrictedAccess : isOpenAccess ? t.openAccessNote : t.rightsNote;
-  const coverAlt = `${t.coverOf}${book.title}`;
 
   return (
     <>
@@ -444,11 +444,10 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                 labels={(nav?.volumes ?? []).map(volumeLabel)}
                 groupLabel={t.coverSwitch}
                 altPrefix={t.coverOf}
+                locale={locale}
               />
             ) : (
-              <div className="bg-stone rounded-[var(--radius-xl)] px-[14%] py-[14%]">
-                <BookCover book={book} alt={coverAlt} eager />
-              </div>
+              <CoverZoom books={[book]} altPrefix={t.coverOf} locale={locale} />
             )}
           </div>
 
