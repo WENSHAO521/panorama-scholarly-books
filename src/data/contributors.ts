@@ -32,6 +32,8 @@ export const contributors: Contributor[] = [
   { id: "xu-rongli", slug: "u5f90-u8363-u5229", displayName: "徐荣利", romanizedName: "Rongli Xu", visibility: "public", recordType: "production" },
   { id: "chen-feifei", slug: "u9648-u970f-u970f", displayName: "陈霏霏", romanizedName: "Feifei Chen", visibility: "public", recordType: "production" },
   // Co-author of 近代中國的百年改革史（1912–2022）, credited as 劉樂源 on the
-  // cover. No confirmed romanized name or biography yet.
-  { id: "liu-leyuan", slug: "u5289-u6a02-u6e90", displayName: "劉樂源", localizedNames: { "zh-Hant": "劉樂源", "zh-Hans": "刘乐源" }, visibility: "public", recordType: "production" },
+  // cover. Romanized as Hanyu Pinyin, given name first like the other
+  // contributors (樂 read lè), at the publisher's request (2026-12-05).
+  // No biography yet.
+  { id: "liu-leyuan", slug: "u5289-u6a02-u6e90", displayName: "劉樂源", localizedNames: { "zh-Hant": "劉樂源", "zh-Hans": "刘乐源" }, romanizedName: "Leyuan Liu", visibility: "public", recordType: "production" },
 ];

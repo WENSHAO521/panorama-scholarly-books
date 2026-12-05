@@ -53,6 +53,8 @@ const cases: [string, string[]][] = [
   ["近代中国的百年改革史", [CRM]],
   ["劉樂源", [CRM]],
   ["刘乐源", [CRM]],
+  ["Leyuan Liu", [CRM]],
+  ["Liu Leyuan", [CRM]],
   ["禪宗研究", []],
 ];
 for (const [query, expected] of cases) {
