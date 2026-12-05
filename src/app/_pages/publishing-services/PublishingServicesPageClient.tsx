@@ -1411,7 +1411,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
           </section>
 
           {/* CTA */}
-          <div className="bg-stone p-8 md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="rounded-[var(--radius-lg)] bg-stone p-8 md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <h2 className="type-h2 mb-3">
                 {t.ctaHeading}

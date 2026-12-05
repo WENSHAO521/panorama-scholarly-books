@@ -385,7 +385,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
           </div>
 
           {isPublishingInquiry && (
-            <div className="border border-line bg-paper p-5 md:p-6 flex flex-col gap-5">
+            <div className="rounded-[var(--radius-md)] border border-line bg-paper p-5 md:p-6 flex flex-col gap-5">
               <p className="eyebrow">
                 {t.publishingDetailsHeading}
               </p>
