@@ -343,7 +343,8 @@ for (const book of bookPages) {
       checks++;
       const why = visibleTextProblem(html, abstractText);
       if (why) fail(where, `formal abstract ${why}`);
-      if (tags.get("dcterms.abstract")?.[0] !== abstractText) fail(where, "dcterms.abstract ≠ the abstract shown");
+      // The tag only exists when the edition is indexable (dublinCoreTags).
+      if (record.indexable && tags.get("dcterms.abstract")?.[0] !== abstractText) fail(where, "dcterms.abstract ≠ the abstract shown");
     } else if (tags.has("dcterms.abstract")) fail(where, "dcterms.abstract without a formal abstract");
   }
   rows.push({ slug: book.slug, record, checks, failures: problems.length - before, maxDepth, tagCount });
