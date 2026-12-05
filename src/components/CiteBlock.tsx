@@ -49,7 +49,7 @@ export default function CiteBlock({ formats, locale }: { formats: CitationFormat
   };
 
   return (
-    <div className="border border-line bg-surface rounded-panel overflow-hidden">
+    <div className="border border-line bg-surface rounded-lg overflow-hidden">
       <div role="tablist" aria-label={t.formats} className="flex border-b border-line overflow-x-auto no-scrollbar">
         {formats.map((f, i) => (
           <button

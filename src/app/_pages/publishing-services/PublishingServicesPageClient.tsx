@@ -1000,7 +1000,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
               {t.physicalHeading}
             </h2>
 
-            <div className="border border-line p-6 md:p-8 mb-3 rounded-panel">
+            <div className="border border-line p-6 md:p-8 mb-3 rounded-lg">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="font-serif text-lead text-ink font-medium">{t.physicalPackName}</h3>
                 <span className="type-h3">{t.physicalPackPrice}</span>
@@ -1105,7 +1105,7 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
 
             <h3 className="text-body text-ink font-medium mt-10 mb-3">{t.logisticsHeading}</h3>
             <p className="text-body text-ink-2 mb-4">{t.logisticsIntro}</p>
-            <dl className="border border-line p-5 mb-8 bg-stone-soft rounded-panel grid sm:grid-cols-2 gap-x-8 gap-y-4">
+            <dl className="border border-line p-5 mb-8 bg-stone-soft rounded-[var(--radius-lg)] grid sm:grid-cols-2 gap-x-8 gap-y-4">
               <div>
                 <dt className="eyebrow mb-1">{t.logisticsFormulaLabel}</dt>
                 <dd className="text-body text-ink">{t.logisticsFormula}</dd>

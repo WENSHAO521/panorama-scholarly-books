@@ -167,7 +167,7 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 pt-6 pb-8 lg:pt-10">
           <aside className="lg:col-span-3 mb-12 lg:mb-0">
-            <div className="sticky top-24 p-5 rounded-panel bg-surface border border-line-soft">
+            <div className="sticky top-24 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft">
               <p className="eyebrow mb-4">{t.onThisPage}</p>
               <ul className="flex flex-col gap-2">
                 {sections.map((s) => (
@@ -201,7 +201,7 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
             <section>
               <h2 id="order" className={h2}>{t.directOrderHeading}</h2>
               <p className={`${para} mb-6`}>{t.directOrderBody}</p>
-              <div className="rounded-panel bg-stone-soft p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <p className="font-sans text-meta text-ink-3 mb-1">{t.booksDepartment}</p>
                   <a href="mailto:books@panorama-sg.com?subject=Book Order Inquiry" className="link font-serif text-lead break-all">
@@ -240,7 +240,7 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
               <RuledList items={t.futureItems} />
             </section>
 
-            <section id="notice" className="rounded-panel bg-stone-soft p-6 md:p-8 scroll-mt-6">
+            <section id="notice" className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 scroll-mt-6">
               <h2 className="font-serif text-h4 text-ink font-semibold mb-4">{t.noticeHeading}</h2>
               <p className={`${para} mb-3`}>{t.noticeP1}</p>
               <p className={para}>{t.noticeP2}</p>

@@ -348,7 +348,7 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 pt-6 pb-8 lg:pt-10">
           {/* Sidebar */}
           <aside className="lg:col-span-3 mb-12 lg:mb-0">
-            <div className="sticky top-24 p-5 rounded-panel bg-surface border border-line-soft">
+            <div className="sticky top-24 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft">
               <p className="eyebrow mb-4">
                 {t.onThisPage}
               </p>
@@ -474,7 +474,7 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
                 {processSteps.map((item, i) => (
                   <div key={item.step.en} className="border-b border-line py-5 grid grid-cols-1 sm:grid-cols-4 gap-2 items-start">
                     <div className="sm:col-span-1 flex items-start gap-3">
-                      <span className="inline-flex items-center justify-center w-7 h-7 rounded-control bg-ink text-paper font-sans text-caption font-semibold tabular-nums shrink-0">
+                      <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-ink text-paper font-sans text-caption font-semibold tabular-nums shrink-0">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <p className="text-body text-ink font-medium">

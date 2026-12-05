@@ -374,7 +374,7 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
   );
 
   const viewToggle = (
-    <div role="group" aria-label={t.view} className="inline-flex border border-line rounded-control">
+    <div role="group" aria-label={t.view} className="inline-flex border border-line rounded-sm">
       {(["list", "grid"] as ViewMode[]).map((v) => (
         <button
           key={v}
@@ -423,7 +423,7 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-6">
           {/* Desktop: search and filters on the left. */}
           <aside className="hidden lg:block lg:col-span-3" aria-label={t.filtersHeading}>
-            <div className="grid gap-6 p-5 rounded-panel bg-surface border border-line-soft lg:sticky lg:top-24">
+            <div className="grid gap-6 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft lg:sticky lg:top-24">
               {searchForm("catalogue-search")}
               <div className="border-t border-line pt-5">
                 <FilterGroups locale={locale} query={query} toggle={toggle} idPrefix="side" />
@@ -509,7 +509,7 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
               </ul>
             )}
 
-            <aside className="mt-10 rounded-panel bg-stone-soft p-6 lg:p-8">
+            <aside className="mt-10 rounded-[var(--radius-lg)] bg-stone-soft p-6 lg:p-8">
               <h2 className="font-sans font-medium text-ui text-ink">{t.growingHeading}</h2>
               <p className="meta mt-2">
                 {t.growing}{" "}

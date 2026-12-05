@@ -61,7 +61,7 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
         <div className="pb-4 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-10">
           {/* Index of series, like a press's list of imprints */}
           <nav aria-label={t.heading} className="hidden lg:block lg:col-span-3">
-            <ol className="sticky top-24 grid gap-1 p-5 rounded-panel bg-surface border border-line-soft">
+            <ol className="sticky top-24 grid gap-1 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft">
               {series.map((s, i) => (
                 <li key={s.id}>
                   <a href={`#${s.id}`} className="keep-words grid grid-cols-[2rem_1fr] py-1.5 font-sans text-ui text-ink-2 hover:text-brand transition-colors">
@@ -112,7 +112,7 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
             ))}
 
           {/* Note */}
-          <div className="rounded-panel bg-stone-soft p-6 md:p-8 mt-6">
+          <div className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 mt-6">
             <h2 className="type-h3 mb-3">
               {t.note}
             </h2>

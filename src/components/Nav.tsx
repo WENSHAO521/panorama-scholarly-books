@@ -100,7 +100,7 @@ export default function Nav() {
             the right. Secondary pages live in the footer. */}
         <div className="site-container">
           <div className="flex items-center justify-between gap-3 xl:gap-8 h-16 xl:h-[76px]">
-            <Link href={localeHref("/", locale)} className="flex items-center shrink-0 rounded-control" aria-label="Panorama Scholarly Books — Home">
+            <Link href={localeHref("/", locale)} className="flex items-center shrink-0 rounded-sm" aria-label="Panorama Scholarly Books — Home">
               <span className="xl:hidden"><LogoLockup size="sm" locale={locale} /></span>
               <span className="hidden xl:block"><LogoLockup size="lg" locale={locale} /></span>
             </Link>
@@ -131,7 +131,7 @@ export default function Nav() {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="inline-flex items-center justify-center gap-2 h-11 min-w-11 xl:px-3 rounded-control font-sans text-ui text-ink-2 hover:text-ink hover:bg-stone-soft transition-colors"
+                className="inline-flex items-center justify-center gap-2 h-11 min-w-11 xl:px-3 rounded-md font-sans text-ui text-ink-2 hover:text-ink hover:bg-stone-soft transition-colors"
                 aria-haspopup="dialog"
                 aria-keyshortcuts="/"
               >
@@ -141,7 +141,7 @@ export default function Nav() {
               <div className="hidden xl:block"><LanguageMenu /></div>
               <button
                 type="button"
-                className="xl:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-control text-ink hover:bg-stone"
+                className="xl:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-md text-ink hover:bg-stone"
                 onClick={() => setMenuOpen((v) => !v)}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"

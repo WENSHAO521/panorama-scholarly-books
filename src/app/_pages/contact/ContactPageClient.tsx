@@ -70,7 +70,7 @@ export default function ContactPageClient({ locale }: { locale: Locale }) {
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 pt-6 pb-8 lg:pt-10">
           <aside className="lg:col-span-3 mb-12 lg:mb-0">
-            <dl className="sticky top-24 p-5 rounded-panel bg-surface border border-line-soft flex flex-col gap-8">
+            <dl className="sticky top-24 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft flex flex-col gap-8">
               <div>
                 <dt className="eyebrow mb-2">{t.email}</dt>
                 <dd>

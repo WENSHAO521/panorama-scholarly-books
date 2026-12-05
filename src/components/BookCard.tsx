@@ -35,7 +35,7 @@ function Flags({ book, locale }: { book: Book; locale: Locale }) {
 export default function BookCard({ book, locale }: { book: Book; locale: Locale }) {
   const lang = bookLangTag(book);
   return (
-    <Link href={localeHref(`/books/${book.slug}`, locale)} className="group flex flex-col rounded-control">
+    <Link href={localeHref(`/books/${book.slug}`, locale)} className="group flex flex-col rounded-sm">
       <div className="cover-tile">
         <div className="w-full">
           <BookCover book={book} />
@@ -61,7 +61,7 @@ export default function BookCard({ book, locale }: { book: Book; locale: Locale 
 export function BookRow({ book, locale }: { book: Book; locale: Locale }) {
   const lang = bookLangTag(book);
   return (
-    <Link href={localeHref(`/books/${book.slug}`, locale)} className="group grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)] sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] gap-x-5 sm:gap-x-8 items-start rounded-control">
+    <Link href={localeHref(`/books/${book.slug}`, locale)} className="group grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)] sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] gap-x-5 sm:gap-x-8 items-start rounded-sm">
       <BookCover book={book} />
       <div className="min-w-0">
         <p className="meta">
@@ -99,7 +99,7 @@ export function BookEntry({
   const href = localeHref(`/books/${book.slug}`, locale);
   return (
     <article className="grid grid-cols-[minmax(0,7.5rem)_1fr] sm:grid-cols-[minmax(0,12rem)_1fr] lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-x-6 sm:gap-x-10 lg:gap-x-8 gap-y-5 items-start">
-      <Link href={href} className="lg:col-span-3 lg:row-span-2 block rounded-control" tabIndex={-1} aria-hidden="true">
+      <Link href={href} className="lg:col-span-3 lg:row-span-2 block rounded-sm" tabIndex={-1} aria-hidden="true">
         <BookCover book={book} />
       </Link>
       <div className="lg:col-span-8 lg:col-start-5 min-w-0">

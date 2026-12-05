@@ -144,7 +144,7 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
             ))}
           </ul>
 
-          <div className="rounded-panel bg-stone-soft p-6 md:p-8 mt-12 lg:mt-16 flex flex-col md:flex-row md:items-center justify-between gap-x-10 gap-y-5">
+          <div className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 mt-12 lg:mt-16 flex flex-col md:flex-row md:items-center justify-between gap-x-10 gap-y-5">
             <div className="min-w-0">
               <p className="text-body text-ink-2 leading-relaxed">
                 {t.contactPrefix}{" "}

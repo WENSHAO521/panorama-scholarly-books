@@ -150,7 +150,7 @@ export default function SeriesDetailClient({ series: s, locale }: { series: Book
           </div>
 
           <aside className="lg:col-span-4 grid gap-10 content-start">
-            <section aria-labelledby="h-propose" className="rounded-panel bg-stone-soft p-6">
+            <section aria-labelledby="h-propose" className="rounded-[var(--radius-lg)] bg-stone-soft p-6">
               <h2 id="h-propose" className="type-h3 mb-3">{t.proposeHeading}</h2>
               <p className="text-ink-2 mb-5">{t.proposeBody}</p>
               <div className="flex flex-col gap-3">
