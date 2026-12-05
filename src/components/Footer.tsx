@@ -62,7 +62,7 @@ const copy = {
     guidelines: "Author guidelines",
     write: "Write to the editors",
     statement: "The academic book publishing imprint of Panorama Scholarly Group Limited.",
-    address: "Room 1508, 15/F, Office Tower Two, Grand Plaza, 625 Nathan Road, Mong Kok, Kowloon, Hong Kong",
+    address: ["Room 1508, 15/F, Office Tower Two, Grand Plaza, 625 Nathan Road, Mong Kok, Kowloon, Hong Kong"],
     addressLabel: "Registered address",
     email: "Books editorial office",
     seriesHeading: "Series",
@@ -78,7 +78,7 @@ const copy = {
     guidelines: "作者投稿指南",
     write: "寫信給編輯部",
     statement: "Panorama Scholarly Group Limited 旗下學術圖書出版品牌。",
-    address: "香港九龍旺角彌敦道625號雅蘭中心辦公樓二期15樓1508室",
+    address: ["香港九龍旺角", "彌敦道625號", "雅蘭中心辦公樓二期", "15樓1508室"],
     addressLabel: "註冊地址",
     email: "圖書編輯部",
     seriesHeading: "書系",
@@ -94,7 +94,7 @@ const copy = {
     guidelines: "作者投稿指南",
     write: "写信给编辑部",
     statement: "Panorama Scholarly Group Limited 旗下学术图书出版品牌。",
-    address: "香港九龙旺角弥敦道625号雅兰中心办公楼二期15楼1508室",
+    address: ["香港九龙旺角", "弥敦道625号", "雅兰中心办公楼二期", "15楼1508室"],
     addressLabel: "注册地址",
     email: "图书编辑部",
     seriesHeading: "书系",
@@ -167,11 +167,11 @@ export default function Footer() {
       )}
 
       <div className="site-container pt-14 pb-10 lg:pt-20">
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-[minmax(14rem,1fr)_repeat(5,auto)] gap-x-8 gap-y-12">
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-[14rem_repeat(5,auto)] gap-x-8 gap-y-12">
           <div className="col-span-2 md:col-span-3 xl:col-span-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/books-logo-light-trimmed.svg" alt="Panorama Scholarly Books" width={250} height={300} className="block w-[76px] h-auto -ml-1.5" />
-            <p className="font-sans text-ui text-on-footer-2 leading-relaxed max-w-[30ch] mt-4">{t.statement}</p>
+            <p className="font-sans text-ui text-on-footer-2 leading-relaxed max-w-[30ch] mt-4 keep-words">{t.statement}</p>
             <dl className="mt-7 space-y-4 font-sans text-ui">
               <div>
                 <dt className="text-meta text-on-footer-2">{t.email}</dt>
@@ -181,7 +181,15 @@ export default function Footer() {
               </div>
               <div>
                 <dt className="text-meta text-on-footer-2">{t.addressLabel}</dt>
-                <dd className="mt-1 text-on-footer-2 leading-relaxed max-w-[34ch]">{t.address}</dd>
+                <dd className="mt-1 text-on-footer-2 leading-relaxed max-w-[34ch] keep-words">
+                  {/* Address parts mark where a Chinese address may wrap. */}
+                  {t.address.map((part, i) => (
+                    <span key={part}>
+                      {i > 0 && <wbr />}
+                      {part}
+                    </span>
+                  ))}
+                </dd>
               </div>
             </dl>
           </div>
@@ -209,7 +217,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 pt-6 border-t border-footer-line flex flex-col lg:flex-row lg:items-center justify-between gap-5 font-sans text-caption text-on-footer-2">
-          <p>
+          <p className="keep-words">
             &copy; {year} Panorama Scholarly Group Limited{locale === "en" ? `, ${t.publisher}. ` : `${t.publisher}。`}{t.rights}</p>
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-1">
