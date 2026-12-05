@@ -8,8 +8,10 @@ type BiDict = Record<string, { zhHant: string; zhHans: string }>;
 
 const bookType: BiDict = {
   Monograph: { zhHant: "學術專著", zhHans: "学术专著" },
+  "Essay Collection": { zhHant: "學術文集", zhHans: "学术文集" },
   "Edited Volume": { zhHant: "編著文集", zhHans: "编著文集" },
   Textbook: { zhHant: "學術教材", zhHans: "学术教材" },
+  "Reference Work": { zhHant: "參考書", zhHans: "参考书" },
   "Research Report": { zhHant: "研究報告", zhHans: "研究报告" },
   "Conference Proceedings": { zhHant: "會議論文集", zhHans: "会议论文集" },
   "Open Access": { zhHant: "開放獲取", zhHans: "开放获取" },

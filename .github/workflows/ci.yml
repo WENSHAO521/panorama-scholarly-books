@@ -36,3 +36,5 @@ jobs:
         run: npm run validate:routes
       - name: No fixtures, drafts or unauthorised full text in the export
         run: npm run validate:export
+      - name: Scholarly metadata, crawlability and access policy of every book page
+        run: npm run validate:scholarly

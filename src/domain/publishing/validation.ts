@@ -156,5 +156,44 @@ export function validatePublicationSet(set: PublicationSet, opts: ValidateOption
       err("non-public-in-bundle", ref, `Visibility "${c.visibility}" contributors must not be committed.`);
   }
 
+  // ── Scholarly indexing ────────────────────────────────────────────────
+  const hasText = (t: Record<string, string | undefined> | undefined) => !!t && Object.values(t).some((x) => !!x?.trim());
+  for (const w of set.works) {
+    if (w.abstractKind === "scholarly" && !hasText(w.abstract))
+      err("scholarly-abstract-empty", `work:${w.id}`, "Marked as a scholarly abstract but the abstract is empty.");
+  }
+  for (const v of set.volumes) {
+    if (v.abstractKind === "scholarly" && !hasText(v.abstract))
+      err("scholarly-abstract-empty", `volume:${v.id}`, "Marked as a scholarly abstract but the abstract is empty.");
+  }
+  for (const e of set.editions) {
+    const ref = `edition:${e.id}`;
+    const ix = e.indexing;
+    if (ix?.googleBooksUrl) {
+      let ok = false;
+      try {
+        ok = new URL(ix.googleBooksUrl).protocol === "https:";
+      } catch {
+        ok = false;
+      }
+      if (!ok) err("bad-google-books-url", ref, `Google Books URL "${ix.googleBooksUrl}" is not an https URL.`);
+      if (!ix.googleBooks) err("google-books-url-without-switch", ref, "Google Books URL is set but googleBooks is not true.");
+    }
+    const work = works.get(e.workId);
+    if (!work || e.publicationStatus !== "published" || !e.citationEligible || ix?.siteScholarly === false) continue;
+    // A published, citable edition that will be indexed needs what Google
+    // Scholar requires at minimum: a creator and a publication date.
+    if (!work.contributors.some((c) => c.role === "author" || c.role === "editor"))
+      err("indexed-without-creator", ref, "Published and indexed, but the work credits no author or editor.");
+    if (!e.publicationYear && !e.publicationDate)
+      err("indexed-without-date", ref, "Published and indexed, but no publication year or date is recorded.");
+    if (e.publicationDate && !/^\d{4}(-\d{2}(-\d{2})?)?$/.test(e.publicationDate))
+      err("bad-publication-date", ref, `publicationDate "${e.publicationDate}" is not YYYY, YYYY-MM or YYYY-MM-DD.`);
+    const vols = getVolumes(set, e.id);
+    const kinds = [work.abstractKind, ...vols.map((v) => (v.abstract ? v.abstractKind : work.abstractKind))];
+    if (!kinds.includes("scholarly"))
+      warn("indexed-without-abstract", ref, "Indexed with bibliographic data only: no text is marked as a formal scholarly abstract.");
+  }
+
   return out;
 }

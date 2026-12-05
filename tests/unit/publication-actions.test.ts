@@ -145,7 +145,8 @@ test("download URLs must be a /downloads/ file or https", () => {
 test("published title emits Highwire tags with its real ISBN and no PDF URL", () => {
   const other = bookMetadata(getBookBySlug("chan-buddhism-sinicization-collected-essays-cn")!, "en").other as Record<string, unknown>;
   assert.equal(other.citation_publication_date, "2026");
-  assert.equal(other.citation_isbn, "978-988-72442-0-2");
+  // Both ISBNs actually assigned (paperback first, then PDF).
+  assert.deepEqual(other.citation_isbn, ["978-988-72442-0-2", "978-988-72442-1-9"]);
   assert.equal(other.citation_language, "zh");
   assert.equal(other.citation_pdf_url, undefined);
 });

@@ -152,8 +152,10 @@ const valueLabels: Partial<Record<FilterKey, Record<string, L>>> = {
 
 const LEGACY_TYPE_KEY: Record<string, string> = {
   monograph: "Monograph",
+  "essay-collection": "Essay Collection",
   "edited-volume": "Edited Volume",
   textbook: "Textbook",
+  "reference-work": "Reference Work",
   "research-report": "Research Report",
   "conference-proceedings": "Conference Proceedings",
 };
