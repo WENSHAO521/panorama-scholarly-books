@@ -430,6 +430,14 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                 </span>
               ))}
             </p>
+            {book.otherCredits?.map(({ name, role }) => (
+              <p key={name} className="font-sans text-ui text-ink-2 mt-1.5">
+                <span className="text-ink-3">{role}</span>{" "}
+                <a href={`${localeHref(`/authors/${authorSlugForName(name)}`, locale)}/`} className="link font-medium">
+                  <span lang={lang}>{name}</span>
+                </a>
+              </p>
+            ))}
 
             <p className="meta mt-2">
               <span className="sr-only">{metadataFieldLabel("Subject Area", locale)}{locale === "en" ? ": " : "："}</span>
@@ -640,6 +648,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                       <div>
                         <p className="type-h3" lang={lang}>
                           {bio.name}
+                          {bio.role && <span className="font-normal text-ink-3"> · {bio.role}</span>}
                           {locale === "en" && nameRomanizations[bio.name] && (
                             <span className="font-normal text-ink-3"> ({nameRomanizations[bio.name]})</span>
                           )}

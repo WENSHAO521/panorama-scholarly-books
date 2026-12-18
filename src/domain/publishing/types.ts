@@ -83,6 +83,9 @@ export interface ContributorCredit {
   /** The name exactly as printed on this publication, when it differs from
       the contributor's displayName (e.g. a romanized name on an English title). */
   creditedAs?: string;
+  /** What this person did on this title, when the generic role label is
+      not the printed wording (e.g. 整理、導讀). Per language. */
+  roleNote?: LocalizedText;
 }
 
 export interface Contributor {

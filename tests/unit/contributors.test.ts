@@ -77,3 +77,12 @@ test("a Chinese-only biography is shown, not dropped", () => {
   assert.match(a.bio ?? "", /^王亞南（1901—1969）/);
   assert.equal(a.bioZh, a.bio);
 });
+
+test("an editor of an authored book is credited after the author, with their role and biography", async () => {
+  const { bookCredit, getBookBySlug } = await import("@/data/books");
+  const b = getBookBySlug("study-of-chinese-bureaucratic-politics")!;
+  assert.equal(bookCredit(b), "王亞南 著；宋成文 整理、導讀");
+  assert.deepEqual(b.authorBio.map((x) => [x.name, x.role]), [["王亞南", undefined], ["宋成文", "整理、導讀"]]);
+  // Titles with only authors or only editors keep their plain credit line.
+  assert.equal(bookCredit(getBookBySlug("weight-of-institutions")!), "Chengwen Song");
+});
