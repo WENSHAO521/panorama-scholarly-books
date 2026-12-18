@@ -152,6 +152,10 @@ export interface BookWork {
   abstract: LocalizedText;
   /** See AbstractKind. Unset = descriptive. */
   abstractKind?: AbstractKind;
+  /** The copyright statement printed in the book, when it differs from the
+      generic notice (e.g. a public-domain text with new editorial content).
+      Paragraphs are separated by a blank line. */
+  rightsStatement?: LocalizedText;
   contributors: ContributorCredit[];
   subjectIds: string[];
   seriesId?: string;
@@ -206,6 +210,9 @@ export interface BookVolume {
   /** Kind of this volume's own abstract. Unset = descriptive. */
   abstractKind?: AbstractKind;
   tableOfContents?: TocNode[];
+  /** Extra publication details as printed in the book (trim size, word
+      count, source text, classification…). Shown in the details list. */
+  specs?: { label: LocalizedText; value: LocalizedText }[];
   /** A sample chapter can be requested from the publisher. */
   sampleChapterOnRequest?: boolean;
 }

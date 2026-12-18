@@ -215,5 +215,18 @@ export const volumes: BookVolume[] = [
     coverSize: [2400, 3389],
     coverTone: "light",
     tableOfContents: bureaucracyToc,
+    // Printed on the copyright page of the book.
+    specs: [
+      { label: { "zh-Hant": "叢書編號" }, value: { "zh-Hant": "全景學術經典文庫；001" } },
+      { label: { "zh-Hant": "出版類型" }, value: { "zh-Hant": "校勘整理本" } },
+      { label: { "zh-Hant": "原著初版" }, value: { "zh-Hant": "上海：時代文化出版社，1948年10月" } },
+      { label: { "zh-Hant": "底本與參校本" }, value: { "zh-Hant": "底本：時代文化出版社1948年10月初版（國家圖書館藏本）；參校本：1949年1月時代文化出版社再版" } },
+      { label: { "zh-Hant": "責任編輯" }, value: { "zh-Hant": "楊一鳴" } },
+      { label: { "zh-Hant": "版次／印次" }, value: { "zh-Hant": "2027年1月第1版第1次印刷" } },
+      { label: { "zh-Hant": "開本" }, value: { "zh-Hant": "170 mm × 240 mm（1/16），平裝帶勒口" } },
+      { label: { "zh-Hant": "字數" }, value: { "zh-Hant": "130千字" } },
+      { label: { "zh-Hant": "中圖分類號" }, value: { "zh-Hant": "D691.2" } },
+      { label: { "zh-Hant": "主題詞" }, value: { "zh-Hant": "官僚政治—研究—中國；政治制度—歷史—中國" } },
+    ],
   },
 ];
