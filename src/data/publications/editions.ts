@@ -50,6 +50,8 @@ export const editions: BookEdition[] = [
   {
     id: "study-of-chinese-bureaucratic-politics-ed1",
     workId: "study-of-chinese-bureaucratic-politics",
+    editionNumber: 1,
+    editionLabel: { "zh-Hant": "第1版", "zh-Hans": "第1版", en: "First edition" },
     // Announced for January 2027.
     expectedPublicationYear: 2027,
     expectedPublicationDate: "2027-01",
