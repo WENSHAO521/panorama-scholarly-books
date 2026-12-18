@@ -13,6 +13,7 @@
 /book-series/
 /book-series/panorama-conference-proceedings/
 /book-series/panorama-research-reports/
+/book-series/panorama-scholarly-classics/
 /book-series/panorama-studies-ai-future-society/
 /book-series/panorama-studies-arts-humanities/
 /book-series/panorama-studies-education/
@@ -54,6 +55,7 @@
 /zh-hans/book-series/
 /zh-hans/book-series/panorama-conference-proceedings/
 /zh-hans/book-series/panorama-research-reports/
+/zh-hans/book-series/panorama-scholarly-classics/
 /zh-hans/book-series/panorama-studies-ai-future-society/
 /zh-hans/book-series/panorama-studies-arts-humanities/
 /zh-hans/book-series/panorama-studies-education/
@@ -95,6 +97,7 @@
 /zh-hant/book-series/
 /zh-hant/book-series/panorama-conference-proceedings/
 /zh-hant/book-series/panorama-research-reports/
+/zh-hant/book-series/panorama-scholarly-classics/
 /zh-hant/book-series/panorama-studies-ai-future-society/
 /zh-hant/book-series/panorama-studies-arts-humanities/
 /zh-hant/book-series/panorama-studies-education/

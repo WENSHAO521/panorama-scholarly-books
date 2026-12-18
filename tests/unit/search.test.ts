@@ -188,7 +188,7 @@ test("facets list only dimensions that can narrow the result", () => {
   assert.ok(facets.status, "published vs forthcoming");
   assert.ok(facets.lang, "en vs zh-Hans");
   assert.equal(facets.access, undefined, "no open-access titles");
-  assert.equal(facets.series, undefined, "no titles in a series yet");
+  assert.deepEqual(facets.series?.map((f) => f.value), ["panorama-scholarly-classics"], "only the series that has a title");
 });
 
 test("filters never expose non-public records", () => {

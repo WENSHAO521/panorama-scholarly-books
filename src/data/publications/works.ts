@@ -82,6 +82,7 @@ export const works: BookWork[] = [
     // a confirmed scholarly abstract). No English title has been supplied.
     id: "study-of-chinese-bureaucratic-politics",
     slug: "study-of-chinese-bureaucratic-politics",
+    seriesId: "panorama-scholarly-classics",
     title: "中國官僚政治研究",
     subtitle: "中國官僚政治之經濟的歷史的解析",
     abstract: { "zh-Hant": "《中國官僚政治研究》是著名經濟學家王亞南的代表性學術著作，初版於1948年。全書凡十七篇，立足於歷史唯物主義與政治經濟學的分析視角，系統剖析中國官僚政治的歷史淵源、制度特徵與社會經濟基礎，深入探討地主經濟、儒家意識形態、兩稅制、科舉制與士宦階層同官僚統治之間的內在結構關聯，並分析近代中國新舊官僚政治的嬗變及其與官僚資本的共生關係。作為中國官僚政治研究的開創性著作，本書對理解中國傳統政治制度、國家權力與社會經濟結構具有重要的學術價值。\n\n本校勘整理本以1948年初版為底本，參校1949年再版，遵循忠實原著、審慎校勘的原則，保留原著思想、歷史語境及繁體直排形式。全書增設學術導讀、整理凡例、學術註釋、版本沿革、校勘記及人物與術語索引，並從現代公共行政學、組織理論與制度分析的視角探討原著的學術貢獻、歷史局限及當代意義，為政治學、公共管理學、歷史學及政治經濟學研究提供重要的文獻參照。" },

@@ -119,6 +119,21 @@ export const series: BookSeries[] = [
     types: ["Research Reports"],
     status: { en: "Open for submissions", "zh-Hant": "徵稿中", "zh-Hans": "征稿中" },
   },
+  {
+    // Added 2026-12-18 with its first title, 中國官僚政治研究 (volume 001).
+    // The scope sentence describes that edition type (collated, annotated
+    // editions of classic works); the English title is a rendering of the
+    // Chinese name and awaits the publisher's confirmation.
+    id: "panorama-scholarly-classics",
+    title: { en: "Panorama Library of Scholarly Classics", "zh-Hant": "全景學術經典文庫", "zh-Hans": "全景学术经典文库" },
+    scope: {
+      en: "Collated and annotated editions of classic scholarly works, each with a scholarly introduction, editorial notes and indexes.",
+      "zh-Hant": "出版學術經典的校勘整理本，每種附學術導讀、整理說明、註釋與索引。",
+      "zh-Hans": "出版学术经典的校勘整理本，每种附学术导读、整理说明、注释与索引。",
+    },
+    types: ["Monographs"],
+    status: { en: "Now publishing", "zh-Hant": "出版中", "zh-Hans": "出版中" },
+  },
 ];
 
 export function getSeries(id: string): BookSeries | undefined {
