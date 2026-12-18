@@ -123,6 +123,35 @@ const chanEssaysToc: TocNode[] = [
   },
 ];
 
+const bureaucracyToc: TocNode[] = [
+  { id: "scbp-toc-01", type: "front-matter", title: "出版說明" },
+  { id: "scbp-toc-02", type: "front-matter", title: "整理凡例" },
+  { id: "scbp-toc-03", type: "introduction", title: "學術導讀　中國官僚政治的制度邏輯與歷史再生產——《中國官僚政治研究》的當代學術解讀" },
+  { id: "scbp-toc-04", type: "preface", title: "序言" },
+  { id: "scbp-toc-05", type: "chapter", title: "第一篇　論所謂官僚政治" },
+  { id: "scbp-toc-06", type: "chapter", title: "第二篇　官僚政治在世界各國" },
+  { id: "scbp-toc-07", type: "chapter", title: "第三篇　中國官僚政治的諸特殊表象" },
+  { id: "scbp-toc-08", type: "chapter", title: "第四篇　中國官僚政治的社會經濟基礎" },
+  { id: "scbp-toc-09", type: "chapter", title: "第五篇　官僚．官僚階層內部利害關係及一般官制的精神" },
+  { id: "scbp-toc-10", type: "chapter", title: "第六篇　官僚政治與儒家思想" },
+  { id: "scbp-toc-11", type: "chapter", title: "第七篇　官僚貴族化與門閥" },
+  { id: "scbp-toc-12", type: "chapter", title: "第八篇　支持官僚政治高度發展的第一大槓桿——兩稅制" },
+  { id: "scbp-toc-13", type: "chapter", title: "第九篇　支持官僚政治高度發展的第二大槓桿——科舉制" },
+  { id: "scbp-toc-14", type: "chapter", title: "第十篇　士宦的政治生活與經濟生活" },
+  { id: "scbp-toc-15", type: "chapter", title: "第十一篇　農民在官僚政治下的社會經濟生活" },
+  { id: "scbp-toc-16", type: "chapter", title: "第十二篇　官僚政治對於中國社會長期停滯的影響" },
+  { id: "scbp-toc-17", type: "chapter", title: "第十三篇　中國官僚政治在現代的轉形" },
+  { id: "scbp-toc-18", type: "chapter", title: "第十四篇　傳統的舊官僚政治之覆敗" },
+  { id: "scbp-toc-19", type: "chapter", title: "第十五篇　新舊官僚政治的推移與轉化" },
+  { id: "scbp-toc-20", type: "chapter", title: "第十六篇　新官僚政治的成長" },
+  { id: "scbp-toc-21", type: "chapter", title: "第十七篇　中國官僚政治的前途" },
+  { id: "scbp-toc-22", type: "appendix", title: "附錄一　原著版本沿革" },
+  { id: "scbp-toc-23", type: "appendix", title: "附錄二　校勘記" },
+  { id: "scbp-toc-24", type: "appendix", title: "附錄三　學術導讀參考文獻" },
+  { id: "scbp-toc-25", type: "index", title: "主要術語索引" },
+  { id: "scbp-toc-26", type: "index", title: "主要人物索引" },
+];
+
 export const volumes: BookVolume[] = [
   {
     id: "chan-buddhism-sinicization-essays-ed1-v",
@@ -176,5 +205,15 @@ export const volumes: BookVolume[] = [
     coverImage: "https://image.panorama-sg.com/image/CHRMC_1912-2022.jpg",
     coverSize: [2400, 3386],
     coverTone: "light",
+  },
+  {
+    id: "study-of-chinese-bureaucratic-politics-ed1-v",
+    editionId: "study-of-chinese-bureaucratic-politics-ed1",
+    slug: "study-of-chinese-bureaucratic-politics",
+    pages: 232,
+    coverImage: "https://image.panorama-sg.com/image/rcbp-tc.jpg",
+    coverSize: [2400, 3389],
+    coverTone: "light",
+    tableOfContents: bureaucracyToc,
   },
 ];

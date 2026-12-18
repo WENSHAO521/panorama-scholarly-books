@@ -12,4 +12,7 @@ export const subjects: Subject[] = [
   { id: "higher-education", label: { en: "Higher Education" } },
   { id: "organizational-communication", label: { en: "Organizational Communication" } },
   { id: "public-administration", label: { en: "Public Administration" } },
+  { id: "political-science", label: { en: "Political Science" } },
+  { id: "political-economy", label: { en: "Political Economy" } },
+  { id: "chinese-institutional-history", label: { en: "Chinese Institutional History" } },
 ];

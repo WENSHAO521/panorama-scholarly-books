@@ -24,6 +24,8 @@ export const contributors: Contributor[] = [
     slug: "u5b8b-u6210-u6587",
     displayName: "宋成文",
     romanizedName: "Chengwen Song",
+    // Biography as printed on the back flap of 中國官僚政治研究 (zh-Hant only).
+    biography: { "zh-Hant": "宋成文（1996—），黑龍江方正人，公共管理學博士。主要從事公共管理、國家治理、公共政策與制度分析研究，涵蓋組織行為、制度變遷、行政體制改革與公共部門管理，並關注中國政治行政思想與制度演變的歷史脈絡。在本書中負責文獻整理、版本校勘及學術導讀。" },
     visibility: "public",
     recordType: "production",
   },
@@ -36,4 +38,14 @@ export const contributors: Contributor[] = [
   // contributors (樂 read lè), at the publisher's request (2026-12-05).
   // No biography yet.
   { id: "liu-leyuan", slug: "u5289-u6a02-u6e90", displayName: "劉樂源", localizedNames: { "zh-Hant": "劉樂源", "zh-Hans": "刘乐源" }, romanizedName: "Leyuan Liu", visibility: "public", recordType: "production" },
+  {
+    // Author of 中國官僚政治研究 (1948); biography as printed on the back flap.
+    id: "wang-yanan",
+    slug: "u738b-u4e9e-u5357",
+    displayName: "王亞南",
+    localizedNames: { "zh-Hant": "王亞南", "zh-Hans": "王亚南" },
+    biography: { "zh-Hant": "王亞南（1901—1969），湖北黃岡人，著名馬克思主義經濟學家、教育家。曾任廈門大學校長、中國科學院哲學社會科學部委員，與郭大力合作完成《資本論》全三卷的首次中文翻譯。長期從事政治經濟學、中國經濟史及社會制度研究，代表著作有《中國經濟原論》《中國官僚政治研究》《中國地主經濟封建制度論綱》等，為中國馬克思主義政治經濟學研究的重要奠基者之一。" },
+    visibility: "public",
+    recordType: "production",
+  },
 ];

@@ -142,6 +142,43 @@
     ]
   },
   {
+    "slug": "study-of-chinese-bureaucratic-politics",
+    "title": "中國官僚政治研究",
+    "subtitle": "中國官僚政治之經濟的歷史的解析",
+    "titleTranslation": null,
+    "authors": [
+      "王亞南"
+    ],
+    "editors": [
+      "宋成文"
+    ],
+    "publisher": "Panorama Scholarly Group Limited",
+    "placeOfPublication": "Hong Kong",
+    "publicationYear": 2027,
+    "isbn": "978-988-72442-9-5",
+    "eisbn": null,
+    "doi": null,
+    "language": "Chinese (Traditional)",
+    "pages": 232,
+    "format": [
+      "Paperback"
+    ],
+    "bookType": "Monograph",
+    "status": "Forthcoming",
+    "license": "All Rights Reserved",
+    "coverImage": "https://image.panorama-sg.com/image/rcbp-tc.jpg",
+    "coverSize": [
+      2400,
+      3389
+    ],
+    "subjectArea": [
+      "Political Science",
+      "Public Administration",
+      "Political Economy",
+      "Chinese Institutional History"
+    ]
+  },
+  {
     "slug": "weight-of-institutions",
     "title": "The Weight of Institutions",
     "subtitle": "Formalism, Organizational Communication, and Work Attitudes in Chinese Universities",
