@@ -81,7 +81,7 @@ export const works: BookWork[] = [
     // jacket. The abstract is the jacket's 內容提要 (a descriptive blurb, not
     // a confirmed scholarly abstract). No English title has been supplied.
     id: "study-of-chinese-bureaucratic-politics",
-    slug: "study-of-chinese-bureaucratic-politics",
+    slug: "chinese-bureaucratic-politics-study-tc",
     seriesId: "panorama-scholarly-classics",
     // Jacket copy (front flap): 研究價值 and 讀者對象.
     researchValue: [

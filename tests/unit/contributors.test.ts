@@ -16,7 +16,7 @@ const SONG = "u5b8b-u6210-u6587";
 test("宋成文 and Chengwen Song are one person with both works", () => {
   const a = getAuthorBySlug(SONG)!;
   assert.equal(a.id, "song-chengwen");
-  assert.deepEqual(a.books.map((b) => b.slug).sort(), ["century-of-reform-modern-china-1912-2022", "china-development-strategy-policy-practice-cn", "study-of-chinese-bureaucratic-politics", "weight-of-institutions"]);
+  assert.deepEqual(a.books.map((b) => b.slug).sort(), ["century-of-reform-modern-china-1912-2022", "china-development-strategy-policy-practice-cn", "chinese-bureaucratic-politics-study-tc", "weight-of-institutions"]);
   assert.deepEqual(a.roles, ["author", "editor"]);
   assert.equal(getAllAuthors().filter((x) => x.romanizedName === "Chengwen Song").length, 1);
 });
@@ -80,7 +80,7 @@ test("a Chinese-only biography is shown, not dropped", () => {
 
 test("an editor of an authored book is credited after the author, with their role and biography", async () => {
   const { bookCredit, getBookBySlug } = await import("@/data/books");
-  const b = getBookBySlug("study-of-chinese-bureaucratic-politics")!;
+  const b = getBookBySlug("chinese-bureaucratic-politics-study-tc")!;
   assert.equal(bookCredit(b), "王亞南 著；宋成文 整理、導讀");
   assert.deepEqual(b.authorBio.map((x) => [x.name, x.role]), [["王亞南", undefined], ["宋成文", "整理、導讀"]]);
   // Titles with only authors or only editors keep their plain credit line.
@@ -91,7 +91,7 @@ test("RIS export and JSON-LD credit the editor of an authored book", async () =>
   const { risCitation } = await import("@/lib/citation");
   const { getBookBySlug } = await import("@/data/books");
   const { bookJsonLd } = await import("@/lib/bookMetadata");
-  const b = getBookBySlug("study-of-chinese-bureaucratic-politics")!;
+  const b = getBookBySlug("chinese-bureaucratic-politics-study-tc")!;
   const ris = risCitation(b);
   assert.match(ris, /^TY {2}- BOOK\nAU {2}- 王亞南\nA2 {2}- 宋成文\nTI {2}- 中國官僚政治研究/);
   assert.match(ris, /\nSN {2}- 978-988-72442-9-5\n/);
