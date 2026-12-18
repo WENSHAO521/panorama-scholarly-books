@@ -67,4 +67,16 @@ export const products: BookProduct[] = [
     accessModel: "inquiry-only",
     license: "All Rights Reserved",
   },
+  {
+    id: "study-of-chinese-bureaucratic-politics-ed1-pb",
+    editionId: "study-of-chinese-bureaucratic-politics-ed1",
+    volumeId: "study-of-chinese-bureaucratic-politics-ed1-v",
+    scope: "single-volume",
+    format: "paperback",
+    isbn: "978-988-72442-9-5",
+    availability: "not-released",
+    accessModel: "inquiry-only",
+    license: "All Rights Reserved",
+    price: { amount: 118, currency: "HKD" },
+  },
 ];

@@ -16,6 +16,7 @@ const V1 = "china-development-strategy-policy-practice-vol1-cn";
 const V2 = "china-development-strategy-policy-practice-vol2-cn";
 const SET = "china-development-strategy-policy-practice-cn";
 const WOI = "weight-of-institutions";
+const SCBP = "study-of-chinese-bureaucratic-politics";
 const CRM = "century-of-reform-modern-china-1912-2022";
 const q = (text: string, over: Partial<CatalogueQuery> = {}): CatalogueQuery => ({ q: text, filters: emptyFilters(), ...over });
 
@@ -38,9 +39,9 @@ const cases: [string, string[]][] = [
   ["禪宗", [CHAN]],
   ["中国发展战略", [V1, V2]],
   ["中國發展戰略", [V1, V2]],
-  ["宋成文", [V1, V2, WOI, CRM]],
-  ["Chengwen Song", [V1, V2, WOI, CRM]],
-  ["Song Chengwen", [V1, V2, WOI, CRM]],
+  ["宋成文", [V1, V2, WOI, CRM, SCBP]],
+  ["Chengwen Song", [V1, V2, WOI, CRM, SCBP]],
+  ["Song Chengwen", [V1, V2, WOI, CRM, SCBP]],
   ["The Weight of Institutions", [WOI]],
   ["978-988-72442-0-2", [CHAN]],
   ["9789887244202", [CHAN]],
@@ -51,6 +52,9 @@ const cases: [string, string[]][] = [
   ["Shi Yanhan", [CHAN]],
   ["近代中國的百年改革史", [CRM]],
   ["近代中国的百年改革史", [CRM]],
+  ["中國官僚政治研究", [SCBP]],
+  ["中国官僚政治研究", [SCBP]],
+  ["王亞南", [SCBP]],
   ["劉樂源", [CRM]],
   ["刘乐源", [CRM]],
   ["Leyuan Liu", [CRM]],
@@ -66,7 +70,7 @@ for (const [query, expected] of cases) {
 test("exact title outranks partial; exact contributor outranks abstract mention", () => {
   assert.equal(searchCatalogue("The Weight of Institutions")[0], WOI);
   // 宋成文 is an editor of both volumes and an author of WOI and CRM; all exact.
-  assert.equal(searchCatalogue("宋成文").length, 4);
+  assert.equal(searchCatalogue("宋成文").length, 5);
 });
 
 test("empty and special-character queries do not throw and return nothing", () => {
@@ -138,7 +142,7 @@ test("equal years fall back to a stable title order", () => {
 
 test("the official catalogue sorts by the chosen key with a query (search no longer bypasses sorting)", () => {
   const res = runQuery(catalogueEntries, searchDocuments, q("宋成文", { sort: "title" }), "zh-Hans").map((e) => e.slug);
-  assert.deepEqual(res, [WOI, SET, CRM].sort((x, y) => catalogueEntries.find((e) => e.slug === x)!.title.localeCompare(catalogueEntries.find((e) => e.slug === y)!.title, "zh-Hans")));
+  assert.deepEqual(res, [WOI, SET, CRM, SCBP].sort((x, y) => catalogueEntries.find((e) => e.slug === x)!.title.localeCompare(catalogueEntries.find((e) => e.slug === y)!.title, "zh-Hans")));
 });
 
 // ─── P1-07: a multi-volume work is one catalogue entry ─────────────────────
@@ -184,7 +188,7 @@ test("facets list only dimensions that can narrow the result", () => {
   assert.ok(facets.status, "published vs forthcoming");
   assert.ok(facets.lang, "en vs zh-Hans");
   assert.equal(facets.access, undefined, "no open-access titles");
-  assert.equal(facets.series, undefined, "no titles in a series yet");
+  assert.deepEqual(facets.series?.map((f) => f.value), ["panorama-scholarly-classics"], "only the series that has a title");
 });
 
 test("filters never expose non-public records", () => {

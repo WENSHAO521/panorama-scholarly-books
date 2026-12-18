@@ -19,7 +19,7 @@ import { authorSlugForName } from "@/data/authors";
 import { pickLocale, localeHref, type Locale } from "@/lib/locale";
 import { availabilityName, formatName } from "@/lib/publicationLabels";
 import { bookTypeLabel, statusLabel, metadataFieldLabel, commonLabel, licenseLabel, subjectLabel } from "@/lib/i18nLabels";
-import { apaCitation, bibtexCitation, psgCitation } from "@/lib/citation";
+import { apaCitation, bibtexCitation, psgCitation, risCitation } from "@/lib/citation";
 import { getBookPageModel, getVolumeNav } from "@/lib/catalogue";
 import type { ActionKind, PublicationAction } from "@/domain/publishing/availability";
 
@@ -321,7 +321,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
   // as a section adds nothing.
   const longAbstract = abstract.length > 280;
   const show: Record<SectionId, boolean> = {
-    description: longAbstract,
+    description: longAbstract || !!model?.work.researchValue?.length || !!model?.work.readership,
     volumes: isSet && setVolumes.length > 0,
     contents: toc.length > 0,
     contributors: book.authorBio.length > 0,
@@ -334,8 +334,16 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
 
   const seriesId = getBookSeriesId(book);
   const bookSeries = seriesId ? getSeries(seriesId) : undefined;
+  // Month and year when the publisher has announced the month (2027-01).
+  const pubDate = model?.edition.publicationDate ?? model?.edition.expectedPublicationDate;
+  const pubM = pubDate?.match(/^(\d{4})-(\d{2})$/);
+  const pubMonth = pubM
+    ? en
+      ? `${["January","February","March","April","May","June","July","August","September","October","November","December"][Number(pubM[2]) - 1]} ${pubM[1]}`
+      : `${pubM[1]}年${Number(pubM[2])}月`
+    : undefined;
   const keyFacts: [string, React.ReactNode][] = [
-    ...(book.publicationYear ? [[isForthcoming ? t.expected : t.published, `${book.publicationYear}`] as [string, React.ReactNode]] : []),
+    ...(book.publicationYear ? [[isForthcoming ? t.expected : t.published, pubMonth ?? `${book.publicationYear}`] as [string, React.ReactNode]] : []),
     ...(book.isbn ? [[metadataFieldLabel("ISBN", locale), <span key="isbn" className="tabular-nums">{book.isbn}</span>] as [string, React.ReactNode]] : []),
     ...(book.eisbn ? [[metadataFieldLabel("eISBN", locale), <span key="eisbn" className="tabular-nums">{book.eisbn}</span>] as [string, React.ReactNode]] : []),
     ...(book.doi
@@ -349,13 +357,18 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
   const fullDetails: [string, React.ReactNode][] = [
     [metadataFieldLabel("Publisher", locale), book.publisher],
     [metadataFieldLabel("Place of Publication", locale), book.placeOfPublication === "Hong Kong" && locale !== "en" ? "香港" : book.placeOfPublication],
-    ...(book.publicationYear ? [[metadataFieldLabel("Year", locale), `${book.publicationYear}`] as [string, React.ReactNode]] : []),
+    ...(book.publicationYear ? [[metadataFieldLabel("Year", locale), pubMonth ?? `${book.publicationYear}`] as [string, React.ReactNode]] : []),
     ...(editionLabel ? [[t.edition, editionLabel] as [string, React.ReactNode]] : []),
     ...keyFacts.slice(book.publicationYear ? 1 : 0),
     [metadataFieldLabel("Format", locale), book.format.map((f) => formatLabel(f, locale)).join(locale === "en" ? ", " : "、")],
     [metadataFieldLabel("Type", locale), bookTypeLabel(book.bookType, locale)],
     [metadataFieldLabel("Status", locale), statusLabel(book.status, locale)],
     [metadataFieldLabel("Subject Area", locale), book.subjectArea.map((x) => subjectLabel(x, locale)).join(joiner)],
+    ...(() => {
+      const kw = model?.work.keywords?.[locale] ?? model?.work.keywords?.["zh-Hant"] ?? model?.work.keywords?.en;
+      return kw?.length ? [[en ? "Keywords" : locale === "zh-Hans" ? "关键词" : "關鍵詞", kw.join(en ? ", " : "、")] as [string, React.ReactNode]] : [];
+    })(),
+    ...(model?.volume?.specs ?? []).map((sp) => [sp.label[locale] ?? sp.label["zh-Hant"] ?? sp.label.en ?? "", sp.value[locale] ?? sp.value["zh-Hant"] ?? sp.value.en ?? ""] as [string, React.ReactNode]),
     ...(bookSeries
       ? [[locale === "en" ? "Series" : locale === "zh-Hant" ? "書系" : "书系", <Link key="series" href={localeHref(`/book-series/${bookSeries.id}`, locale)} className="link">{bookSeries.title[locale]}</Link>] as [string, React.ReactNode]]
       : []),
@@ -429,8 +442,17 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                   </a>
                 </span>
               ))}
+              {/* One byline, as on Penguin and Chinese 整理本: 王亞南 著；整理、導讀 宋成文 */}
+              {book.otherCredits?.map(({ name, role }) => (
+                <span key={name}>
+                  {en ? "; " : " 著；"}
+                  <span className="text-ink-3">{role}</span>{" "}
+                  <a href={`${localeHref(`/authors/${authorSlugForName(name)}`, locale)}/`} className="link font-medium">
+                    <span lang={lang}>{name}</span>
+                  </a>
+                </span>
+              ))}
             </p>
-
             <p className="meta mt-2">
               <span className="sr-only">{metadataFieldLabel("Subject Area", locale)}{locale === "en" ? ": " : "："}</span>
               {book.subjectArea.map((x) => subjectLabel(x, locale)).join(joiner)}
@@ -576,8 +598,29 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
               <section id="description" aria-labelledby="h-description" className="scroll-mt-28">
                 <SectionHeading id="description">{t.overview}</SectionHeading>
                 <div className="prose-reading">
-                  <p>{abstract}</p>
+                  {abstract.split("\n\n").map((para, i) => (
+                    <p key={i}>{para}</p>
+                  ))}
                 </div>
+                {model?.work.researchValue && model.work.researchValue.length > 0 && (
+                  <div className="mt-8">
+                    <h3 className="type-h3 mb-3">{en ? "Research value" : locale === "zh-Hans" ? "研究价值" : "研究價值"}</h3>
+                    <ul className="grid gap-2 prose-reading list-disc pl-5">
+                      {model.work.researchValue.map((rv, i) => (
+                        <li key={i} lang={lang}>
+                          <span className="font-medium text-ink">{rv.term[locale] ?? rv.term["zh-Hant"] ?? rv.term.en}</span>{"　"}
+                          {rv.text[locale] ?? rv.text["zh-Hant"] ?? rv.text.en}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {model?.work.readership && (
+                  <div className="mt-8">
+                    <h3 className="type-h3 mb-3">{en ? "Readership" : locale === "zh-Hans" ? "读者对象" : "讀者對象"}</h3>
+                    <p className="prose-reading" lang={lang}>{model.work.readership[locale] ?? model.work.readership["zh-Hant"] ?? model.work.readership.en}</p>
+                  </div>
+                )}
               </section>
             )}
 
@@ -640,6 +683,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                       <div>
                         <p className="type-h3" lang={lang}>
                           {bio.name}
+                          {bio.role && <span className="font-normal text-ink-3"> · {bio.role}</span>}
                           {locale === "en" && nameRomanizations[bio.name] && (
                             <span className="font-normal text-ink-3"> ({nameRomanizations[bio.name]})</span>
                           )}
@@ -679,6 +723,16 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                     </p>
                   </>
                 ) : (
+                  model?.work.rightsStatement ? (
+                  <>
+                    {(model.work.rightsStatement[locale] ?? model.work.rightsStatement["zh-Hant"] ?? model.work.rightsStatement.en ?? "").split("\n\n").map((para) => (
+                      <p key={para} lang={lang}>{para}</p>
+                    ))}
+                    <p>
+                      <Link href={localeHref("/policies/copyright", locale)} className="link">{t.copyrightPolicy}</Link>
+                    </p>
+                  </>
+                  ) : (
                   <>
                     <p className="font-medium text-ink">
                       ©{isForthcoming || !book.publicationYear ? "" : ` ${book.publicationYear}`} <span lang={lang}>{credit}</span>{en ? ". " : "。"}{t.allRightsReserved}
@@ -688,6 +742,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                       <Link href={localeHref("/policies/copyright", locale)} className="link">{t.copyrightPolicy}</Link>
                     </p>
                   </>
+                  )
                 )}
               </div>
             </section>
@@ -700,6 +755,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                   { id: "psg", label: t.psgFormat, text: citationPSG },
                   { id: "apa", label: "APA 7", text: apaCitation(book) },
                   { id: "bibtex", label: "BibTeX", text: bibtexCitation(book), mono: true },
+                  { id: "ris", label: "RIS · EndNote", text: risCitation(book), mono: true },
                 ]}
               />
             </section>

@@ -87,6 +87,9 @@ const subject: BiDict = {
   "Higher Education": { zhHant: "高等教育", zhHans: "高等教育" },
   "Organizational Communication": { zhHant: "組織傳播", zhHans: "组织传播" },
   "Public Administration": { zhHant: "公共行政", zhHans: "公共行政" },
+  "Political Science": { zhHant: "政治學", zhHans: "政治学" },
+  "Political Economy": { zhHant: "政治經濟學", zhHans: "政治经济学" },
+  "Chinese Institutional History": { zhHant: "中國制度史", zhHans: "中国制度史" },
 };
 
 // English keys are written in Title Case so they read as stable identifiers;

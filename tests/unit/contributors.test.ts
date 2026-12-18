@@ -16,7 +16,7 @@ const SONG = "u5b8b-u6210-u6587";
 test("宋成文 and Chengwen Song are one person with both works", () => {
   const a = getAuthorBySlug(SONG)!;
   assert.equal(a.id, "song-chengwen");
-  assert.deepEqual(a.books.map((b) => b.slug).sort(), ["century-of-reform-modern-china-1912-2022", "china-development-strategy-policy-practice-cn", "weight-of-institutions"]);
+  assert.deepEqual(a.books.map((b) => b.slug).sort(), ["century-of-reform-modern-china-1912-2022", "china-development-strategy-policy-practice-cn", "study-of-chinese-bureaucratic-politics", "weight-of-institutions"]);
   assert.deepEqual(a.roles, ["author", "editor"]);
   assert.equal(getAllAuthors().filter((x) => x.romanizedName === "Chengwen Song").length, 1);
 });
@@ -70,4 +70,34 @@ test("breadcrumbs: volume pages include their set; series and authors pages have
   assert.equal(single.length, 3);
   assert.equal((seriesBreadcrumb(series[0], "zh-Hant") as { itemListElement: unknown[] }).itemListElement.length, 3);
   assert.equal((authorBreadcrumb(getAuthorBySlug(SONG)!, "en") as { itemListElement: unknown[] }).itemListElement.length, 3);
+});
+
+test("a Chinese-only biography is shown, not dropped", () => {
+  const a = getAuthorBySlug("u738b-u4e9e-u5357")!;
+  assert.match(a.bio ?? "", /^王亞南（1901—1969）/);
+  assert.equal(a.bioZh, a.bio);
+});
+
+test("an editor of an authored book is credited after the author, with their role and biography", async () => {
+  const { bookCredit, getBookBySlug } = await import("@/data/books");
+  const b = getBookBySlug("study-of-chinese-bureaucratic-politics")!;
+  assert.equal(bookCredit(b), "王亞南 著；宋成文 整理、導讀");
+  assert.deepEqual(b.authorBio.map((x) => [x.name, x.role]), [["王亞南", undefined], ["宋成文", "整理、導讀"]]);
+  // Titles with only authors or only editors keep their plain credit line.
+  assert.equal(bookCredit(getBookBySlug("weight-of-institutions")!), "Chengwen Song");
+});
+
+test("RIS export and JSON-LD credit the editor of an authored book", async () => {
+  const { risCitation } = await import("@/lib/citation");
+  const { getBookBySlug } = await import("@/data/books");
+  const { bookJsonLd } = await import("@/lib/bookMetadata");
+  const b = getBookBySlug("study-of-chinese-bureaucratic-politics")!;
+  const ris = risCitation(b);
+  assert.match(ris, /^TY {2}- BOOK\nAU {2}- 王亞南\nA2 {2}- 宋成文\nTI {2}- 中國官僚政治研究/);
+  assert.match(ris, /\nSN {2}- 978-988-72442-9-5\n/);
+  assert.match(ris, /\nN1 {2}- Forthcoming\n/);
+  assert.ok(ris.endsWith("ER  - "));
+  const ld = JSON.stringify(bookJsonLd(b, "zh-Hant"));
+  assert.match(ld, /"editor":\[\{"@type":"Person","name":"宋成文"\}\]/);
+  assert.match(ld, /"author":\[\{"@type":"Person","name":"王亞南"\}\]/);
 });

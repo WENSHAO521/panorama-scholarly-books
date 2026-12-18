@@ -7,9 +7,9 @@ import { publications } from "@/data/publications";
 import sitemap from "@/app/sitemap";
 import { readFileSync } from "node:fs";
 
-test("seven series, unique ids that are URL-safe, complete in all three languages", () => {
-  assert.equal(series.length, 7);
-  assert.equal(new Set(series.map((s) => s.id)).size, 7);
+test("eight series, unique ids that are URL-safe, complete in all three languages", () => {
+  assert.equal(series.length, 8);
+  assert.equal(new Set(series.map((s) => s.id)).size, 8);
   for (const s of series) {
     assert.match(s.id, /^[a-z0-9-]+$/);
     for (const loc of ["en", "zh-Hant", "zh-Hans"] as const) {
@@ -56,7 +56,7 @@ test("series metadata: canonical + hreflang per locale; JSON-LD lists no parts w
   assert.equal("hasPart" in ld, getSeriesBooks(s.id).length > 0);
 });
 
-test("21 series pages in the sitemap and the route baseline", () => {
+test("24 series pages in the sitemap and the route baseline", () => {
   const urls = sitemap().map((e) => e.url);
   const routes = readFileSync("tests/baseline/routes.txt", "utf8").split("\n");
   for (const s of series) {

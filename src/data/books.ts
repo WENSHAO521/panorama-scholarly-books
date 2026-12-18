@@ -15,6 +15,8 @@ export type BookStatus = "Published" | "Forthcoming";
 
 export interface AuthorBio {
   name: string;
+  /** What the person did on this title, when it is not the author (e.g. 整理、導讀). */
+  role?: string;
   bio: string;
   bioZh?: string;
   bioZhHans?: string;
@@ -38,6 +40,9 @@ export interface Book {
   subtitle?: string;
   authors: string[];
   editors: string[];
+  /** People credited after the author on a book that has an author, with
+      their printed role (e.g. 宋成文, 整理、導讀). Empty for most titles. */
+  otherCredits?: { name: string; role: string }[];
   isEdited: boolean;
   publisher: string;
   placeOfPublication: string;
@@ -191,7 +196,11 @@ export function bookCredit(book: Book): string {
   const names = book.isEdited ? book.editors : book.authors;
   // Chinese names are listed with the enumeration comma, as in print.
   const allCjk = names.length > 0 && names.every((n) => /^[\u3400-\u9fff·•\s]+$/.test(n));
-  return names.join(allCjk ? "、" : ", ");
+  const base = names.join(allCjk ? "、" : ", ");
+  if (!book.otherCredits?.length) return base;
+  // Printed form: 王亞南 著；宋成文 整理、導讀
+  const others = book.otherCredits.map((c) => `${c.name} ${c.role}`).join("；");
+  return allCjk ? `${base} 著；${others}` : `${base}; ${book.otherCredits.map((c) => `${c.name} (${c.role})`).join("; ")}`;
 }
 
 // Latin-script forms of CJK contributor names, taken from the published

@@ -87,3 +87,22 @@ export function bibtexCitation(book: Book): string {
   ];
   return `@book{${key},\n${lines.join(",\n")}\n}`;
 }
+
+/** RIS (imports into EndNote, Zotero, Mendeley, RefWorks). */
+export function risCitation(book: Book): string {
+  const lines = [
+    "TY  - BOOK",
+    ...(book.isEdited ? book.editors.map((n) => `A2  - ${n}`) : book.authors.map((n) => `AU  - ${n}`)),
+    ...(book.isEdited ? [] : (book.otherCredits ?? []).map((c) => `A2  - ${c.name}`)),
+    `TI  - ${book.title}`,
+    ...(book.subtitle ? [`T2  - ${book.subtitle}`] : []),
+    `PB  - ${PUBLISHER}`,
+    `CY  - ${book.placeOfPublication}`,
+    ...(isForthcoming(book) ? ["N1  - Forthcoming"] : book.publicationYear ? [`PY  - ${book.publicationYear}`] : []),
+    ...(/^\d/.test(book.isbn) ? [`SN  - ${book.isbn}`] : []),
+    ...(book.doi ? [`DO  - ${book.doi}`] : []),
+    `LA  - ${book.language === "Chinese (Traditional)" ? "zh-Hant" : book.language === "Chinese (Simplified)" ? "zh-Hans" : book.language === "German" ? "de" : "en"}`,
+    "ER  - ",
+  ];
+  return lines.join("\n");
+}

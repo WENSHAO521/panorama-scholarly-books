@@ -103,16 +103,27 @@ function legacyRecord(set: PublicationSet, work: BookWork, edition: BookEdition,
   const editors = creditedNames(set, work.contributors, "editor");
   const isEdited = editors.length > 0 && authors.length === 0;
   const abstract = pickText(volume?.abstract ?? work.abstract);
+  // On a book with an author, editors are credited after the author with
+  // what they did (整理、導讀), and get a biography entry with that role.
+  const roleText = (c: ContributorCredit) => c.roleNote?.[edition.language as "en" | "zh-Hant" | "zh-Hans"] ?? c.roleNote?.en ?? c.role;
+  const others = isEdited || authors.length === 0
+    ? []
+    : work.contributors.filter((c) => c.role !== "author").sort((a, b) => a.order - b.order);
+  const nameOf = (c: ContributorCredit) => c.creditedAs ?? getContributor(set, c.contributorId)?.displayName ?? c.contributorId;
+  const otherCredits = others.map((c) => ({ name: nameOf(c), role: roleText(c) }));
   const bioNames = new Map(
     work.contributors
       .filter((c) => c.role === (isEdited ? "editor" : "author"))
       .sort((a, b) => a.order - b.order)
-      .map((c) => [c.contributorId, c.creditedAs ?? getContributor(set, c.contributorId)?.displayName ?? c.contributorId]),
+      .map((c) => [c.contributorId, nameOf(c)]),
   );
+  const roleById = new Map(others.map((c) => [c.contributorId, roleText(c)]));
+  for (const c of others) bioNames.set(c.contributorId, nameOf(c));
   const authorBio = [...bioNames]
-    .map(([id, name]) => ({ name, bio: getContributor(set, id)?.biography }))
-    .filter((x) => x.bio?.en)
-    .map(({ name, bio }) => compact({ name, bio: bio!.en!, bioZh: bio!["zh-Hant"], bioZhHans: bio!["zh-Hans"] }));
+    .map(([id, name]) => ({ name, role: roleById.get(id), bio: getContributor(set, id)?.biography }))
+    // A Chinese-only biography is kept as written (no English is invented).
+    .filter((x) => x.bio?.en ?? x.bio?.["zh-Hant"] ?? x.bio?.["zh-Hans"])
+    .map(({ name, role, bio }) => compact({ name, role, bio: (bio!.en ?? bio!["zh-Hant"] ?? bio!["zh-Hans"])!, bioZh: bio!["zh-Hant"], bioZhHans: bio!["zh-Hans"] }));
   const formats = products.map((p) => LEGACY_FORMAT[p.format]);
   if (products.some((p) => p.accessModel === "open-access")) formats.push("Open Access");
   const download = (f: ProductFormat) => products.find((p) => p.format === f && canPublicDownload(p, edition))?.download?.url;
@@ -130,6 +141,7 @@ function legacyRecord(set: PublicationSet, work: BookWork, edition: BookEdition,
     subtitle: work.subtitle,
     authors,
     editors,
+    otherCredits: otherCredits.length ? otherCredits : undefined,
     isEdited,
     publisher: edition.publisher,
     placeOfPublication: edition.placeOfPublication ?? "",
