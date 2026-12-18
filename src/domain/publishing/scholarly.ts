@@ -83,6 +83,8 @@ export interface ScholarlyRecord {
   title: string;
   subtitle?: string;
   creators: ScholarlyCreator[];
+  /** People credited after the author (整理、導讀 …); not citation authors. */
+  otherCreators?: ScholarlyCreator[];
   publisher: string;
   placeOfPublication?: string;
   /** Year of publication (published editions only). */
@@ -136,6 +138,15 @@ function credits(set: PublicationSet, work: BookWork): ScholarlyCreator[] {
   // The same people the page credits: authors, else editors (edited volume).
   const authors = byRole("author");
   return authors.length ? authors : byRole("editor");
+}
+
+/** Editors and other contributors of a book that also has authors. */
+function otherCredits(set: PublicationSet, work: BookWork): ScholarlyCreator[] {
+  if (!work.contributors.some((c) => c.role === "author")) return [];
+  return work.contributors
+    .filter((c) => c.role !== "author")
+    .sort((a, b) => a.order - b.order)
+    .map((c) => ({ name: c.creditedAs ?? getContributor(set, c.contributorId)?.displayName ?? c.contributorId, role: c.role }));
 }
 
 function isoDate(edition: BookEdition): string | undefined {
@@ -193,6 +204,7 @@ export function buildScholarlyRecord(set: PublicationSet, page: PageRecords): Sc
     title: volume?.title ?? work.title,
     subtitle: work.subtitle,
     creators,
+    otherCreators: otherCredits(set, work),
     publisher: edition.publisher,
     placeOfPublication: edition.placeOfPublication,
     year: edition.publicationStatus === "published" ? edition.publicationYear ?? (date ? Number(date.slice(0, 4)) : undefined) : undefined,
@@ -331,6 +343,7 @@ export function dublinCoreTags(r: ScholarlyRecord, locale: Locale, url: UrlConte
   return {
     "DC.title": r.kind === "chapter" ? r.title : fullTitle(r),
     "DC.creator": r.creators.map((c) => c.name),
+    ...(r.otherCreators?.length ? { "DC.contributor": r.otherCreators.map((c) => c.name) } : {}),
     "DC.publisher": r.publisher,
     "DC.date": r.isoDate,
     "DC.language": r.language,
@@ -376,6 +389,9 @@ export function schemaOrgBook(r: ScholarlyRecord, locale: Locale, ctx: SchemaCon
     name: r.title,
     ...(r.subtitle ? { alternateName: r.subtitle } : {}),
     [roleKey]: r.creators.map((c) => ({ "@type": "Person", name: c.name })),
+    ...(r.otherCreators?.length
+      ? { [roleKey === "author" ? "editor" : "contributor"]: r.otherCreators.map((c) => ({ "@type": "Person", name: c.name })) }
+      : {}),
     publisher: { "@type": "Organization", name: r.publisher },
     ...(published ? (r.isoDate ? { datePublished: r.isoDate } : {}) : { creativeWorkStatus: "Forthcoming" }),
     inLanguage: r.language,

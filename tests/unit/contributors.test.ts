@@ -86,3 +86,18 @@ test("an editor of an authored book is credited after the author, with their rol
   // Titles with only authors or only editors keep their plain credit line.
   assert.equal(bookCredit(getBookBySlug("weight-of-institutions")!), "Chengwen Song");
 });
+
+test("RIS export and JSON-LD credit the editor of an authored book", async () => {
+  const { risCitation } = await import("@/lib/citation");
+  const { getBookBySlug } = await import("@/data/books");
+  const { bookJsonLd } = await import("@/lib/bookMetadata");
+  const b = getBookBySlug("study-of-chinese-bureaucratic-politics")!;
+  const ris = risCitation(b);
+  assert.match(ris, /^TY {2}- BOOK\nAU {2}- 王亞南\nA2 {2}- 宋成文\nTI {2}- 中國官僚政治研究/);
+  assert.match(ris, /\nSN {2}- 978-988-72442-9-5\n/);
+  assert.match(ris, /\nN1 {2}- Forthcoming\n/);
+  assert.ok(ris.endsWith("ER  - "));
+  const ld = JSON.stringify(bookJsonLd(b, "zh-Hant"));
+  assert.match(ld, /"editor":\[\{"@type":"Person","name":"宋成文"\}\]/);
+  assert.match(ld, /"author":\[\{"@type":"Person","name":"王亞南"\}\]/);
+});

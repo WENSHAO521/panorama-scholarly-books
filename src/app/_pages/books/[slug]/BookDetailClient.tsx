@@ -19,7 +19,7 @@ import { authorSlugForName } from "@/data/authors";
 import { pickLocale, localeHref, type Locale } from "@/lib/locale";
 import { availabilityName, formatName } from "@/lib/publicationLabels";
 import { bookTypeLabel, statusLabel, metadataFieldLabel, commonLabel, licenseLabel, subjectLabel } from "@/lib/i18nLabels";
-import { apaCitation, bibtexCitation, psgCitation } from "@/lib/citation";
+import { apaCitation, bibtexCitation, psgCitation, risCitation } from "@/lib/citation";
 import { getBookPageModel, getVolumeNav } from "@/lib/catalogue";
 import type { ActionKind, PublicationAction } from "@/domain/publishing/availability";
 
@@ -364,6 +364,10 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
     [metadataFieldLabel("Type", locale), bookTypeLabel(book.bookType, locale)],
     [metadataFieldLabel("Status", locale), statusLabel(book.status, locale)],
     [metadataFieldLabel("Subject Area", locale), book.subjectArea.map((x) => subjectLabel(x, locale)).join(joiner)],
+    ...(() => {
+      const kw = model?.work.keywords?.[locale] ?? model?.work.keywords?.["zh-Hant"] ?? model?.work.keywords?.en;
+      return kw?.length ? [[en ? "Keywords" : locale === "zh-Hans" ? "关键词" : "關鍵詞", kw.join(en ? ", " : "、")] as [string, React.ReactNode]] : [];
+    })(),
     ...(model?.volume?.specs ?? []).map((sp) => [sp.label[locale] ?? sp.label["zh-Hant"] ?? sp.label.en ?? "", sp.value[locale] ?? sp.value["zh-Hant"] ?? sp.value.en ?? ""] as [string, React.ReactNode]),
     ...(bookSeries
       ? [[locale === "en" ? "Series" : locale === "zh-Hant" ? "書系" : "书系", <Link key="series" href={localeHref(`/book-series/${bookSeries.id}`, locale)} className="link">{bookSeries.title[locale]}</Link>] as [string, React.ReactNode]]
@@ -751,6 +755,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                   { id: "psg", label: t.psgFormat, text: citationPSG },
                   { id: "apa", label: "APA 7", text: apaCitation(book) },
                   { id: "bibtex", label: "BibTeX", text: bibtexCitation(book), mono: true },
+                  { id: "ris", label: "RIS · EndNote", text: risCitation(book), mono: true },
                 ]}
               />
             </section>

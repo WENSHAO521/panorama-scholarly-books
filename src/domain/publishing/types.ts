@@ -159,6 +159,8 @@ export interface BookWork {
   /** Jacket copy: what the book offers (研究價值) and who it is for (讀者對象). */
   researchValue?: { term: LocalizedText; text: LocalizedText }[];
   readership?: LocalizedText;
+  /** Keywords as the publisher gives them, per language. */
+  keywords?: Partial<Record<"en" | "zh-Hant" | "zh-Hans", string[]>>;
   contributors: ContributorCredit[];
   subjectIds: string[];
   seriesId?: string;
