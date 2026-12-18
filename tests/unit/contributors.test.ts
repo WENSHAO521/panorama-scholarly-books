@@ -71,3 +71,9 @@ test("breadcrumbs: volume pages include their set; series and authors pages have
   assert.equal((seriesBreadcrumb(series[0], "zh-Hant") as { itemListElement: unknown[] }).itemListElement.length, 3);
   assert.equal((authorBreadcrumb(getAuthorBySlug(SONG)!, "en") as { itemListElement: unknown[] }).itemListElement.length, 3);
 });
+
+test("a Chinese-only biography is shown, not dropped", () => {
+  const a = getAuthorBySlug("u738b-u4e9e-u5357")!;
+  assert.match(a.bio ?? "", /^王亞南（1901—1969）/);
+  assert.equal(a.bioZh, a.bio);
+});

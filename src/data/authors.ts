@@ -62,7 +62,9 @@ export function buildAuthors(set: PublicationSet, shelfBook: (workId: string) =>
       name: c.displayName,
       localizedNames: c.localizedNames,
       romanizedName: c.romanizedName,
-      bio: c.biography?.en,
+      // A biography supplied only in Chinese is shown as written on every
+      // language page; no English text is invented.
+      bio: c.biography?.en ?? c.biography?.["zh-Hant"] ?? c.biography?.["zh-Hans"],
       bioZh: c.biography?.["zh-Hant"],
       bioZhHans: c.biography?.["zh-Hans"],
       affiliation: c.affiliation,

@@ -111,8 +111,9 @@ function legacyRecord(set: PublicationSet, work: BookWork, edition: BookEdition,
   );
   const authorBio = [...bioNames]
     .map(([id, name]) => ({ name, bio: getContributor(set, id)?.biography }))
-    .filter((x) => x.bio?.en)
-    .map(({ name, bio }) => compact({ name, bio: bio!.en!, bioZh: bio!["zh-Hant"], bioZhHans: bio!["zh-Hans"] }));
+    // A Chinese-only biography is kept as written (no English is invented).
+    .filter((x) => x.bio?.en ?? x.bio?.["zh-Hant"] ?? x.bio?.["zh-Hans"])
+    .map(({ name, bio }) => compact({ name, bio: (bio!.en ?? bio!["zh-Hant"] ?? bio!["zh-Hans"])!, bioZh: bio!["zh-Hant"], bioZhHans: bio!["zh-Hans"] }));
   const formats = products.map((p) => LEGACY_FORMAT[p.format]);
   if (products.some((p) => p.accessModel === "open-access")) formats.push("Open Access");
   const download = (f: ProductFormat) => products.find((p) => p.format === f && canPublicDownload(p, edition))?.download?.url;
