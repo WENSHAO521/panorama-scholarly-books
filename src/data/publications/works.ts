@@ -83,6 +83,13 @@ export const works: BookWork[] = [
     id: "study-of-chinese-bureaucratic-politics",
     slug: "study-of-chinese-bureaucratic-politics",
     seriesId: "panorama-scholarly-classics",
+    // Jacket copy (front flap): 研究價值 and 讀者對象.
+    researchValue: [
+      { term: { "zh-Hant": "政治制度" }, text: { "zh-Hant": "深入理解中國官僚政治的歷史形成與制度演變。" } },
+      { term: { "zh-Hant": "政治經濟" }, text: { "zh-Hant": "考察政治權力、社會結構與經濟制度之間的相互關係。" } },
+      { term: { "zh-Hant": "文獻與學術傳承" }, text: { "zh-Hant": "保存近代中國政治經濟學研究的重要文獻，為當代公共行政與國家治理研究提供歷史參照。" } },
+    ],
+    readership: { "zh-Hant": "政治學、公共管理學、歷史學、社會學及政治經濟學研究者與高校師生，以及對中國政治制度、官僚體系與國家治理感興趣的讀者。" },
     // Copyright page of the book, verbatim in substance.
     rightsStatement: { "zh-Hant": "原著《中國官僚政治研究——中國官僚政治之經濟的歷史的解析》（王亞南著，1948年首次出版）在中國香港屬公有領域。出版者不對公有領域原著主張版權。\n\n新增原創內容（學術整理內容、原創學術導讀）版權 © 2027 宋成文；排印編排版權 © 2027 全景學術集團有限公司。上述版權僅及於本版新增且依法受保護、具有獨創性的內容（例如校勘記、註釋、導讀及整理說明），不及於原著文本。" },
     title: "中國官僚政治研究",

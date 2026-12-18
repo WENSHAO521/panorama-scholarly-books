@@ -321,7 +321,7 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
   // as a section adds nothing.
   const longAbstract = abstract.length > 280;
   const show: Record<SectionId, boolean> = {
-    description: longAbstract,
+    description: longAbstract || !!model?.work.researchValue?.length || !!model?.work.readership,
     volumes: isSet && setVolumes.length > 0,
     contents: toc.length > 0,
     contributors: book.authorBio.length > 0,
@@ -594,8 +594,29 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
               <section id="description" aria-labelledby="h-description" className="scroll-mt-28">
                 <SectionHeading id="description">{t.overview}</SectionHeading>
                 <div className="prose-reading">
-                  <p>{abstract}</p>
+                  {abstract.split("\n\n").map((para, i) => (
+                    <p key={i}>{para}</p>
+                  ))}
                 </div>
+                {model?.work.researchValue && model.work.researchValue.length > 0 && (
+                  <div className="mt-8">
+                    <h3 className="type-h3 mb-3">{en ? "Research value" : locale === "zh-Hans" ? "研究价值" : "研究價值"}</h3>
+                    <ul className="grid gap-2 prose-reading list-disc pl-5">
+                      {model.work.researchValue.map((rv, i) => (
+                        <li key={i} lang={lang}>
+                          <span className="font-medium text-ink">{rv.term[locale] ?? rv.term["zh-Hant"] ?? rv.term.en}</span>{"　"}
+                          {rv.text[locale] ?? rv.text["zh-Hant"] ?? rv.text.en}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {model?.work.readership && (
+                  <div className="mt-8">
+                    <h3 className="type-h3 mb-3">{en ? "Readership" : locale === "zh-Hans" ? "读者对象" : "讀者對象"}</h3>
+                    <p className="prose-reading" lang={lang}>{model.work.readership[locale] ?? model.work.readership["zh-Hant"] ?? model.work.readership.en}</p>
+                  </div>
+                )}
               </section>
             )}
 

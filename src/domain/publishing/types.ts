@@ -156,6 +156,9 @@ export interface BookWork {
       generic notice (e.g. a public-domain text with new editorial content).
       Paragraphs are separated by a blank line. */
   rightsStatement?: LocalizedText;
+  /** Jacket copy: what the book offers (研究價值) and who it is for (讀者對象). */
+  researchValue?: { term: LocalizedText; text: LocalizedText }[];
+  readership?: LocalizedText;
   contributors: ContributorCredit[];
   subjectIds: string[];
   seriesId?: string;
