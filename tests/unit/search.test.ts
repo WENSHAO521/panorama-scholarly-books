@@ -16,7 +16,7 @@ const V1 = "china-development-strategy-policy-practice-vol1-cn";
 const V2 = "china-development-strategy-policy-practice-vol2-cn";
 const SET = "china-development-strategy-policy-practice-cn";
 const WOI = "weight-of-institutions";
-const SCBP = "study-of-chinese-bureaucratic-politics";
+const SCBP = "chinese-bureaucratic-politics-study-tc";
 const CRM = "century-of-reform-modern-china-1912-2022";
 const q = (text: string, over: Partial<CatalogueQuery> = {}): CatalogueQuery => ({ q: text, filters: emptyFilters(), ...over });
 

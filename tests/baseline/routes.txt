@@ -25,7 +25,7 @@
 /books/china-development-strategy-policy-practice-cn/
 /books/china-development-strategy-policy-practice-vol1-cn/
 /books/china-development-strategy-policy-practice-vol2-cn/
-/books/study-of-chinese-bureaucratic-politics/
+/books/chinese-bureaucratic-politics-study-tc/
 /books/weight-of-institutions/
 /contact/
 /distribution/
@@ -67,7 +67,7 @@
 /zh-hans/books/china-development-strategy-policy-practice-cn/
 /zh-hans/books/china-development-strategy-policy-practice-vol1-cn/
 /zh-hans/books/china-development-strategy-policy-practice-vol2-cn/
-/zh-hans/books/study-of-chinese-bureaucratic-politics/
+/zh-hans/books/chinese-bureaucratic-politics-study-tc/
 /zh-hans/books/weight-of-institutions/
 /zh-hans/contact/
 /zh-hans/distribution/
@@ -109,7 +109,7 @@
 /zh-hant/books/china-development-strategy-policy-practice-cn/
 /zh-hant/books/china-development-strategy-policy-practice-vol1-cn/
 /zh-hant/books/china-development-strategy-policy-practice-vol2-cn/
-/zh-hant/books/study-of-chinese-bureaucratic-politics/
+/zh-hant/books/chinese-bureaucratic-politics-study-tc/
 /zh-hant/books/weight-of-institutions/
 /zh-hant/contact/
 /zh-hant/distribution/

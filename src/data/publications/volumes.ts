@@ -209,7 +209,7 @@ export const volumes: BookVolume[] = [
   {
     id: "study-of-chinese-bureaucratic-politics-ed1-v",
     editionId: "study-of-chinese-bureaucratic-politics-ed1",
-    slug: "study-of-chinese-bureaucratic-politics",
+    slug: "chinese-bureaucratic-politics-study-tc",
     pages: 232,
     coverImage: "https://image.panorama-sg.com/image/rcbp-tc.jpg",
     coverSize: [2400, 3389],
