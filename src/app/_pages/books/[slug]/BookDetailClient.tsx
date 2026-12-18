@@ -429,16 +429,17 @@ export default function BookDetailClient({ book, locale }: { book: Book; locale:
                   </a>
                 </span>
               ))}
+              {/* One byline, as on Penguin and Chinese 整理本: 王亞南 著；整理、導讀 宋成文 */}
+              {book.otherCredits?.map(({ name, role }) => (
+                <span key={name}>
+                  {en ? "; " : " 著；"}
+                  <span className="text-ink-3">{role}</span>{" "}
+                  <a href={`${localeHref(`/authors/${authorSlugForName(name)}`, locale)}/`} className="link font-medium">
+                    <span lang={lang}>{name}</span>
+                  </a>
+                </span>
+              ))}
             </p>
-            {book.otherCredits?.map(({ name, role }) => (
-              <p key={name} className="font-sans text-ui text-ink-2 mt-1.5">
-                <span className="text-ink-3">{role}</span>{" "}
-                <a href={`${localeHref(`/authors/${authorSlugForName(name)}`, locale)}/`} className="link font-medium">
-                  <span lang={lang}>{name}</span>
-                </a>
-              </p>
-            ))}
-
             <p className="meta mt-2">
               <span className="sr-only">{metadataFieldLabel("Subject Area", locale)}{locale === "en" ? ": " : "："}</span>
               {book.subjectArea.map((x) => subjectLabel(x, locale)).join(joiner)}
