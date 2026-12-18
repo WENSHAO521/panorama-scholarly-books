@@ -105,10 +105,12 @@ export default function SeriesDetailClient({ series: s, locale }: { series: Book
               <h2 id="h-scope" className="type-h2 mb-5">{t.aimsScope}</h2>
               <p className="prose-reading">{s.scope[locale]}</p>
               <dl className="grid gap-5 mt-6">
-                <div>
-                  <dt className="meta">{t.types}</dt>
-                  <dd className="font-sans text-ui text-ink mt-1">{s.types.map((ty) => seriesTypeLabel(ty, locale)).join(joiner)}</dd>
-                </div>
+                {!s.closedToProposals && (
+                  <div>
+                    <dt className="meta">{t.types}</dt>
+                    <dd className="font-sans text-ui text-ink mt-1">{s.types.map((ty) => seriesTypeLabel(ty, locale)).join(joiner)}</dd>
+                  </div>
+                )}
                 {s.topics && s.topics.length > 0 && (
                   <div>
                     <dt className="meta">{t.topics}</dt>
@@ -146,10 +148,11 @@ export default function SeriesDetailClient({ series: s, locale }: { series: Book
                   </div>
                 </section>
               ))}
-            {books.length === 0 && <p className="text-ink-2 border-t border-line pt-5">{t.none}</p>}
+            {books.length === 0 && !s.closedToProposals && <p className="text-ink-2 border-t border-line pt-5">{t.none}</p>}
           </div>
 
           <aside className="lg:col-span-4 grid gap-10 content-start">
+            {!s.closedToProposals && (
             <section aria-labelledby="h-propose" className="rounded-[var(--radius-lg)] bg-stone-soft p-6">
               <h2 id="h-propose" className="type-h3 mb-3">{t.proposeHeading}</h2>
               <p className="text-ink-2 mb-5">{t.proposeBody}</p>
@@ -160,6 +163,7 @@ export default function SeriesDetailClient({ series: s, locale }: { series: Book
                 <Link href={localeHref("/for-authors", locale)} className="link font-sans text-ui">{t.guidelines}</Link>
               </div>
             </section>
+            )}
             <nav aria-labelledby="h-others">
               <h2 id="h-others" className="eyebrow !text-ink-2 mb-3 border-t border-line pt-5">{t.others}</h2>
               <ul className="grid">

@@ -91,21 +91,27 @@ export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
                       <dt className="meta">{t.aimsScope}</dt>
                       <dd className="text-ink-2 mt-1">{s.scope[locale]}</dd>
                     </div>
+                    {!s.closedToProposals && (
                     <div>
                       <dt className="meta">{locale === "en" ? "Accepted book types" : locale === "zh-Hant" ? "收錄類型" : "收录类型"}</dt>
                       <dd className="font-sans text-ui text-ink mt-1">{s.types.map((ty) => seriesTypeLabel(ty, locale)).join(locale === "en" ? ", " : "、")}</dd>
                     </div>
+                    )}
                   </dl>
                   <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mt-6">
-                    <a href={`mailto:books@panorama-sg.com?subject=Book Proposal: ${s.title.en}`} className="btn btn-secondary">
-                      {t.submitToSeries}
-                    </a>
+                    {!s.closedToProposals && (
+                      <a href={`mailto:books@panorama-sg.com?subject=Book Proposal: ${s.title.en}`} className="btn btn-secondary">
+                        {t.submitToSeries}
+                      </a>
+                    )}
                     <Link href={localeHref(`/book-series/${s.id}`, locale)} className="link font-sans text-ui">
                       {t.viewSeries}
                     </Link>
-                    <Link href={localeHref("/for-authors", locale)} className="link font-sans text-ui">
-                      {t.authorGuidelines}
-                    </Link>
+                    {!s.closedToProposals && (
+                      <Link href={localeHref("/for-authors", locale)} className="link font-sans text-ui">
+                        {t.authorGuidelines}
+                      </Link>
+                    )}
                   </div>
                 </div>
               </article>

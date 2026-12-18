@@ -33,6 +33,9 @@ export interface BookSeries {
   scope: L;
   types: string[];
   status: L;
+  /** Editorial series that does not take proposals: pages show no
+      proposal call-to-action and no list of accepted book types. */
+  closedToProposals?: boolean;
   /** Research topics, when the editors have published a list. */
   topics?: Partial<L>[];
   /** Series editor(s), once formally appointed. */
@@ -132,6 +135,7 @@ export const series: BookSeries[] = [
       "zh-Hans": "出版学术经典的校勘整理本，每种附学术导读、整理说明、注释与索引。",
     },
     types: ["Monographs"],
+    closedToProposals: true,
     status: { en: "Now publishing", "zh-Hant": "出版中", "zh-Hans": "出版中" },
   },
 ];
