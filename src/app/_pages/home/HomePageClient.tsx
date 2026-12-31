@@ -16,7 +16,7 @@ import { localeHref, pickLocale, type Locale } from "@/lib/locale";
  * Home page (Books 2.0 design). A hero with the imprint's one-line identity
  * and every real cover; real counts; the editors' featured title
  * (src/data/featured.ts); published, forthcoming and open-access titles;
- * subjects; the seven series; the publishing process on the ink band; and
+ * subjects; the eight series; the publishing process on the ink band; and
  * the two audiences (authors, libraries). Every number and every title is
  * derived from the publication records; sections with nothing to show
  * disappear. A multi-volume work is linked as its set.
@@ -27,7 +27,7 @@ type T = Record<Locale, string>;
 const ui = {
   en: {
     h1: "Rigorous research, made into books worth reading",
-    lead: "Panorama Scholarly Books publishes peer-reviewed monographs, edited volumes and research reports in the humanities, social sciences and interdisciplinary fields, in Chinese and English.",
+    lead: "Panorama Scholarly Books publishes scholarly monographs, edited volumes and research reports, each editorially evaluated before acceptance, in the humanities, social sciences and interdisciplinary fields, in Chinese and English.",
     browse: "Browse the catalogue",
     submit: "Submit a proposal",
     feature: "Featured title",
@@ -38,7 +38,7 @@ const ui = {
     openAccess: "Open access",
     seeAll: "Full catalogue",
     subjects: "Browse by subject",
-    seriesTitle: "Seven series, each open for proposals",
+    seriesTitle: "Eight series, seven open for proposals",
     seriesLead: "A series groups books by field. Each states its scope and the kinds of book it takes.",
     seeSeries: "All series",
     processKicker: "From proposal to publication",
@@ -65,7 +65,7 @@ const ui = {
     openAccess: "開放獲取",
     seeAll: "全部書目",
     subjects: "按學科瀏覽",
-    seriesTitle: "七個書系，均接受投稿",
+    seriesTitle: "八個書系，其中七個接受投稿",
     seriesLead: "書系按學科領域歸類圖書，每個書系載明收錄範圍與所收圖書類型。",
     seeSeries: "全部書系",
     processKicker: "從投稿到出版",
@@ -92,7 +92,7 @@ const ui = {
     openAccess: "开放获取",
     seeAll: "全部书目",
     subjects: "按学科浏览",
-    seriesTitle: "七个书系，均接受投稿",
+    seriesTitle: "八个书系，其中七个接受投稿",
     seriesLead: "书系按学科领域归类图书，每个书系载明收录范围与所收图书类型。",
     seeSeries: "全部书系",
     processKicker: "从投稿到出版",

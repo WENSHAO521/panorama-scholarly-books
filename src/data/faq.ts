@@ -63,9 +63,9 @@ export const faq: FaqGroup[] = [
         id: "series",
         q: { en: "Can my book appear in a series?", "zh-Hant": "書稿可以納入書系嗎？", "zh-Hans": "书稿可以纳入书系吗？" },
         a: {
-          en: "Yes. A manuscript may be proposed for one of the seven series or published as a standalone title under the Panorama Scholarly Books imprint. Whether it joins a series is decided during review.",
-          "zh-Hant": "可以。書稿可申請納入七個書系之一，也可作為 Panorama Scholarly Books 品牌下的單行本出版；是否納入書系，於審稿過程中確定。",
-          "zh-Hans": "可以。书稿可申请纳入七个书系之一，也可作为 Panorama Scholarly Books 品牌下的单行本出版；是否纳入书系，于审稿过程中确定。",
+          en: "Yes. A manuscript may be proposed for one of the seven series open to proposals or published as a standalone title under the Panorama Scholarly Books imprint. Whether it joins a series is decided during review.",
+          "zh-Hant": "可以。書稿可申請納入七個接受投稿的書系之一，也可作為 Panorama Scholarly Books 品牌下的單行本出版；是否納入書系，於審稿過程中確定。",
+          "zh-Hans": "可以。书稿可申请纳入七个接受投稿的书系之一，也可作为 Panorama Scholarly Books 品牌下的单行本出版；是否纳入书系，于审稿过程中确定。",
         },
         source: { href: "/book-series", label: { en: "Book series", "zh-Hant": "書系", "zh-Hans": "书系" } },
       },
