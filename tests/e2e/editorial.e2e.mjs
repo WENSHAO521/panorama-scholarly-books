@@ -210,3 +210,26 @@ test("no page scrolls sideways, and motion can be turned off", async () => {
   }
   await ctx.close();
 });
+
+test("author guidelines: ticks work for the visit when storage is refused (Codex #40)", async () => {
+  const p = await page(390);
+  await p.addInitScript(() => {
+    Storage.prototype.getItem = Storage.prototype.setItem = () => { throw new Error("blocked"); };
+  });
+  await p.goto(`${BASE}/for-authors/`, { waitUntil: "networkidle" });
+  const list = p.locator("#required-documents");
+  await list.getByText("Author or editor CV").click();
+  await list.getByText("Table of contents").click();
+  assert.match(await list.innerText(), /2 of 9 ready/);
+});
+
+test("print keeps the policy title and date, and no white text on paper (Codex #40)", async () => {
+  const p = await page();
+  await p.emulateMedia({ media: "print" });
+  await p.goto(`${BASE}/policies/copyright/`, { waitUntil: "networkidle" });
+  assert.ok(await p.locator("h1").isVisible());
+  assert.ok(await p.getByText("Last updated:").isVisible());
+  await p.goto(`${BASE}/books/weight-of-institutions/`, { waitUntil: "networkidle" });
+  const white = await p.$$eval("main .cloth :is(h1, p, dt, dd, a, span)", (els) => els.filter((e) => getComputedStyle(e).color.includes("255, 255, 255")).length);
+  assert.equal(white, 0);
+});

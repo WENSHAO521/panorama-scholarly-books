@@ -497,7 +497,8 @@ html[lang="zh-Hant"], :lang(zh-Hant) {
 @media print {
   header, footer, .no-print { display: none !important; }
   body { background: #fff; }
-  .cloth { background: none !important; color: #17181b; }
+  .cloth { background: none !important; }
+  .cloth, .cloth * { color: #17181b !important; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
 

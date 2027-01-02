@@ -13,8 +13,14 @@ const copy = {
   "zh-Hans": { hint: "可逐项勾选已备妥的材料，记录只保存在这台设备上。", ready: (n: number, of: number) => `已备妥 ${n} 项，共 ${of} 项`, send: "按此清单撰写邮件", attached: "随附材料：", missing: "待补材料：" },
 } as const;
 
+// Used for this visit when the browser refuses storage.
+let memory: string | null = null;
 const read = () => {
+  if (memory !== null) return memory;
   try { return window.localStorage.getItem(KEY) ?? ""; } catch { return ""; }
+};
+const write = (value: string) => {
+  try { window.localStorage.setItem(KEY, value); } catch { memory = value; }
 };
 const subscribe = (cb: () => void) => {
   window.addEventListener(EVENT, cb);
@@ -34,7 +40,7 @@ export default function SubmissionChecklist({ items, locale }: { items: string[]
   const toggle = (i: number) => {
     const next = new Set(done);
     if (!next.delete(i)) next.add(i);
-    try { window.localStorage.setItem(KEY, [...next].join(",")); } catch { /* storage off: the tick is not kept */ }
+    write([...next].join(","));
     window.dispatchEvent(new Event(EVENT));
   };
 

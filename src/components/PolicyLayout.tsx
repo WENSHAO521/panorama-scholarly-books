@@ -37,10 +37,10 @@ export default function PolicyLayout({ content, locale }: { content: PolicyConte
   return (
     <>
       <Breadcrumb label={breadcrumbLabel[locale]} trail={[{ label: c.others, href: localeHref("/policies", locale) }]} current={content.title[locale]} />
-      <header className="site-container pt-10 pb-14 lg:pt-16 lg:pb-20 enter">
+      <div className="site-container pt-10 pb-14 lg:pt-16 lg:pb-20 enter">
         <h1 className="type-h1">{content.title[locale]}</h1>
         <p className="meta mt-3">{c.lastUpdated} {content.updated[locale]}</p>
-      </header>
+      </div>
       <DocLayout
         nav={
           <SectionNav label={c.contents} items={content.sections.map((s, i) => ({ id: `s${i + 1}`, label: s.heading[locale] }))}>
