@@ -22,27 +22,23 @@ export default function GlobalNotFound() {
     <html lang="en" className={fontVariables}>
       <body>
         <SiteChrome>
-          <section className="pt-14 pb-10 lg:pt-24 lg:pb-14">
-            <Container>
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-10 items-center">
-                <div className="lg:col-span-7 enter">
-                  <p className="kicker mb-5">404</p>
-                  <h1 className="type-display">Page not found</h1>
-                  <p lang="zh-Hant" className="type-h2 !text-ink-3 mt-3">找不到頁面</p>
-                </div>
-                <div className="lg:col-span-5 enter-2">
-                  <Photo name="rylands-hall" ratio="4 / 3" priority />
-                </div>
+          <section className="px-3 -mt-[3.25rem]">
+            <div className="cloth on-cloth mx-auto max-w-[1520px] grid lg:grid-cols-2">
+              <div className="px-6 sm:px-12 lg:pl-[clamp(3rem,calc((100vw-1240px)/2-12px),140px)] pt-32 pb-12 lg:py-44 enter">
+                <p className="meta">404</p>
+                <h1 className="type-display mt-3">Page not found</h1>
+                <p className="type-h2 text-white/80 mt-4"><span lang="zh-Hant">找不到頁面</span> / <span lang="zh-Hans">找不到页面</span></p>
               </div>
-            </Container>
+              <Photo name="rylands-hall" className="!rounded-none min-h-64 lg:min-h-full" priority />
+            </div>
           </section>
           <Container>
-            <ul className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-x-12 pt-12 lg:pt-20">
               {lines.map((l) => (
-                <li key={l.lang} lang={l.lang} className="card p-6 lg:p-8 flex flex-col">
-                  <p className="type-h3 mb-3">{l.heading}</p>
-                  <p className="text-ink-2 leading-relaxed mb-6 flex-1">{l.body}</p>
-                  <div className="flex flex-wrap gap-3">
+                <li key={l.lang} lang={l.lang} className="flex flex-col border-t border-line py-8">
+                  <p className="type-h3">{l.heading}</p>
+                  <p className="text-ink-2 mt-2 mb-6 flex-1">{l.body}</p>
+                  <div className="flex flex-wrap gap-2">
                     <Link href={`${l.home}books/`} className="btn btn-primary btn-sm">{l.books}</Link>
                     <Link href={l.home} className="btn btn-secondary btn-sm">{l.homeLabel}</Link>
                   </div>

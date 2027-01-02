@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { ListBullets, MagnifyingGlass, SlidersHorizontal, SquaresFour, X } from "@phosphor-icons/react/dist/ssr";
+import { ListBullets, MagnifyingGlass, Plus, SlidersHorizontal, SquaresFour, X } from "@phosphor-icons/react/dist/ssr";
 import { bookPages, type Book } from "@/data/books";
 import { AVAILABILITY_LABELS, FORMAT_LABELS } from "@/lib/publicationLabels";
 import BookCard, { BookEntry } from "@/components/BookCard";
+import SlidingPill from "@/components/motion/SlidingPill";
 import Container from "@/components/Container";
 import PageHeader from "@/components/PageHeader";
 import { type Locale } from "@/lib/locale";
@@ -172,7 +173,9 @@ function optionLabel(key: FilterKey, value: string, locale: Locale): string {
 }
 
 /** Dimensions shown, in this order. Status and type first: they matter most. */
-const DIMENSIONS: FilterKey[] = ["status", "subject", "type", "lang", "year", "series", "format", "access", "availability"];
+const DIMENSIONS: FilterKey[] = ["status", "type", "lang", "subject", "series", "year", "format", "access", "availability"];
+/** Open from the start; the rest unfold when asked for, or when in use. */
+const OPEN_DIMENSIONS: FilterKey[] = ["status", "type", "lang"];
 // "Not released" duplicates the Forthcoming status; it is not offered as an availability filter.
 const HIDDEN_VALUES: Partial<Record<FilterKey, string[]>> = { availability: ["not-released"] };
 
@@ -202,7 +205,7 @@ function FilterGroups({
 }) {
   const facets = useMemo(() => facetOptions(catalogueEntries, query.filters), [query.filters]);
   return (
-    <div className="grid gap-6">
+    <div className="records">
       {DIMENSIONS.filter((k) => facets[k]).map((key) => {
         const options = facets[key]!.filter((o) => !HIDDEN_VALUES[key]?.includes(o.value));
         // Named options read in the reader's language order; years stay newest first.
@@ -210,21 +213,24 @@ function FilterGroups({
           options.sort((a, b) => optionLabel(key, a.value, locale).localeCompare(optionLabel(key, b.value, locale), locale));
         if (options.length === 0) return null;
         return (
-          <fieldset key={key} className="min-w-0">
-            <legend className="font-sans text-meta font-medium text-ink mb-2">{dimensionLabel[key][locale]}</legend>
-            <ul className="grid gap-0.5">
+          <details key={key} className="fold" open={OPEN_DIMENSIONS.includes(key) || query.filters[key].length > 0}>
+            <summary className="flex items-center justify-between min-h-12 text-ui font-medium">
+              {dimensionLabel[key][locale]}
+              <Plus size={14} aria-hidden="true" className="fold-mark text-ink-3" />
+            </summary>
+            <ul role="group" aria-label={dimensionLabel[key][locale]} className="grid pb-4">
               {options.map((o) => {
                 const id = `${idPrefix}-${key}-${o.value}`;
                 const checked = (query.filters[key] as string[]).includes(o.value);
                 return (
                   <li key={o.value}>
-                    <label htmlFor={id} className="flex items-start gap-2.5 py-1.5 min-h-[32px] cursor-pointer font-sans text-ui text-ink-2 hover:text-ink">
+                    <label htmlFor={id} className="flex items-start gap-2.5 py-1.5 min-h-[32px] cursor-pointer text-ui text-ink-2 hover:text-ink">
                       <input
                         id={id}
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggle(key, o.value)}
-                        className="mt-[3px] h-4 w-4 shrink-0 accent-[var(--color-ink)]"
+                        className="mt-[0.3em] h-4 w-4 shrink-0 accent-[var(--color-ink)]"
                       />
                       <span className="min-w-0 flex-1">{optionLabel(key, o.value, locale)}</span>
                       <span className="text-meta text-ink-3 tabular-nums">{o.count}</span>
@@ -233,7 +239,7 @@ function FilterGroups({
                 );
               })}
             </ul>
-          </fieldset>
+          </details>
         );
       })}
     </div>
@@ -376,18 +382,16 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
   );
 
   const viewToggle = (
-    <div role="group" aria-label={t.view} className="inline-flex border border-line rounded-sm">
+    <div role="group" aria-label={t.view} className="inline-flex p-1 rounded-full bg-stone-soft">
       {(["list", "grid"] as ViewMode[]).map((v) => (
         <button
           key={v}
           type="button"
           onClick={() => chooseView(v)}
           aria-pressed={view === v}
-          title={v === "grid" ? t.grid : t.list}
-          className={`inline-flex items-center gap-1.5 h-9 px-3 font-sans text-meta ${
-            view === v ? "bg-ink text-paper" : "text-ink-2 hover:text-ink hover:bg-stone-soft"
-          } ${v === "grid" ? "border-l border-line" : ""}`}
+          className={`relative isolate inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-meta cursor-pointer transition-colors ${view === v ? "text-ink" : "text-ink-3 hover:text-ink"}`}
         >
+          {view === v && <SlidingPill group="catalogue-view" className="bg-white shadow-sm" />}
           {v === "grid" ? <SquaresFour size={16} aria-hidden="true" /> : <ListBullets size={16} aria-hidden="true" />}
           <span>{v === "grid" ? t.grid : t.list}</span>
         </button>
@@ -398,38 +402,31 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
   const sortSelect = (
     <div className="flex items-center gap-2">
       <label htmlFor={sortId} className="meta whitespace-nowrap">{t.sort}</label>
-      <div className="relative">
-        <select
-          id={sortId}
-          value={sort}
-          onChange={(e) => commit({ ...query, sort: e.target.value as SortKey }, "push")}
-          className="field !h-9 !py-0 !text-meta appearance-none pr-8 cursor-pointer"
-        >
-          {query.q.trim() && <option value="relevance">{t.relevance}</option>}
-          <option value="newest">{t.newest}</option>
-          <option value="oldest">{t.oldest}</option>
-          <option value="title">{t.title}</option>
-        </select>
-        <svg className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-3" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-          <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
-      </div>
+      <select
+        id={sortId}
+        value={sort}
+        onChange={(e) => commit({ ...query, sort: e.target.value as SortKey }, "push")}
+        className="field field-select !w-auto !min-h-11 !py-0 !pl-4 !rounded-full !border-transparent !bg-stone-soft !text-meta cursor-pointer"
+      >
+        {query.q.trim() && <option value="relevance">{t.relevance}</option>}
+        <option value="newest">{t.newest}</option>
+        <option value="oldest">{t.oldest}</option>
+        <option value="title">{t.title}</option>
+      </select>
     </div>
   );
 
   return (
     <>
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.lede} />
+      <PageHeader title={t.heading} lede={t.lede} />
 
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-6">
           {/* Desktop: search and filters on the left. */}
           <aside className="hidden lg:block lg:col-span-3" aria-label={t.filtersHeading}>
-            <div className="grid gap-6 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft lg:sticky lg:top-24">
+            <div className="grid gap-6 lg:sticky lg:top-28">
               {searchForm("catalogue-search")}
-              <div className="border-t border-line pt-5">
-                <FilterGroups locale={locale} query={query} toggle={toggle} idPrefix="side" />
-              </div>
+              <FilterGroups locale={locale} query={query} toggle={toggle} idPrefix="side" />
             </div>
           </aside>
 
@@ -453,8 +450,8 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pb-4 border-b border-line">
-              <p className="font-sans font-medium text-ui text-ink" role="status" aria-live="polite">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pb-5 border-b border-line">
+              <p className="font-medium text-ui" role="status" aria-live="polite">
                 {ready ? t.results(results.length, catalogueEntries.length) : t.results(catalogueEntries.length, catalogueEntries.length)}
               </p>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -470,7 +467,7 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
                     key={c.key}
                     type="button"
                     onClick={c.clear}
-                    className="tag !bg-stone-soft !border-line !text-ink hover:!border-ink min-h-[32px]"
+                    className="chip !min-h-9 !text-meta !text-ink max-w-full [&]:whitespace-normal text-left"
                     aria-label={`${t.remove}: ${c.label}`}
                   >
                     {c.label}
@@ -478,7 +475,7 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
                   </button>
                 ))}
                 {chips.length > 1 && (
-                  <button type="button" onClick={clearAll} className="font-sans text-meta font-medium text-brand underline underline-offset-4 px-1 min-h-[32px]">
+                  <button type="button" onClick={clearAll} className="link text-meta px-1 min-h-9">
                     {t.clearAll}
                   </button>
                 )}
@@ -494,9 +491,9 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
                 </button>
               </div>
             ) : view === "list" ? (
-              <ul className="grid gap-5 pt-6">
+              <ul className="grid">
                 {results.map((book) => (
-                  <li key={book.slug} data-result className="card p-5 sm:p-7 lg:p-8">
+                  <li key={book.slug} data-result className="py-8 lg:py-10 border-b border-line last:border-0">
                     <BookEntry book={book} locale={locale} headingLevel={2} moreLabel={t.viewBook} />
                   </li>
                 ))}
@@ -511,8 +508,8 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
               </ul>
             )}
 
-            <aside className="mt-10 rounded-[var(--radius-lg)] bg-stone-soft p-6 lg:p-8">
-              <h2 className="font-sans font-medium text-ui text-ink">{t.growingHeading}</h2>
+            <aside className="panel mt-10 p-6 lg:p-8">
+              <h2 className="font-medium text-ui">{t.growingHeading}</h2>
               <p className="meta mt-2">
                 {t.growing}{" "}
                 <a href="mailto:books@panorama-sg.com" className="link">books@panorama-sg.com</a>
@@ -526,25 +523,25 @@ export default function BooksPageClient({ locale }: { locale: Locale }) {
       {/* Mobile filter drawer */}
       {drawerOpen && (
         <div className="lg:hidden fixed inset-0 z-[60]">
-          <div className="absolute inset-0 bg-ink/40" onClick={() => setDrawerOpen(false)} aria-hidden="true" />
+          <div className="absolute inset-0 bg-ink/30 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} aria-hidden="true" />
           <div
             ref={drawerRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="filter-drawer-title"
-            className="absolute inset-y-0 right-0 w-[min(24rem,100%)] bg-paper flex flex-col shadow-[var(--shadow-raise)]"
+            className="absolute inset-x-0 bottom-0 max-h-[88dvh] rounded-t-[var(--radius-xl)] bg-paper flex flex-col shadow-[var(--shadow-raise)] animate-[sheet_480ms_var(--ease-quiet)]"
           >
-            <div className="flex items-center justify-between px-5 h-14 border-b border-line shrink-0">
-              <h2 id="filter-drawer-title" className="font-sans font-medium text-ui text-ink">{t.filtersHeading}</h2>
-              <button type="button" onClick={() => setDrawerOpen(false)} className="inline-flex items-center justify-center h-11 w-11 -mr-3 text-ink-2 hover:text-ink" aria-label={t.close}>
+            <div className="flex items-center justify-between px-5 h-16 shrink-0">
+              <h2 id="filter-drawer-title" className="font-medium text-ui">{t.filtersHeading}</h2>
+              <button type="button" onClick={() => setDrawerOpen(false)} className="btn-icon -mr-3" aria-label={t.close}>
                 <X size={20} aria-hidden="true" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto px-5 py-5">
+            <div className="flex-1 overflow-y-auto px-5 pb-5">
               <FilterGroups locale={locale} query={query} toggle={toggle} idPrefix="drawer" />
             </div>
             <div className="flex items-center justify-between gap-3 px-5 py-4 border-t border-line shrink-0">
-              <button type="button" onClick={() => commit({ ...query, filters: emptyFilters() }, "push")} className="font-sans text-ui font-medium text-brand underline underline-offset-4 min-h-[44px]">
+              <button type="button" onClick={() => commit({ ...query, filters: emptyFilters() }, "push")} className="link text-ui min-h-11">
                 {t.clearAll}
               </button>
               <button type="button" onClick={() => setDrawerOpen(false)} className="btn btn-primary">

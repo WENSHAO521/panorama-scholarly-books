@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CaretLeft, CaretRight, MagnifyingGlassPlus, X } from "@phosphor-icons/react/dist/ssr";
-import BookCover from "@/components/BookCover";
+import Book3D from "@/components/Book3D";
+import Tilt from "@/components/motion/Tilt";
 import type { Book } from "@/data/books";
 import { bookLangTag } from "@/data/books";
 import type { Locale } from "@/lib/locale";
@@ -76,36 +77,34 @@ export default function CoverZoom({
   };
 
   const alt = `${altPrefix}${current.title}`;
-  const frame = "bg-stone rounded-[var(--radius-xl)] px-[14%] py-[14%]";
-
   if (!current.coverImage) {
     return (
-      <div className={frame}>
-        <BookCover book={current} alt={alt} eager />
-      </div>
+      <Tilt>
+        <Book3D book={current} alt={alt} eager />
+      </Tilt>
     );
   }
 
   return (
     <>
-      <div className={`${frame} relative`}>
         <button
           ref={triggerRef}
           type="button"
           onClick={openViewer}
           aria-haspopup="dialog"
           aria-label={`${t.open}${locale === "en" ? ": " : "："}${current.title}`}
-          className="group block w-full cursor-zoom-in rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+          className="group relative block w-full cursor-zoom-in rounded-sm"
         >
-          <BookCover book={current} alt="" eager />
+          <Tilt>
+            <Book3D book={current} eager />
+          </Tilt>
           <span
             aria-hidden="true"
-            className="absolute right-3 bottom-3 inline-flex items-center justify-center w-8 h-8 rounded-full bg-paper/85 text-ink-2 shadow-sm transition-colors group-hover:text-ink"
+            className="absolute right-1 bottom-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/90 text-ink shadow-sm transition-transform duration-500 ease-[var(--ease-spring)] group-hover:scale-[1.12]"
           >
             <MagnifyingGlassPlus size={16} />
           </span>
         </button>
-      </div>
 
       <dialog
         ref={dialogRef}

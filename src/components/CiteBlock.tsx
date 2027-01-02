@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { Check, Copy } from "@phosphor-icons/react/dist/ssr";
+import SlidingPill from "@/components/motion/SlidingPill";
 import type { Locale } from "@/lib/locale";
 
 export interface CitationFormat {
@@ -49,8 +50,8 @@ export default function CiteBlock({ formats, locale }: { formats: CitationFormat
   };
 
   return (
-    <div className="border border-line bg-surface rounded-lg overflow-hidden">
-      <div role="tablist" aria-label={t.formats} className="flex border-b border-line overflow-x-auto no-scrollbar">
+    <div className="panel overflow-hidden">
+      <div role="tablist" aria-label={t.formats} className="flex gap-1 p-2 overflow-x-auto no-scrollbar">
         {formats.map((f, i) => (
           <button
             key={f.id}
@@ -69,17 +70,14 @@ export default function CiteBlock({ formats, locale }: { formats: CitationFormat
               select(next);
               tabRefs.current[next]?.focus();
             }}
-            className={`relative shrink-0 px-5 min-h-[48px] font-sans text-ui transition-colors ${
-              i === active
-                ? "text-brand font-medium after:absolute after:inset-x-3 after:bottom-[-1px] after:h-[2px] after:bg-brand"
-                : "text-ink-2 hover:text-seal"
-            }`}
+            className={`relative isolate shrink-0 px-4 min-h-10 rounded-full text-ui transition-colors cursor-pointer ${i === active ? "text-ink font-medium" : "text-ink-3 hover:text-ink"}`}
           >
+            {i === active && <SlidingPill group={`${baseId}-pill`} className="bg-white shadow-sm" />}
             {f.label}
           </button>
         ))}
       </div>
-      <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${current.id}`} className="p-5 sm:p-6">
+      <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${current.id}`} className="px-5 sm:px-6 pt-3 pb-6">
         <pre
           ref={textRef}
           className={`whitespace-pre-wrap break-words text-ink ${
@@ -89,7 +87,7 @@ export default function CiteBlock({ formats, locale }: { formats: CitationFormat
           {current.text}
         </pre>
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <button type="button" onClick={onCopy} className="btn btn-quiet btn-sm">
+          <button type="button" onClick={onCopy} className="btn btn-primary btn-sm">
             {status === "copied" ? <Check size={16} weight="bold" aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
             {status === "copied" ? t.copied : t.copy}
           </button>

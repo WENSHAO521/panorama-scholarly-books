@@ -29,7 +29,7 @@ export default function ShareButton({ locale, title }: { locale: Locale; title: 
     }
   };
   return (
-    <button type="button" onClick={onClick} className="btn btn-secondary w-full justify-center">
+    <button type="button" onClick={onClick} className="btn btn-secondary w-full">
       {copied ? <Check size={16} aria-hidden="true" /> : <ShareNetwork size={16} aria-hidden="true" />}
       <span aria-live="polite">{copied ? t.copied : t.share}</span>
     </button>

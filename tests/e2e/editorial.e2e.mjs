@@ -104,13 +104,15 @@ test("series overview links to every series page; each page renders in three lan
     const p = await page(390);
     await p.goto(`${BASE}${loc}/book-series/`, { waitUntil: "networkidle" });
     const hrefs = await p.$$eval("main h2 a", (as) => as.map((a) => a.getAttribute("href")));
-    assert.equal(hrefs.length, 7, `${loc} overview`);
+    assert.equal(hrefs.length, 8, `${loc} overview`);
     for (const href of hrefs) {
       assert.match(href, new RegExp(`^${loc}/book-series/[a-z0-9-]+/$`));
       const r = await p.goto(`${BASE}${href}`, { waitUntil: "networkidle" });
       assert.equal(r.status(), 200, href);
       assert.equal(await p.locator("h1").count(), 1, href);
-      assert.ok(await p.locator('a[href^="mailto:"]').count(), `${href} proposal link`);
+      // A series closed to proposals (the classics library) offers no proposal link.
+      const proposals = await p.locator('main a[href^="mailto:"][href*="Proposal"]').count();
+      assert.equal(proposals > 0, !href.includes("panorama-scholarly-classics"), `${href} proposal link`);
       assert.ok((await overflow(p)) <= 0, `${href} overflow at 390`);
       const ld = await p.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => JSON.parse(x.textContent)));
       assert.ok(ld.flat().some((x) => x["@type"] === "BookSeries"), `${href} JSON-LD`);
@@ -157,4 +159,54 @@ test("breadcrumb JSON-LD on book, series and author pages", async () => {
     const hreflang = await p.$$eval('link[rel="alternate"][hreflang]', (ls) => ls.map((l) => l.getAttribute("hreflang")));
     for (const h of ["en", "zh-Hant", "zh-Hans", "x-default"]) assert.ok(hreflang.includes(h), `${path} ${h}`);
   }
+});
+
+// ─── January 2027 redesign ─────────────────────────────────────────────────
+
+test("author guidelines: ticked documents survive a reload and fill the email", async () => {
+  const p = await page(390);
+  await p.goto(`${BASE}/for-authors/`, { waitUntil: "networkidle" });
+  const list = p.locator("#required-documents");
+  await list.getByText("Author or editor CV").click();
+  assert.match(await list.innerText(), /1 of 9 ready/);
+  await p.reload({ waitUntil: "networkidle" });
+  assert.match(await list.innerText(), /1 of 9 ready/);
+  const body = new URL(await list.locator("a.btn").getAttribute("href")).searchParams.get("body");
+  assert.match(body, /Attached:\n- Author or editor CV\n\nTo follow:/);
+  assert.deepEqual(p.errors, []);
+});
+
+test("contact: choosing the publishing enquiry opens its fields; every field has a label", async () => {
+  const p = await page(390);
+  await p.goto(`${BASE}/contact/`, { waitUntil: "networkidle" });
+  assert.equal(await p.getByLabel("Proposed book title").count(), 0);
+  await p.getByRole("radio", { name: "Book publishing inquiry" }).check();
+  assert.ok(await p.getByLabel("Proposed book title").isVisible());
+  const unlabelled = await p.$$eval("main :is(input, select, textarea)", (els) => els.filter((e) => !e.labels?.length).length);
+  assert.equal(unlabelled, 0);
+});
+
+test("header panels open by keyboard and close with Escape", async () => {
+  const p = await page();
+  await p.goto(`${BASE}/`, { waitUntil: "networkidle" });
+  const button = p.getByRole("banner").getByRole("button", { name: "Publish", exact: false }).first();
+  await button.focus();
+  await p.keyboard.press("Enter");
+  assert.equal(await button.getAttribute("aria-expanded"), "true");
+  await p.keyboard.press("Escape");
+  assert.equal(await button.getAttribute("aria-expanded"), "false");
+  assert.ok(await button.evaluate((el) => el === document.activeElement));
+});
+
+test("no page scrolls sideways, and motion can be turned off", async () => {
+  const paths = ["/", "/books/", "/book-series/", "/authors/", "/for-authors/", "/publishing-services/", "/distribution/", "/faq/", "/about/", "/news/", "/contact/", "/policies/", "/policies/copyright/"];
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 800 }, reducedMotion: "reduce" });
+  const p = await ctx.newPage();
+  for (const path of paths) {
+    await p.goto(`${BASE}${path}`, { waitUntil: "load" });
+    assert.ok((await overflow(p)) <= 0, `${path} overflows at 320`);
+    assert.equal(await p.locator('[data-reveal="wait"]').count(), 0, `${path} hides content`);
+    assert.equal(await p.locator("main main").count(), 0, `${path} nests main`);
+  }
+  await ctx.close();
 });

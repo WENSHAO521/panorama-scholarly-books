@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Container from "@/components/Container";
+import SectionNav, { DocLayout, DocSection } from "@/components/SectionNav";
 import Breadcrumb, { breadcrumbLabel } from "@/components/Breadcrumb";
 import { usePathname } from "next/navigation";
 import { localeHref, type Locale } from "@/lib/locale";
@@ -37,59 +37,46 @@ export default function PolicyLayout({ content, locale }: { content: PolicyConte
   return (
     <>
       <Breadcrumb label={breadcrumbLabel[locale]} trail={[{ label: c.others, href: localeHref("/policies", locale) }]} current={content.title[locale]} />
-      <section className="pt-8 pb-2 lg:pt-12 lg:pb-4">
-        <Container>
-          <h1 className="type-h1 mb-3">{content.title[locale]}</h1>
-          <p className="font-sans text-meta text-ink-3">{c.lastUpdated} {content.updated[locale]}</p>
-        </Container>
-      </section>
-      <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 pt-12 pb-12 lg:pt-16 lg:pb-16">
-          <aside className="hidden lg:block lg:col-span-3">
-            <div className="sticky top-24 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft">
-              <p className="eyebrow mb-4">{c.others}</p>
-              <ul className="flex flex-col gap-2">
-                {policies.map((p) => {
-                  const active = pathname.endsWith(p.href);
-                  return (
-                    <li key={p.href}>
-                      <Link
-                        href={localeHref(p.href, locale)}
-                        aria-current={active ? "page" : undefined}
-                        className={`text-body transition-colors ${active ? "text-brand font-semibold" : "text-ink-2 hover:text-seal"}`}
-                      >
-                        {p.title[locale]}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
+      <header className="site-container pt-10 pb-14 lg:pt-16 lg:pb-20 enter">
+        <h1 className="type-h1">{content.title[locale]}</h1>
+        <p className="meta mt-3">{c.lastUpdated} {content.updated[locale]}</p>
+      </header>
+      <DocLayout
+        nav={
+          <SectionNav label={c.contents} items={content.sections.map((s, i) => ({ id: `s${i + 1}`, label: s.heading[locale] }))}>
+            <p className="eyebrow mb-3">{c.others}</p>
+            <ul className="grid gap-2.5 text-ui">
+              {policies.filter((p) => !pathname.endsWith(p.href)).map((p) => (
+                <li key={p.href}><Link href={localeHref(p.href, locale)} className="draw text-ink-2 hover:text-ink">{p.title[locale]}</Link></li>
+              ))}
+            </ul>
+          </SectionNav>
+        }
+      >
+        {content.sections.map((s, i) => (
+          <DocSection key={i} id={`s${i + 1}`} title={s.heading[locale]}>
+            <div className="grid gap-5 text-ink-2 max-w-[46em]">
+              {s.blocks.map((b, j) =>
+                b.type === "p" ? (
+                  <p key={j}>{b.content[locale]}</p>
+                ) : (
+                  <ul key={j} className="dash-list">
+                    {b.items.map((item, k) => <li key={k}>{item[locale]}</li>)}
+                  </ul>
+                ),
+              )}
             </div>
-          </aside>
-          <main className="lg:col-span-8 lg:col-start-5 text-body text-ink-2 leading-relaxed flex flex-col gap-12">
-            {content.sections.map((s, i) => (
-              <section key={i}>
-                <h2 className="type-h2 mb-5">{s.heading[locale]}</h2>
-                {s.blocks.map((b, j) =>
-                  b.type === "p" ? (
-                    <p key={j} className="mb-4 last:mb-0">
-                      {b.content[locale]}
-                    </p>
-                  ) : (
-                    <ul key={j} className="border-t border-line mb-5 last:mb-0">
-                      {b.items.map((item, k) => (
-                        <li key={k} className="border-b border-line py-3">
-                          {item[locale]}
-                        </li>
-                      ))}
-                    </ul>
-                  )
-                )}
-              </section>
+          </DocSection>
+        ))}
+        <nav aria-label={c.others} className="lg:hidden">
+          <p className="type-h3 mb-3">{c.others}</p>
+          <ul className="records">
+            {policies.filter((p) => !pathname.endsWith(p.href)).map((p) => (
+              <li key={p.href}><Link href={localeHref(p.href, locale)} className="block py-3.5">{p.title[locale]}</Link></li>
             ))}
-          </main>
-        </div>
-      </Container>
+          </ul>
+        </nav>
+      </DocLayout>
     </>
   );
 }

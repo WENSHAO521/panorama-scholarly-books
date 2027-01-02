@@ -43,7 +43,7 @@ export default function TableOfContents({ nodes, locale, bookLanguage }: { nodes
     const minor = node.type === "section" || node.type === "subsection";
     const listId = `toc-${node.id}`;
     const titleClass = group
-      ? "font-serif font-semibold text-ink text-body"
+      ? "font-serif font-medium text-ink text-lead"
       : minor
         ? "font-serif text-ink-2 text-ui"
         : "font-serif text-ink text-body";

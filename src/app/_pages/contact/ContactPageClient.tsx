@@ -1,7 +1,7 @@
 "use client";
 
 import Container from "@/components/Container";
-import PageHeader, { Photo } from "@/components/PageHeader";
+import PageHeader from "@/components/PageHeader";
 import ContactForm from "./ContactForm";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import type { Locale } from "@/lib/locale";
@@ -65,35 +65,27 @@ export default function ContactPageClient({ locale }: { locale: Locale }) {
   return (
     <>
       <AnnouncementBanner locale={locale} />
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="book-stack" ratio="4 / 3" priority />} />
+      <PageHeader title={t.heading} lede={t.subheading} />
 
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 pt-6 pb-8 lg:pt-10">
-          <aside className="lg:col-span-3 mb-12 lg:mb-0">
-            <dl className="sticky top-24 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft flex flex-col gap-8">
-              <div>
-                <dt className="eyebrow mb-2">{t.email}</dt>
-                <dd>
-                  <a href="mailto:books@panorama-sg.com" className="link font-medium break-all">
-                    books@panorama-sg.com
-                  </a>
-                  <p className="font-sans text-meta text-ink-3 mt-1">{t.allInquiries}</p>
-                </dd>
-              </div>
-              <div className="border-t border-line pt-6">
-                <dt className="eyebrow mb-2">{t.location}</dt>
-                <dd className="text-body text-ink-2 leading-relaxed">{t.address}</dd>
-              </div>
-              <div className="border-t border-line pt-6">
-                <dt className="eyebrow mb-2">{t.responseTime}</dt>
-                <dd className="text-body text-ink-2 leading-relaxed">{t.responseTimeText}</dd>
-              </div>
-            </dl>
-          </aside>
-
-          <main className="lg:col-span-8 lg:col-start-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-12 items-start">
+          <dl className="lg:col-span-4 lg:sticky lg:top-28 records">
+            <div className="py-6 first:pt-5">
+              <dt className="meta mb-1">{t.email} · {t.allInquiries}</dt>
+              <dd><a href="mailto:books@panorama-sg.com" className="link text-lead break-all">books@panorama-sg.com</a></dd>
+            </div>
+            <div className="py-6">
+              <dt className="meta mb-1">{t.location}</dt>
+              <dd>{t.address}</dd>
+            </div>
+            <div className="py-6">
+              <dt className="meta mb-1">{t.responseTime}</dt>
+              <dd className="text-ink-2">{t.responseTimeText}</dd>
+            </div>
+          </dl>
+          <div className="lg:col-span-8 min-w-0">
             <ContactForm locale={locale} />
-          </main>
+          </div>
         </div>
       </Container>
     </>

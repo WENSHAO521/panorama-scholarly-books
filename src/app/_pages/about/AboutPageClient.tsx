@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import Container from "@/components/Container";
-import PageHeader, { Photo } from "@/components/PageHeader";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import ScrollWords from "@/components/motion/ScrollWords";
+import SectionNav, { DocLayout, DocSection } from "@/components/SectionNav";
+import PageHeader from "@/components/PageHeader";
 import { localeHref, type Locale } from "@/lib/locale";
 
 const copy = {
@@ -152,14 +154,9 @@ const copy = {
   },
 } as const;
 
-const h2 = "type-h2 mb-6 scroll-mt-24";
-
-const para = "text-body text-ink-2 leading-relaxed";
-
 export default function AboutPageClient({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const sections = [
-    { id: "mission", label: t.missionHeading },
     { id: "scope", label: t.scopeHeading },
     { id: "publisher", label: t.publisherInfoHeading },
     { id: "standards", label: t.standardsHeading },
@@ -169,86 +166,53 @@ export default function AboutPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="ut-reading-room" ratio="4 / 3" priority />} />
+      <PageHeader title={t.heading} lede={t.subheading} photo="ut-reading-room" />
 
-      <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 pt-6 pb-8 lg:pt-10">
-          <aside className="hidden lg:block lg:col-span-3">
-            <div className="sticky top-24 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft">
-              <p className="eyebrow mb-4">{t.onThisPage}</p>
-              <ul className="flex flex-col gap-2">
-                {sections.map((s) => (
-                  <li key={s.id}>
-                    <a href={`#${s.id}`} className="text-body text-ink-2 hover:text-seal transition-colors">
-                      {s.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
-
-          <main className="lg:col-span-8 lg:col-start-5 flex flex-col gap-14 lg:gap-16">
-            <section>
-              <h2 id="mission" className={h2}>{t.missionHeading}</h2>
-              <p className="font-serif text-h4 text-ink leading-snug mb-6">{t.missionP1}</p>
-              <p className={para}>{t.missionP2}</p>
-            </section>
-
-            <section>
-              <h2 id="scope" className={h2}>{t.scopeHeading}</h2>
-              <p className={`${para} mb-6`}>{t.scopeIntro}</p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 border-t border-line">
-                {t.fields.map((field) => (
-                  <li key={field} className={`${para} border-b border-line py-3`}>{field}</li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <h2 id="publisher" className={h2}>{t.publisherInfoHeading}</h2>
-              <dl className="border-t border-line">
-                {t.publisherInfo.map(([label, value]) => (
-                  <div key={label} className="grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-1 border-b border-line py-4">
-                    <dt className="font-sans text-meta text-ink-3 sm:pt-0.5">{label}</dt>
-                    <dd className="text-body text-ink sm:col-span-2 break-words">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-
-            <section>
-              <h2 id="standards" className={h2}>{t.standardsHeading}</h2>
-              <p className={`${para} mb-5`}>{t.standardsP1}</p>
-              <p className={`${para} mb-6`}>{t.standardsP2}</p>
-              <Link href={localeHref("/policies", locale)} className="btn btn-secondary">
-                {t.readPolicies}
-              </Link>
-            </section>
-
-            <section>
-              <h2 id="relationship" className={h2}>{t.relationshipHeading}</h2>
-              <p className={`${para} mb-5`}>{t.relationshipP1}</p>
-              <p className={para}>{t.relationshipP2}</p>
-            </section>
-
-            <section>
-              <h2 id="contact" className={h2}>{t.contactHeading}</h2>
-              <div className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <p className="font-sans text-meta text-ink-3 mb-1">{t.booksDepartment}</p>
-                  <a href="mailto:books@panorama-sg.com" className="link font-serif text-lead break-all">
-                    books@panorama-sg.com
-                  </a>
-                </div>
-                <Link href={localeHref("/contact", locale)} className="btn btn-primary shrink-0 text-center">
-                  {t.contactUs}
-                </Link>
-              </div>
-            </section>
-          </main>
+      <section id="mission" aria-labelledby="h-mission" className="site-container pt-4 lg:pt-10 pb-20 lg:pb-32">
+        <h2 id="h-mission" className="meta">{t.missionHeading}</h2>
+        <ScrollWords text={t.missionP1} className="type-display max-w-[22em] mt-4" />
+        <div className="grid lg:grid-cols-12 gap-x-12 mt-10 lg:mt-16">
+          <p className="prose-reading lg:col-span-8 lg:col-start-5">{t.missionP2}</p>
         </div>
-      </Container>
+      </section>
+
+      <DocLayout nav={<SectionNav label={t.onThisPage} items={sections} />}>
+        <DocSection id="scope" title={t.scopeHeading} lead={t.scopeIntro}>
+          <ul className="grid sm:grid-cols-2 gap-x-10 border-t border-line">
+            {t.fields.map((field) => <li key={field} className="py-4 border-b border-line">{field}</li>)}
+          </ul>
+        </DocSection>
+
+        <DocSection id="publisher" title={t.publisherInfoHeading}>
+          <dl className="records">
+            {t.publisherInfo.map(([label, value]) => (
+              <div key={label} className="grid grid-cols-1 sm:grid-cols-[13rem_minmax(0,1fr)] gap-x-8 gap-y-0.5 py-4">
+                <dt className="meta sm:pt-0.5">{label}</dt>
+                <dd className="break-words">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </DocSection>
+
+        <DocSection id="standards" title={t.standardsHeading}>
+          <div className="prose-reading"><p>{t.standardsP1}</p><p>{t.standardsP2}</p></div>
+          <Link href={localeHref("/policies", locale)} className="btn btn-secondary mt-6">{t.readPolicies}<ArrowRight size={15} aria-hidden="true" /></Link>
+        </DocSection>
+
+        <DocSection id="relationship" title={t.relationshipHeading}>
+          <div className="prose-reading"><p>{t.relationshipP1}</p><p>{t.relationshipP2}</p></div>
+        </DocSection>
+
+        <DocSection id="contact" title={t.contactHeading}>
+          <div className="panel p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div>
+              <p className="meta">{t.booksDepartment}</p>
+              <a href="mailto:books@panorama-sg.com" className="link text-lead break-all">books@panorama-sg.com</a>
+            </div>
+            <Link href={localeHref("/contact", locale)} className="btn btn-primary shrink-0">{t.contactUs}</Link>
+          </div>
+        </DocSection>
+      </DocLayout>
     </>
   );
 }

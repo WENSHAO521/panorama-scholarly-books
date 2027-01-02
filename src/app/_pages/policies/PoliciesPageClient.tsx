@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import SpotlightGroup from "@/components/motion/Spotlight";
 import Container from "@/components/Container";
-import PageHeader, { Photo } from "@/components/PageHeader";
+import PageHeader from "@/components/PageHeader";
 import { localeHref, type Locale } from "@/lib/locale";
 
 export const policies = [
@@ -109,56 +111,36 @@ export default function PoliciesPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="picton-reading-room" ratio="4 / 3" priority />} />
+      <PageHeader title={t.heading} lede={t.subheading} photo="picton-reading-room" />
 
       <Container>
-        <div className="pt-6 pb-8 lg:pt-10">
-          <p className="font-serif text-lead text-ink-2 leading-relaxed max-w-[40em] mb-10 lg:mb-12">
-            {t.intro}
-          </p>
+        <p className="lede max-w-[44em] mb-10 lg:mb-14">{t.intro}</p>
 
-          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {policies.map((policy, i) => (
-              <li key={policy.href}>
-                <Link
-                  href={localeHref(policy.href, locale)}
-                  className="card group flex h-full flex-col p-6 lg:p-8"
-                >
-                  <span className="font-sans text-meta text-ink-3 tabular-nums mb-4">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <p className="type-h3 mb-3">
-                    {policy.title[locale]}
-                  </p>
-                  <p className="text-body text-ink-2 leading-relaxed mb-6">
-                    {policy.desc[locale]}
-                  </p>
-                  <span className="mt-auto flex items-center justify-between gap-4 border-t border-line pt-4">
-                    <span className="font-sans text-meta text-ink-3">
-                      {t.updated} {policy.updated}
-                    </span>
-                    <span className="font-sans text-meta text-brand"><span className="draw">{t.readPolicy}</span></span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <SpotlightGroup as="ul" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {policies.map((policy) => (
+            <li key={policy.href} className="grid">
+              <Link href={localeHref(policy.href, locale)} className="spot group flex flex-col p-6 lg:p-8 md:min-h-64">
+                <h2 className="type-h3 text-lead">{policy.title[locale]}</h2>
+                <p className="text-ui text-ink-2 mt-3 mb-8 leading-[1.8]">{policy.desc[locale]}</p>
+                <span className="mt-auto flex items-center justify-between gap-4">
+                  <span className="link-arrow">{t.readPolicy}<ArrowRight size={14} aria-hidden="true" /></span>
+                  <span className="meta">{t.updated} {policy.updated}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </SpotlightGroup>
 
-          <div className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 mt-12 lg:mt-16 flex flex-col md:flex-row md:items-center justify-between gap-x-10 gap-y-5">
-            <div className="min-w-0">
-              <p className="text-body text-ink-2 leading-relaxed">
-                {t.contactPrefix}{" "}
-                <a href="mailto:books@panorama-sg.com?subject=Policy Inquiry" className="link">
-                  books@panorama-sg.com
-                </a>
-                {locale === "en" ? "." : "。"}
-              </p>
-              <p className="meta mt-1.5">{t.contactSuffix}</p>
-            </div>
-            <Link href={localeHref("/contact", locale)} className="btn btn-secondary shrink-0 self-start md:self-auto">
-              {t.contactButton}
-            </Link>
+        <div className="border-t border-line mt-14 lg:mt-20 pt-8 flex flex-col md:flex-row md:items-center justify-between gap-x-10 gap-y-5">
+          <div className="min-w-0">
+            <p>
+              {t.contactPrefix}{" "}
+              <a href="mailto:books@panorama-sg.com?subject=Policy%20Inquiry" className="link">books@panorama-sg.com</a>
+              {locale === "en" ? "." : "。"}
+            </p>
+            <p className="meta mt-1.5">{t.contactSuffix}</p>
           </div>
+          <Link href={localeHref("/contact", locale)} className="btn btn-secondary shrink-0 self-start md:self-auto">{t.contactButton}</Link>
         </div>
       </Container>
     </>

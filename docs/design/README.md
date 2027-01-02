@@ -1,5 +1,26 @@
 # Panorama Scholarly Books: Redesign Notes
 
+## January 2027: the bound book (current)
+
+This section describes the site as it is now. The sections below it are the record of earlier designs.
+
+**Idea.** Pages are white. Colour comes only from binding cloth: each work has one cloth (`src/data/cloth.ts`, at least 6.4:1 against white text) and it appears wherever that title is shown. A new work without an entry uses the default cloth. The publisher speaks in sans (Hanken Grotesk, Noto Sans), the books in serif (Newsreader, Noto Serif).
+
+**Shape.** Controls are pills. Surfaces have 18px or 26px corners. Covers keep a near-square edge. Main buttons are ink. Crimson is for links, the selected state, focus and the logo.
+
+**Building blocks**
+
+| Piece | File | Use |
+|---|---|---|
+| Book with real thickness (from the page count) | `Book3D.tsx` | home, book page, cards, lists |
+| Cloth stage and tile | `.cloth`, `.cloth-tile` | home hero, book page, cards |
+| Page opening, optional wide photo | `PageHeader.tsx` | photo only on pages about the house |
+| Index beside long text | `SectionNav.tsx` (`DocLayout`, `DocSection`) | book page, guidelines, fees, policies, FAQ, about |
+| Folding rows | `details.fold` | FAQ, catalogue filters |
+| Submission checklist | `SubmissionChecklist.tsx` | author guidelines; ticks stay on the device |
+
+**Motion** comes from published components, adapted in `src/components/motion/` and listed in `THIRD_PARTY_NOTICES.md`. Use one of these before writing a new effect. Content is always in the server HTML and visible without JavaScript, and `prefers-reduced-motion` turns movement off.
+
 This document covers the redesign brief stages A–F (audit, direction, foundations, components, states, handoff). The design is implemented in code, so the running site is the reference. Every token and component named here exists in `src/`.
 
 ---

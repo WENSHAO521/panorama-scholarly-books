@@ -1,3 +1,4 @@
+import { clothOf } from "@/data/cloth";
 import type { Book } from "@/data/books";
 import { bookCredit, bookLangTag } from "@/data/books";
 
@@ -32,18 +33,19 @@ export default function BookCover({ book, alt = "", eager = false, className = "
 
   return (
     <div
-      className={`book-frame aspect-[2/3] bg-brand text-on-brand flex flex-col justify-between p-[9%] ${className}`}
+      className={`book-frame aspect-[2/3] text-white flex flex-col justify-between p-[9%] ${className}`}
+      style={{ backgroundColor: clothOf(book.workId) }}
       role={alt ? "img" : undefined}
       aria-label={alt || undefined}
     >
       <div lang={bookLangTag(book)}>
-        <span className="block w-8 h-[2px] bg-accent mb-[12%]" aria-hidden="true" />
+        <span className="block w-8 h-[2px] bg-white/60 mb-[12%]" aria-hidden="true" />
         <p className="font-serif text-lead leading-tight">{book.title}</p>
-        {book.subtitle && <p className="font-serif text-on-brand-2 text-meta mt-3 leading-snug">{book.subtitle}</p>}
+        {book.subtitle && <p className="font-serif text-white/80 text-meta mt-3 leading-snug">{book.subtitle}</p>}
       </div>
       <div>
         <p className="font-sans text-meta" lang={bookLangTag(book)}>{bookCredit(book)}</p>
-        <p className="font-sans text-caption text-on-brand-2 mt-3">Panorama Scholarly Books</p>
+        <p className="font-sans text-caption text-white/80 mt-3">Panorama Scholarly Books</p>
       </div>
     </div>
   );

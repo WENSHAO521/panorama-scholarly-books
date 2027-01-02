@@ -63,8 +63,6 @@ const copy = {
     successBody:
       "Your enquiry has been received by Panorama Scholarly Books and will be answered within 5–7 business days. Submission of this inquiry does not constitute acceptance for publication, ISBN assignment or a publishing agreement.",
     submitAnother: "Submit another inquiry",
-    selectInquiryHeading: "Select your inquiry type",
-    sendEmail: "Send email",
     contactFormHeading: "Contact form",
     contactFormNote:
       "All fields marked with an asterisk are required. Submission of this form does not constitute acceptance for publication, ISBN assignment or a publishing agreement.",
@@ -77,7 +75,6 @@ const copy = {
     country: "Country or region",
     countryPlaceholder: "Country or region",
     inquiryType: "Inquiry type *",
-    selectInquiryType: "Select inquiry type",
     publishingDetailsHeading: "Publishing assessment details",
     bookTitle: "Proposed book title",
     bookTitlePlaceholder: "Working title and subtitle",
@@ -125,8 +122,6 @@ const copy = {
     successBody:
       "Panorama Scholarly Books 已收到閣下的諮詢，將於5至7個工作日內回覆。提交本諮詢並不構成錄用決定、ISBN 分配或出版協議。",
     submitAnother: "提交另一項諮詢",
-    selectInquiryHeading: "選擇諮詢類型",
-    sendEmail: "發送電郵",
     contactFormHeading: "聯絡表格",
     contactFormNote: "標有星號的欄位為必填。提交本表格並不構成錄用決定、ISBN 分配或出版協議。",
     name: "姓名 *",
@@ -138,7 +133,6 @@ const copy = {
     country: "國家或地區",
     countryPlaceholder: "國家或地區",
     inquiryType: "諮詢類型 *",
-    selectInquiryType: "選擇諮詢類型",
     publishingDetailsHeading: "出版評估詳情",
     bookTitle: "擬出版書名",
     bookTitlePlaceholder: "暫定書名及副書名",
@@ -183,8 +177,6 @@ const copy = {
     successBody:
       "Panorama Scholarly Books 已收到您的咨询，将于5至7个工作日内回复。提交本咨询并不构成录用决定、ISBN 分配或出版协议。",
     submitAnother: "提交另一项咨询",
-    selectInquiryHeading: "选择咨询类型",
-    sendEmail: "发送电邮",
     contactFormHeading: "联系表格",
     contactFormNote: "标有星号的栏位为必填。提交本表格并不构成录用决定、ISBN 分配或出版协议。",
     name: "姓名 *",
@@ -196,7 +188,6 @@ const copy = {
     country: "国家或地区",
     countryPlaceholder: "国家或地区",
     inquiryType: "咨询类型 *",
-    selectInquiryType: "选择咨询类型",
     publishingDetailsHeading: "出版评估详情",
     bookTitle: "拟出版书名",
     bookTitlePlaceholder: "暂定书名及副书名",
@@ -267,8 +258,8 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
   if (status === "success") {
     return (
-      <div className="border border-line p-8 md:p-12 rounded-lg">
-        <p className="font-serif text-h4 text-ink font-medium mb-3">{t.successTitle}</p>
+      <div className="panel p-8 md:p-12 enter" role="status">
+        <p className="type-h2 mb-3">{t.successTitle}</p>
         <p className="text-body text-ink-2 mb-6 leading-relaxed">
           {t.successBody}
         </p>
@@ -284,26 +275,6 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
   return (
     <>
-      {/* Inquiry type quick-links */}
-      <section className="mb-14 lg:mb-16">
-        <h2 className="type-h2 mb-6">
-          {t.selectInquiryHeading}
-        </h2>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {inquiryTypes.map((item) => (
-            <li key={item.subject} className="sm:odd:last:col-span-2">
-              <a
-                href={`mailto:books@panorama-sg.com?subject=${encodeURIComponent(item.subject)}`}
-                className="card group flex h-full items-center justify-between gap-4 px-5 py-4"
-              >
-                <span className="text-body text-ink font-medium">{item.label[locale]}</span>
-                <span className="font-sans text-meta text-brand shrink-0"><span className="draw">{t.sendEmail}</span></span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {/* Contact form */}
       <section>
         <h2 className="type-h2 mb-2">{t.contactFormHeading}</h2>
@@ -311,27 +282,43 @@ export default function ContactForm({ locale }: { locale: Locale }) {
           {t.contactFormNote}
         </p>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5 rounded-[var(--radius-lg)] bg-stone-soft p-5 sm:p-8">
+        <form onSubmit={handleSubmit} className="panel flex flex-col gap-7 p-5 sm:p-8 lg:p-10">
+          <fieldset>
+            <legend className="text-ui font-medium mb-3">{t.inquiryType}</legend>
+            <div className="flex flex-wrap gap-2">
+              {inquiryTypes.map((item) => (
+                <label key={item.subject} className="chip relative !bg-white cursor-pointer hover:!bg-stone has-checked:!bg-ink has-checked:!text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand">
+                  <input
+                    type="radio"
+                    name="subject"
+                    value={item.subject}
+                    required
+                    checked={inquiryType === item.subject}
+                    onChange={() => setInquiryType(item.subject)}
+                    className="absolute inset-0 opacity-0 cursor-pointer"
+                  />
+                  {item.label[locale]}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="flex flex-col gap-1.5">
-              <label className="eyebrow">
-                {t.name}
-              </label>
+              <label htmlFor="cf-name" className="text-ui font-medium">{t.name}</label>
               <input
                 type="text"
-                name="name"
+                id="cf-name" name="name"
                 required
                 className="field"
                 placeholder={t.namePlaceholder}
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="eyebrow">
-                {t.email}
-              </label>
+              <label htmlFor="cf-email" className="text-ui font-medium">{t.email}</label>
               <input
                 type="email"
-                name="email"
+                id="cf-email" name="email"
                 required
                 className="field"
                 placeholder={t.emailPlaceholder}
@@ -341,73 +328,45 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="flex flex-col gap-1.5">
-              <label className="eyebrow">
-                {t.institution}
-              </label>
+              <label htmlFor="cf-institution" className="text-ui font-medium">{t.institution}</label>
               <input
                 type="text"
-                name="institution"
+                id="cf-institution" name="institution"
                 className="field"
                 placeholder={t.institutionPlaceholder}
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="eyebrow">
-                {t.country}
-              </label>
+              <label htmlFor="cf-country" className="text-ui font-medium">{t.country}</label>
               <input
                 type="text"
-                name="country"
+                id="cf-country" name="country"
                 className="field"
                 placeholder={t.countryPlaceholder}
               />
             </div>
           </div>
 
-          <div className="flex flex-col gap-1.5">
-            <label className="eyebrow">
-              {t.inquiryType}
-            </label>
-            <select
-              name="subject"
-              required
-              value={inquiryType}
-              onChange={(e) => setInquiryType(e.target.value)}
-              className="field field-select"
-            >
-              <option value="">{t.selectInquiryType}</option>
-              {inquiryTypes.map((item) => (
-                <option key={item.subject} value={item.subject}>
-                  {item.label[locale]}
-                </option>
-              ))}
-            </select>
-          </div>
-
           {isPublishingInquiry && (
-            <div className="rounded-[var(--radius-md)] border border-line bg-paper p-5 md:p-6 flex flex-col gap-5">
-              <p className="eyebrow">
+            <div className="border-y border-line py-7 flex flex-col gap-6 enter">
+              <p className="type-h3">
                 {t.publishingDetailsHeading}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-1.5">
-                  <label className="eyebrow">
-                    {t.bookTitle}
-                  </label>
+                  <label htmlFor="cf-book_title" className="text-ui font-medium">{t.bookTitle}</label>
                   <input
                     type="text"
-                    name="book_title"
+                    id="cf-book_title" name="book_title"
                     className="field"
                     placeholder={t.bookTitlePlaceholder}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="eyebrow">
-                    {t.bookType}
-                  </label>
+                  <label htmlFor="cf-book_type" className="text-ui font-medium">{t.bookType}</label>
                   <select
-                    name="book_type"
+                    id="cf-book_type" name="book_type"
                     defaultValue=""
                     className="field field-select"
                   >
@@ -421,23 +380,19 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-1.5">
-                  <label className="eyebrow">
-                    {t.subjectArea}
-                  </label>
+                  <label htmlFor="cf-subject_area" className="text-ui font-medium">{t.subjectArea}</label>
                   <input
                     type="text"
-                    name="subject_area"
+                    id="cf-subject_area" name="subject_area"
                     className="field"
                     placeholder={t.subjectAreaPlaceholder}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="eyebrow">
-                    {t.manuscriptLanguage}
-                  </label>
+                  <label htmlFor="cf-manuscript_language" className="text-ui font-medium">{t.manuscriptLanguage}</label>
                   <input
                     type="text"
-                    name="manuscript_language"
+                    id="cf-manuscript_language" name="manuscript_language"
                     className="field"
                     placeholder={t.manuscriptLanguagePlaceholder}
                   />
@@ -446,34 +401,28 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 <div className="flex flex-col gap-1.5">
-                  <label className="eyebrow">
-                    {t.wordCount}
-                  </label>
+                  <label htmlFor="cf-word_count" className="text-ui font-medium">{t.wordCount}</label>
                   <input
                     type="text"
-                    name="word_count"
+                    id="cf-word_count" name="word_count"
                     className="field"
                     placeholder={t.wordCountPlaceholder}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="eyebrow">
-                    {t.pageCount}
-                  </label>
+                  <label htmlFor="cf-page_count" className="text-ui font-medium">{t.pageCount}</label>
                   <input
                     type="text"
-                    name="page_count"
+                    id="cf-page_count" name="page_count"
                     className="field"
                     placeholder={t.pageCountPlaceholder}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="eyebrow">
-                    {t.tablesFigures}
-                  </label>
+                  <label htmlFor="cf-tables_figures_count" className="text-ui font-medium">{t.tablesFigures}</label>
                   <input
                     type="text"
-                    name="tables_figures_count"
+                    id="cf-tables_figures_count" name="tables_figures_count"
                     className="field"
                     placeholder={t.tablesFiguresPlaceholder}
                   />
@@ -482,11 +431,9 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-1.5">
-                  <label className="eyebrow">
-                    {t.manuscriptStatus}
-                  </label>
+                  <label htmlFor="cf-manuscript_status" className="text-ui font-medium">{t.manuscriptStatus}</label>
                   <select
-                    name="manuscript_status"
+                    id="cf-manuscript_status" name="manuscript_status"
                     defaultValue=""
                     className="field field-select"
                   >
@@ -497,11 +444,9 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                   </select>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="eyebrow">
-                    {t.productFormat}
-                  </label>
+                  <label htmlFor="cf-product_format" className="text-ui font-medium">{t.productFormat}</label>
                   <select
-                    name="product_format"
+                    id="cf-product_format" name="product_format"
                     defaultValue=""
                     className="field field-select"
                   >
@@ -515,11 +460,9 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-1.5">
-                  <label className="eyebrow">
-                    {t.publishingPackage}
-                  </label>
+                  <label htmlFor="cf-publishing_package" className="text-ui font-medium">{t.publishingPackage}</label>
                   <select
-                    name="publishing_package"
+                    id="cf-publishing_package" name="publishing_package"
                     defaultValue=""
                     className="field field-select"
                   >
@@ -530,12 +473,10 @@ export default function ContactForm({ locale }: { locale: Locale }) {
                   </select>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="eyebrow">
-                    {t.requiredDate}
-                  </label>
+                  <label htmlFor="cf-required_publication_date" className="text-ui font-medium">{t.requiredDate}</label>
                   <input
                     type="text"
-                    name="required_publication_date"
+                    id="cf-required_publication_date" name="required_publication_date"
                     className="field"
                     placeholder={t.requiredDatePlaceholder}
                   />
@@ -543,24 +484,20 @@ export default function ContactForm({ locale }: { locale: Locale }) {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="eyebrow">
-                  {t.previouslyPublished}
-                </label>
+                <label htmlFor="cf-previously_published" className="text-ui font-medium">{t.previouslyPublished}</label>
                 <input
                   type="text"
-                  name="previously_published"
+                  id="cf-previously_published" name="previously_published"
                   className="field"
                   placeholder={t.previouslyPublishedPlaceholder}
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="eyebrow">
-                  {t.thirdPartyCopyright}
-                </label>
+                <label htmlFor="cf-third_party_copyright" className="text-ui font-medium">{t.thirdPartyCopyright}</label>
                 <input
                   type="text"
-                  name="third_party_copyright"
+                  id="cf-third_party_copyright" name="third_party_copyright"
                   className="field"
                   placeholder={t.thirdPartyCopyrightPlaceholder}
                 />
@@ -568,25 +505,21 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-1.5">
-                  <label className="eyebrow">
-                    {t.uploadProposal}
-                  </label>
+                  <label htmlFor="cf-proposal_file" className="text-ui font-medium">{t.uploadProposal}</label>
                   <input
                     type="file"
-                    name="proposal_file"
+                    id="cf-proposal_file" name="proposal_file"
                     accept=".pdf,.doc,.docx"
-                    className="font-sans text-meta text-ink-2 border border-line rounded-md px-4 py-3 bg-surface file:mr-3 file:border file:border-line file:rounded-md file:bg-stone file:text-ink file:px-3 file:py-1.5 file:font-sans file:text-meta file:cursor-pointer"
+                    className="field !text-meta text-ink-2 file:mr-3 file:border-0 file:rounded-full file:bg-stone-soft file:text-ink file:px-4 file:py-1.5 file:cursor-pointer"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="eyebrow">
-                    {t.uploadManuscript}
-                  </label>
+                  <label htmlFor="cf-manuscript_file" className="text-ui font-medium">{t.uploadManuscript}</label>
                   <input
                     type="file"
-                    name="manuscript_file"
+                    id="cf-manuscript_file" name="manuscript_file"
                     accept=".pdf,.doc,.docx"
-                    className="font-sans text-meta text-ink-2 border border-line rounded-md px-4 py-3 bg-surface file:mr-3 file:border file:border-line file:rounded-md file:bg-stone file:text-ink file:px-3 file:py-1.5 file:font-sans file:text-meta file:cursor-pointer"
+                    className="field !text-meta text-ink-2 file:mr-3 file:border-0 file:rounded-full file:bg-stone-soft file:text-ink file:px-4 file:py-1.5 file:cursor-pointer"
                   />
                 </div>
               </div>
@@ -597,11 +530,9 @@ export default function ContactForm({ locale }: { locale: Locale }) {
           )}
 
           <div className="flex flex-col gap-1.5">
-            <label className="eyebrow">
-              {t.message}
-            </label>
+            <label htmlFor="cf-message" className="text-ui font-medium">{t.message}</label>
             <textarea
-              name="message"
+              id="cf-message" name="message"
               required
               rows={6}
               className="field resize-none"
@@ -614,9 +545,9 @@ export default function ContactForm({ locale }: { locale: Locale }) {
               type="checkbox"
               id="consent"
               required
-              className="mt-1 shrink-0 border-line"
+              className="mt-[0.3em] size-4 shrink-0 accent-[var(--color-ink)]"
             />
-            <label htmlFor="consent" className="font-sans text-meta text-ink-3 leading-relaxed">
+            <label htmlFor="consent" className="text-meta text-ink-2">
               {t.consent}
             </label>
           </div>
@@ -627,15 +558,15 @@ export default function ContactForm({ locale }: { locale: Locale }) {
               id="declaration"
               name="declaration"
               required
-              className="mt-1 shrink-0 border-line"
+              className="mt-[0.3em] size-4 shrink-0 accent-[var(--color-ink)]"
             />
-            <label htmlFor="declaration" className="font-sans text-meta text-ink-3 leading-relaxed">
+            <label htmlFor="declaration" className="text-meta text-ink-2">
               {t.declaration}
             </label>
           </div>
 
           {status === "error" && (
-            <p className="text-body text-brand">
+            <p role="alert" className="text-brand">
               {t.errorMessage}
             </p>
           )}

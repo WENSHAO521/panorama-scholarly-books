@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import Container from "@/components/Container";
-import PageHeader, { Photo } from "@/components/PageHeader";
+import SectionNav, { DocLayout, DocSection } from "@/components/SectionNav";
+import SubmissionChecklist from "@/components/SubmissionChecklist";
+import PageHeader from "@/components/PageHeader";
 import { localeHref, type Locale } from "@/lib/locale";
 
 const acceptedTypes = [
@@ -341,207 +342,85 @@ export default function ForAuthorsPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      {/* Page header */}
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="open-book" ratio="4 / 3" priority />} />
+      <PageHeader title={t.heading} lede={t.subheading} photo="portugal-reading-room" />
 
-      <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 pt-6 pb-8 lg:pt-10">
-          {/* Sidebar */}
-          <aside className="lg:col-span-3 mb-12 lg:mb-0">
-            <div className="sticky top-24 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft">
-              <p className="eyebrow mb-4">
-                {t.onThisPage}
-              </p>
-              <ul className="flex flex-col gap-2">
-                {onThisPage.map((item) => (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      className="text-body text-ink-2 hover:text-seal transition-colors"
-                    >
-                      {item.label[locale]}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <div className="border-t border-line mt-8 pt-8">
-                <p className="text-body text-ink-2 mb-3">
-                  {t.readyToSubmit}
-                </p>
-                <a
-                  href="mailto:books@panorama-sg.com?subject=Book Proposal Inquiry"
-                  className="btn btn-primary"
-                >
-                  {t.contactEditorialTeam}
-                </a>
+      <DocLayout
+        nav={
+          <SectionNav label={t.onThisPage} items={onThisPage.map((i) => ({ id: i.href.slice(1), label: i.label[locale] }))}>
+            <p className="meta mb-3">{t.readyToSubmit}</p>
+            <a href="mailto:books@panorama-sg.com?subject=Book%20Proposal%20Inquiry" className="btn btn-primary btn-sm">{t.contactEditorialTeam}</a>
+          </SectionNav>
+        }
+      >
+        <DocSection id="what-we-publish" title={t.whatWePublish} lead={t.whatWePublishIntro}>
+          <dl className="records">
+            {acceptedTypes.map((item) => (
+              <div key={item.type.en} className="grid grid-cols-1 sm:grid-cols-[13rem_minmax(0,1fr)] gap-x-8 gap-y-1 py-5">
+                <dt className="font-medium">{item.type[locale]}</dt>
+                <dd className="text-ink-2">{item.desc[locale]}</dd>
               </div>
-            </div>
-          </aside>
+            ))}
+          </dl>
+        </DocSection>
 
-          {/* Main content */}
-          <main className="lg:col-span-8 lg:col-start-5">
+        <DocSection id="who-can-submit" title={t.whoCanSubmit} lead={t.whoCanSubmitIntro}>
+          <ul className="grid sm:grid-cols-2 gap-x-10 border-t border-line">
+            {whoCanSubmit.map((item) => <li key={item.en} className="py-4 border-b border-line">{item[locale]}</li>)}
+          </ul>
+        </DocSection>
 
-            {/* What we publish */}
-            <section id="what-we-publish" className="mb-14 scroll-mt-24">
-              <h2 className="type-h2 mb-6">
-                {t.whatWePublish}
-              </h2>
-              <p className="text-body text-ink-2 leading-relaxed mb-8">
-                {t.whatWePublishIntro}
-              </p>
-              <div className="flex flex-col gap-0 border-t border-line">
-                {acceptedTypes.map((item) => (
-                  <div
-                    key={item.type.en}
-                    className="border-b border-line py-5 grid grid-cols-1 sm:grid-cols-3 gap-2"
-                  >
-                    <p className="text-body text-ink font-medium sm:col-span-1">
-                      {item.type[locale]}
-                    </p>
-                    <p className="text-body text-ink-2 leading-relaxed sm:col-span-2">
-                      {item.desc[locale]}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
+        <DocSection id="required-documents" title={t.requiredDocuments} lead={t.submissionsMustInclude}>
+          <SubmissionChecklist items={requiredDocs.map((d) => d[locale])} locale={locale} />
+        </DocSection>
 
-            {/* Who can submit */}
-            <section id="who-can-submit" className="mb-14 scroll-mt-24">
-              <h2 className="type-h2 mb-6">
-                {t.whoCanSubmit}
-              </h2>
-              <p className="text-body text-ink-2 leading-relaxed mb-4">
-                {t.whoCanSubmitIntro}
-              </p>
-              <ul className="flex flex-col gap-2">
-                {whoCanSubmit.map((item) => (
-                  <li key={item.en} className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-3 last:border-0">
-                    <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
-                    {item[locale]}
-                  </li>
-                ))}
-              </ul>
-            </section>
+        <DocSection id="proposal-content" title={t.bookProposalContent} lead={t.proposalContentIntro}>
+          <ul className="dash-list sm:grid-cols-2 gap-x-10 text-ink-2">
+            {proposalContent.map((item) => <li key={item.en}>{item[locale]}</li>)}
+          </ul>
+        </DocSection>
 
-            {/* Required documents */}
-            <section id="required-documents" className="mb-14 scroll-mt-24">
-              <h2 className="type-h2 mb-6">
-                {t.requiredDocuments}
-              </h2>
-              <p className="text-body text-ink-2 mb-6">
-                {t.submissionsMustInclude}
-              </p>
-              <ul className="flex flex-col gap-0 border-t border-line">
-                {requiredDocs.map((doc, i) => (
-                  <li
-                    key={i}
-                    className="text-body text-ink-2 flex gap-3 border-b border-line py-4"
-                  >
-                    <span className="text-ink-3 font-sans shrink-0 tabular-nums text-meta pt-0.5">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    {doc[locale]}
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            {/* Proposal content */}
-            <section id="proposal-content" className="mb-14 scroll-mt-24">
-              <h2 className="type-h2 mb-6">
-                {t.bookProposalContent}
-              </h2>
-              <p className="text-body text-ink-2 leading-relaxed mb-6">
-                {t.proposalContentIntro}
-              </p>
-              <ul className="flex flex-col gap-2">
-                {proposalContent.map((item) => (
-                  <li key={item.en} className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-3 last:border-0">
-                    <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
-                    {item[locale]}
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            {/* Review process */}
-            <section id="review-process" className="mb-14 scroll-mt-24">
-              <h2 className="type-h2 mb-6">
-                {t.reviewProcess}
-              </h2>
-              <div className="flex flex-col gap-0 border-t border-line">
-                {processSteps.map((item, i) => (
-                  <div key={item.step.en} className="border-b border-line py-5 grid grid-cols-1 sm:grid-cols-4 gap-2 items-start">
-                    <div className="sm:col-span-1 flex items-start gap-3">
-                      <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-ink text-paper font-sans text-caption font-semibold tabular-nums shrink-0">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <p className="text-body text-ink font-medium">
-                        {item.step[locale]}
-                      </p>
-                    </div>
-                    <p className="text-body text-ink-2 leading-relaxed sm:col-span-3">
-                      {item.desc[locale]}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Manuscript requirements */}
-            <section id="manuscript-requirements" className="mb-14 scroll-mt-24">
-              <h2 className="type-h2 mb-6">
-                {t.manuscriptRequirementsHeading}
-              </h2>
-              <dl className="flex flex-col border-t border-line">
-                {manuscriptRequirements.map((item) => (
-                  <div key={item.label.en} className="border-b border-line py-5 grid grid-cols-1 sm:grid-cols-4 gap-2">
-                    <dt className="text-body text-ink font-medium">{item.label[locale]}</dt>
-                    <dd className="text-body text-ink-2 leading-relaxed sm:col-span-3">{item.text[locale]}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-
-            {/* Submit */}
-            <section id="submit" className="scroll-mt-24">
-              <h2 className="type-h2 mb-6">
-                {t.submitInquiry}
-              </h2>
-              <p className="text-body text-ink-2 leading-relaxed mb-8">
-                {t.submitIntro}
-              </p>
-              <div className="rounded-[var(--radius-lg)] bg-stone p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <p className="text-body text-ink-2 mb-1">{t.booksEditorialTeam}</p>
-                  <a
-                    href="mailto:books@panorama-sg.com"
-                    className="font-serif text-h4 text-ink hover:text-seal transition-colors"
-                  >
-                    books@panorama-sg.com
-                  </a>
+        <DocSection id="review-process" title={t.reviewProcess}>
+          <ol className="steps">
+            {processSteps.map((item, i) => (
+              <li key={item.step.en}>
+                <span className="step-dot" aria-hidden="true">{i + 1}</span>
+                <div className="pt-1">
+                  <h3 className="type-h3">{item.step[locale]}</h3>
+                  <p className="text-ink-2 mt-1.5 max-w-[42em]">{item.desc[locale]}</p>
                 </div>
-                <a
-                  href="mailto:books@panorama-sg.com?subject=Book Proposal Submission"
-                  className="btn btn-primary shrink-0 text-center"
-                >
-                  {t.submitProposal}
-                </a>
+              </li>
+            ))}
+          </ol>
+        </DocSection>
+
+        <DocSection id="manuscript-requirements" title={t.manuscriptRequirementsHeading}>
+          <dl className="records">
+            {manuscriptRequirements.map((item) => (
+              <div key={item.label.en} className="grid grid-cols-1 sm:grid-cols-[13rem_minmax(0,1fr)] gap-x-8 gap-y-1 py-5">
+                <dt className="font-medium">{item.label[locale]}</dt>
+                <dd className="text-ink-2">{item.text[locale]}</dd>
               </div>
-              <p className="mt-4 font-sans text-meta text-ink-3 leading-relaxed">
-                {t.allowResponse}
-                {locale === "en" ? " " : ""}
-                <Link href={localeHref("/publishing-services", locale)} className="link">
-                  {t.publishingServicesPage}
-                </Link>
-                {locale === "en" ? " " : ""}
-                {t.pageSuffix}
-              </p>
-            </section>
-          </main>
-        </div>
-      </Container>
+            ))}
+          </dl>
+        </DocSection>
+
+        <DocSection id="submit" title={t.submitInquiry} lead={t.submitIntro}>
+          <div className="cloth on-cloth p-6 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div>
+              <p className="meta">{t.booksEditorialTeam}</p>
+              <a href="mailto:books@panorama-sg.com" className="draw text-h3 font-medium mt-1 inline-block break-all">books@panorama-sg.com</a>
+            </div>
+            <a href="mailto:books@panorama-sg.com?subject=Book%20Proposal%20Submission" className="btn btn-primary shrink-0">{t.submitProposal}</a>
+          </div>
+          <p className="meta mt-5">
+            {t.allowResponse}
+            {locale === "en" ? " " : ""}
+            <Link href={localeHref("/publishing-services", locale)} className="link">{t.publishingServicesPage}</Link>
+            {locale === "en" ? " " : ""}
+            {t.pageSuffix}
+          </p>
+        </DocSection>
+      </DocLayout>
     </>
   );
 }
