@@ -1,8 +1,13 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import Book3D from "@/components/Book3D";
+import Reveal from "@/components/motion/Reveal";
+import { clothOf } from "@/data/cloth";
 import Container from "@/components/Container";
-import PageHeader, { Photo } from "@/components/PageHeader";
+import PageHeader from "@/components/PageHeader";
 import { localeHref, type Locale } from "@/lib/locale";
 import { series, seriesTypeLabel } from "@/data/series";
 import { getSeriesBooks } from "@/data/books";
@@ -12,7 +17,7 @@ const copy = {
     eyebrow: "Catalogue",
     heading: "Book series",
     subheading:
-      "Panorama Scholarly Books publishes a number of specialist book series, each with a defined editorial focus and disciplinary scope. All series are currently accepting proposals.",
+      "Panorama Scholarly Books publishes a number of specialist book series, each with a defined editorial focus and disciplinary scope. Each entry states whether the series is open to proposals.",
     aimsScope: "Aims and scope",
     submitToSeries: "Submit a proposal to this series",
     authorGuidelines: "Author guidelines",
@@ -25,7 +30,7 @@ const copy = {
   "zh-Hant": {
     eyebrow: "出版目錄",
     heading: "書系",
-    subheading: "Panorama Scholarly Books 下設多個專題書系，各有明確的編輯方向及學科範圍。目前各書系均在徵稿中。",
+    subheading: "Panorama Scholarly Books 下設多個專題書系，各有明確的編輯方向及學科範圍。各書系的徵稿狀態列於條目之中。",
     aimsScope: "宗旨與範疇",
     submitToSeries: "投稿至本書系",
     authorGuidelines: "作者投稿指南",
@@ -38,7 +43,7 @@ const copy = {
   "zh-Hans": {
     eyebrow: "出版目录",
     heading: "书系",
-    subheading: "Panorama Scholarly Books 下设多个专题书系，各有明确的编辑方向及学科范围。目前各书系均在征稿中。",
+    subheading: "Panorama Scholarly Books 下设多个专题书系，各有明确的编辑方向及学科范围。各书系的征稿状态列于条目之中。",
     aimsScope: "宗旨与范畴",
     submitToSeries: "投稿至本书系",
     authorGuidelines: "作者投稿指南",
@@ -52,90 +57,73 @@ const copy = {
 
 export default function BookSeriesPageClient({ locale }: { locale: Locale }) {
   const t = copy[locale];
+  const joiner = locale === "en" ? ", " : "、";
+  const typesLabel = locale === "en" ? "Accepted book types" : locale === "zh-Hant" ? "收錄類型" : "收录类型";
 
   return (
     <>
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="rylands-enclave" ratio="4 / 3" priority />} />
+      <PageHeader title={t.heading} lede={t.subheading} photo="rylands-enclave" />
 
       <Container>
-        <div className="pb-4 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-10">
-          {/* Index of series, like a press's list of imprints */}
-          <nav aria-label={t.heading} className="hidden lg:block lg:col-span-3">
-            <ol className="sticky top-24 grid gap-1 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft">
-              {series.map((s, i) => (
-                <li key={s.id}>
-                  <a href={`#${s.id}`} className="keep-words grid grid-cols-[2rem_1fr] py-1.5 font-sans text-ui text-ink-2 hover:text-brand transition-colors">
-                    <span className="text-ink-3 tabular-nums text-meta pt-px">{String(i + 1).padStart(2, "0")}</span>
-                    <span>{s.title[locale]}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-
-          <div className="lg:col-span-9 grid gap-6">
-            {series.map((s, i) => (
-              <article key={s.id} id={s.id} className="scroll-mt-24 card p-6 sm:p-8 grid grid-cols-1 md:grid-cols-[3rem_1fr] gap-x-6 gap-y-4">
-                <span className="step-no">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <p className="font-sans text-meta text-ink-3">
-                    {s.status[locale]} · {t.titles(getSeriesBooks(s.id).length)}
-                  </p>
-                  <h2 className="type-h2 mt-2">
-                    <Link href={localeHref(`/book-series/${s.id}`, locale)} className="draw">
-                      {s.title[locale]}
-                    </Link>
+        <div className="records">
+          {series.map((s) => {
+            const href = localeHref(`/book-series/${s.id}`, locale);
+            const books = getSeriesBooks(s.id);
+            return (
+              <Reveal as="article" key={s.id} id={s.id} className="group grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-5 py-10 lg:py-14">
+                <div className="lg:col-span-5">
+                  <p className="meta">{s.status[locale]} · {t.titles(books.length)}</p>
+                  <h2 className="type-h2 mt-2 max-w-[18em]">
+                    <Link href={href} className="draw">{s.title[locale]}</Link>
                   </h2>
-                  <dl className="mt-5 grid gap-4">
-                    <div>
-                      <dt className="meta">{t.aimsScope}</dt>
-                      <dd className="text-ink-2 mt-1">{s.scope[locale]}</dd>
+                  {books.length > 0 && (
+                    <div className="flex gap-3 mt-6">
+                      {books.slice(0, 4).map((b) => (
+                        <Link
+                          key={b.slug}
+                          href={localeHref(`/books/${b.slug}`, locale)}
+                          aria-label={b.title}
+                          className="w-28 rounded-[var(--radius-lg)]"
+                        >
+                          <div className="cloth cloth-tile" style={{ "--cloth": clothOf(b.workId) } as CSSProperties}>
+                            <Book3D book={b} />
+                          </div>
+                        </Link>
+                      ))}
                     </div>
+                  )}
+                </div>
+                <div className="lg:col-span-7">
+                  <p className="prose-reading">{s.scope[locale]}</p>
+                  {!s.closedToProposals && (
+                    <p className="text-ui mt-4">
+                      <span className="text-ink-3">{typesLabel}{locale === "en" ? ": " : "："}</span>
+                      {s.types.map((ty) => seriesTypeLabel(ty, locale)).join(joiner)}
+                    </p>
+                  )}
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-6">
+                    <Link href={href} className="link-arrow">{t.viewSeries}<ArrowRight size={14} aria-hidden="true" /></Link>
                     {!s.closedToProposals && (
-                    <div>
-                      <dt className="meta">{locale === "en" ? "Accepted book types" : locale === "zh-Hant" ? "收錄類型" : "收录类型"}</dt>
-                      <dd className="font-sans text-ui text-ink mt-1">{s.types.map((ty) => seriesTypeLabel(ty, locale)).join(locale === "en" ? ", " : "、")}</dd>
-                    </div>
-                    )}
-                  </dl>
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mt-6">
-                    {!s.closedToProposals && (
-                      <a href={`mailto:books@panorama-sg.com?subject=Book Proposal: ${s.title.en}`} className="btn btn-secondary">
+                      <a href={`mailto:books@panorama-sg.com?subject=${encodeURIComponent(`Book Proposal: ${s.title.en}`)}`} className="link text-ui">
                         {t.submitToSeries}
                       </a>
                     )}
-                    <Link href={localeHref(`/book-series/${s.id}`, locale)} className="link font-sans text-ui">
-                      {t.viewSeries}
-                    </Link>
-                    {!s.closedToProposals && (
-                      <Link href={localeHref("/for-authors", locale)} className="link font-sans text-ui">
-                        {t.authorGuidelines}
-                      </Link>
-                    )}
                   </div>
                 </div>
-              </article>
-            ))}
+              </Reveal>
+            );
+          })}
+        </div>
 
-          {/* Note */}
-          <div className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 mt-6">
-            <h2 className="type-h3 mb-3">
-              {t.note}
-            </h2>
-            <p className="text-ink-2 leading-relaxed mb-3">
-              {t.noteP1}
-            </p>
-            <p className="text-ink-2 leading-relaxed">
+        <div className="panel p-6 lg:p-10 mt-12 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-4">
+          <h2 className="type-h3 lg:col-span-5">{t.note}</h2>
+          <div className="prose-reading lg:col-span-7">
+            <p>{t.noteP1} <Link href={localeHref("/for-authors", locale)} className="link">{t.authorGuidelines}</Link></p>
+            <p>
               {t.noteP2Prefix}{" "}
-              <a
-                href="mailto:books@panorama-sg.com?subject=New Series Proposal"
-                className="link"
-              >
-                books@panorama-sg.com
-              </a>
-              .
+              <a href="mailto:books@panorama-sg.com?subject=New%20Series%20Proposal" className="link">books@panorama-sg.com</a>
+              {locale === "en" ? "." : "。"}
             </p>
-          </div>
           </div>
         </div>
       </Container>

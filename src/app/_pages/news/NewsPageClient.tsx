@@ -1,5 +1,5 @@
 import Container from "@/components/Container";
-import PageHeader, { Photo } from "@/components/PageHeader";
+import PageHeader from "@/components/PageHeader";
 import { getAllAnnouncements } from "@/data/announcements";
 import { pickLocale, type Locale } from "@/lib/locale";
 
@@ -14,36 +14,37 @@ export default function NewsPageClient({ locale }: { locale: Locale }) {
   const items = getAllAnnouncements();
   return (
     <>
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.lede} aside={<Photo name="wolf-law-library" ratio="4 / 3" priority />} />
+      <PageHeader title={t.heading} lede={t.lede} photo="wolf-law-library" />
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-10 pt-6 lg:pt-10">
-          <div className="lg:col-span-9 grid gap-5 content-start">
-            {items.length === 0 && <p className="text-ink-2">{t.empty}</p>}
-            {items.map((a) => {
-              const reason = pickLocale(a.reason, a.reasonZh, a.reasonZhHans, locale);
-              const transition = a.transition ? pickLocale(a.transition, a.transitionZh, a.transitionZhHans, locale) : undefined;
-              return (
-                <article key={a.id} id={a.id} className="card p-6 sm:p-8 scroll-mt-24" aria-labelledby={`h-${a.id}`}>
-                  <p className="kicker">
-                    <time dateTime={a.date}>{pickLocale(a.effectiveDate, a.effectiveDateZh, a.effectiveDateZhHans, locale)}</time>
-                  </p>
-                  <h2 id={`h-${a.id}`} className="type-h2 mt-4">{pickLocale(a.title, a.titleZh, a.titleZhHans, locale)}</h2>
-                  <dl className="mt-6 grid gap-5">
+        {items.length === 0 && <p className="text-ink-2">{t.empty}</p>}
+        <div className="records">
+          {items.map((a) => {
+            const reason = pickLocale(a.reason, a.reasonZh, a.reasonZhHans, locale);
+            const transition = a.transition ? pickLocale(a.transition, a.transitionZh, a.transitionZhHans, locale) : undefined;
+            return (
+              <article key={a.id} id={a.id} aria-labelledby={`h-${a.id}`} className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-5 py-10 lg:py-14">
+                <p className="lg:col-span-4">
+                  <span className="meta block">{t.effective}</span>
+                  <time dateTime={a.date} className="type-h2">{pickLocale(a.effectiveDate, a.effectiveDateZh, a.effectiveDateZhHans, locale)}</time>
+                </p>
+                <div className="lg:col-span-8">
+                  <h2 id={`h-${a.id}`} className="type-h2">{pickLocale(a.title, a.titleZh, a.titleZhHans, locale)}</h2>
+                  <dl className="mt-6 grid gap-6">
                     <div>
                       <dt className="meta">{t.why}</dt>
-                      <dd className="text-ink-2 mt-1 max-w-[44em]">{reason}</dd>
+                      <dd className="prose-reading mt-1">{reason}</dd>
                     </div>
                     {transition && (
                       <div>
                         <dt className="meta">{t.transition}</dt>
-                        <dd className="text-ink-2 mt-1 max-w-[44em]">{transition}</dd>
+                        <dd className="prose-reading mt-1">{transition}</dd>
                       </div>
                     )}
                   </dl>
-                </article>
-              );
-            })}
-          </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </Container>
     </>

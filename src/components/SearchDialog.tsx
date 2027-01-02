@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, MagnifyingGlass, X } from "@phosphor-icons/react/dist/ssr";
 import { catalogue, bookCredit, bookLangTag } from "@/data/books";
 import BookCover from "@/components/BookCover";
+import { clothOf } from "@/data/cloth";
 import { searchBooks } from "@/lib/search";
 import { localeHref, type Locale } from "@/lib/locale";
 import { bookTypeLabel } from "@/lib/i18nLabels";
@@ -84,7 +85,7 @@ export default function SearchDialog({
         if (e.target === ref.current) onClose();
       }}
       aria-labelledby={titleId}
-      className="m-0 sm:mx-auto sm:mt-[10vh] w-full max-w-none sm:max-w-[640px] h-[100dvh] max-h-[100dvh] sm:h-fit sm:max-h-[80vh] overflow-hidden bg-surface text-ink sm:rounded-xl sm:border border-line shadow-[var(--shadow-raise)] p-0 backdrop:bg-ink/35 backdrop:backdrop-blur-[2px]"
+      className="m-0 sm:mx-auto sm:mt-3 w-full max-w-none sm:max-w-[760px] h-[100dvh] max-h-[100dvh] sm:h-fit sm:max-h-[80vh] overflow-hidden bg-surface text-ink sm:rounded-[var(--radius-xl)] shadow-[var(--shadow-raise)] p-0 backdrop:bg-ink/30 backdrop:backdrop-blur-md open:animate-[rise_420ms_var(--ease-quiet)]"
     >
       <div className="flex flex-col h-full sm:h-auto sm:max-h-[80vh]">
         <form
@@ -107,12 +108,12 @@ export default function SearchDialog({
             aria-label={t.title}
             aria-describedby={statusId}
             enterKeyHint="search"
-            className="flex-1 min-w-0 h-16 bg-transparent font-sans text-body text-ink placeholder:text-ink-3 focus:outline-none"
+            className="flex-1 min-w-0 h-18 bg-transparent text-lead text-ink placeholder:text-ink-3 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-sm text-ink-2 hover:bg-stone-soft hover:text-seal"
+            className="btn-icon shrink-0"
             aria-label={t.close}
           >
             <X size={18} aria-hidden="true" />
@@ -130,13 +131,13 @@ export default function SearchDialog({
                 <Link
                   href={localeHref(`/books/${book.slug}`, locale)}
                   onClick={onClose}
-                  className="flex gap-4 items-start p-2.5 rounded-md hover:bg-stone-soft focus-visible:bg-stone-soft"
+                  className="flex gap-4 items-center p-2.5 rounded-[var(--radius-md)] hover:bg-stone-soft focus-visible:bg-stone-soft"
                 >
-                  <div className="w-11 shrink-0">
-                    <BookCover book={book} />
+                  <div className="w-16 h-20 shrink-0 grid place-items-center rounded-[var(--radius-sm)]" style={{ backgroundColor: clothOf(book.workId) }}>
+                    <div className="w-9"><BookCover book={book} /></div>
                   </div>
                   <div className="min-w-0">
-                    <p className="text-body leading-snug text-ink" lang={bookLangTag(book)}>
+                    <p className="type-title text-lead text-ink" lang={bookLangTag(book)}>
                       {book.title}
                     </p>
                     <p className="meta mt-0.5">

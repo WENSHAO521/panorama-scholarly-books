@@ -3,8 +3,7 @@
 import { roleLabel, type AuthorSummary } from "@/data/authors";
 import Container from "@/components/Container";
 import Breadcrumb, { breadcrumbLabel } from "@/components/Breadcrumb";
-import Monogram from "@/components/Monogram";
-import BookCard from "@/components/BookCard";
+import { BookEntry } from "@/components/BookCard";
 import { pickLocale, localeHref, type Locale } from "@/lib/locale";
 
 const copy = {
@@ -13,18 +12,21 @@ const copy = {
     title: "Title",
     titles: "Titles",
     affiliation: "Affiliation",
+    viewBook: "View catalogue record",
   },
   "zh-Hant": {
     authors: "作者",
     title: "著作",
     titles: "著作",
     affiliation: "所屬機構",
+    viewBook: "查看書目詳情",
   },
   "zh-Hans": {
     authors: "作者",
     title: "著作",
     titles: "著作",
     affiliation: "所属机构",
+    viewBook: "查看书目详情",
   },
 } as const;
 
@@ -38,53 +40,44 @@ export default function AuthorDetailClient({ author, locale }: { author: AuthorS
     <>
       <Breadcrumb label={breadcrumbLabel[locale]} trail={[{ label: t.authors, href: localeHref("/authors", locale) }]} current={name} />
 
-      <section className="pt-8 pb-2 lg:pt-12 lg:pb-4">
-        <Container>
-          <div className="flex flex-col sm:flex-row sm:items-start gap-x-8 gap-y-6">
-            <div className="shrink-0">
-              <Monogram name={name} size="lg" />
-            </div>
-            <div className="min-w-0">
-              <p className="kicker mb-3">{author.roles.map((r) => roleLabel(r, locale)).join(locale === "en" ? " · " : "、")}</p>
-              <h1 className="type-h1">{name}</h1>
-              {locale === "en" && author.romanizedName && author.romanizedName !== name && (
-                <p className="lede mt-2">{author.romanizedName}</p>
-              )}
-              {(affiliation || author.orcid) && (
-                <dl className="mt-4 grid gap-1 font-sans text-ui">
-                  {affiliation && (
-                    <div className="flex gap-2">
-                      <dt className="text-ink-3">{t.affiliation}</dt>
-                      <dd className="text-ink">{affiliation}</dd>
-                    </div>
-                  )}
-                  {author.orcid && (
-                    <div className="flex gap-2">
-                      <dt className="text-ink-3">ORCID</dt>
-                      <dd>
-                        <a href={`https://orcid.org/${author.orcid}`} className="link tabular-nums">{author.orcid}</a>
-                      </dd>
-                    </div>
-                  )}
-                </dl>
-              )}
-              {bio && <p className="text-ink-2 mt-6 max-w-[44em]">{bio}</p>}
-            </div>
-          </div>
-        </Container>
-      </section>
-
       <Container>
-        <div className="py-12 lg:py-16">
-          <h2 className="type-h2 mb-8">
-            {author.books.length === 1 ? t.title : t.titles}
-          </h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 sm:gap-x-8 gap-y-12">
-            {author.books.map((book) => (
-              <BookCard key={book.slug} book={book} locale={locale} />
-            ))}
+        <div className="pt-10 pb-14 lg:pt-16 lg:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8 items-start">
+          <div className="lg:col-span-5 enter">
+            <p className="meta">{author.roles.map((r) => roleLabel(r, locale)).join(locale === "en" ? " · " : "、")}</p>
+            <h1 className="type-title text-[clamp(2rem,1.5rem+2vw,3rem)] mt-2">{name}</h1>
+            {locale === "en" && author.romanizedName && author.romanizedName !== name && (
+              <p className="lede mt-2">{author.romanizedName}</p>
+            )}
+          </div>
+          <div className="lg:col-span-7 enter-2">
+            {bio && <p className="prose-reading">{bio}</p>}
+            {(affiliation || author.orcid) && (
+              <dl className="records mt-6 text-ui">
+                {affiliation && (
+                  <div className="flex gap-6 py-3">
+                    <dt className="text-ink-3 w-24 shrink-0">{t.affiliation}</dt>
+                    <dd>{affiliation}</dd>
+                  </div>
+                )}
+                {author.orcid && (
+                  <div className="flex gap-6 py-3">
+                    <dt className="text-ink-3 w-24 shrink-0">ORCID</dt>
+                    <dd><a href={`https://orcid.org/${author.orcid}`} className="link tabular-nums">{author.orcid}</a></dd>
+                  </div>
+                )}
+              </dl>
+            )}
           </div>
         </div>
+
+        <h2 className="type-h2 mb-2">{author.books.length === 1 ? t.title : t.titles}</h2>
+        <ul>
+          {author.books.map((book) => (
+            <li key={book.slug} className="py-8 lg:py-10 border-b border-line last:border-0">
+              <BookEntry book={book} locale={locale} moreLabel={t.viewBook} />
+            </li>
+          ))}
+        </ul>
       </Container>
     </>
   );

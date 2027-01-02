@@ -22,8 +22,8 @@ export default function AnnouncementBanner({ locale }: { locale: Locale }) {
     : undefined;
 
   return (
-    <div className="bg-stone-soft border-b border-line" role="region" aria-label={t.notice}>
-      <div className="site-container py-4">
+    <div className="site-container pt-8" role="region" aria-label={t.notice}>
+      <div className="panel px-5 sm:px-6 py-4">
         <p className="font-sans text-meta text-ink-2 leading-relaxed">
           <strong className="font-medium text-ink mr-2">
             {t.notice} — {title}

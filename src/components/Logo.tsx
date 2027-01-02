@@ -115,7 +115,7 @@ export function LogoLockup({ size = "lg", locale }: { size?: "sm" | "lg"; locale
         </span>
       </span>
       {zh && (
-        <span lang={locale} className={`max-[379px]:hidden flex flex-col justify-center border-l border-line-strong/60 font-serif text-ink ${lg ? "pl-4 ml-1 gap-1" : "pl-2.5 gap-0.5"}`}>
+        <span lang={locale} className={`max-[389px]:hidden flex flex-col justify-center border-l border-line-strong/60 font-serif text-ink ${lg ? "pl-4 ml-1 gap-1" : "pl-2.5 gap-0.5"}`}>
           <span className={`${lg ? "text-[0.9375rem] tracking-[0.12em]" : "text-[0.75rem] tracking-[0.04em]"} leading-none font-medium whitespace-nowrap`}>{zh[0]}</span>
           <span className={`${lg ? "text-[0.75rem] tracking-[0.2em]" : "text-[0.625rem] tracking-[0.1em]"} leading-none text-ink-3 whitespace-nowrap`}>{zh[1]}</span>
         </span>

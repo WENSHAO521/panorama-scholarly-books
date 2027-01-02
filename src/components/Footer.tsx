@@ -1,16 +1,19 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ArrowUp, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import { getLocaleFromPathname, localeHref, stripLocalePrefix, type Locale } from "@/lib/locale";
 import { series } from "@/data/series";
+import { LogoLockup } from "@/components/Logo";
+import { Photo } from "@/components/PageHeader";
 import RssIcon from "@/components/RssIcon";
 import SocialIcon from "@/components/SocialIcon";
 import { socialAccounts } from "@/data/social";
 
 type L = Record<Locale, string>;
-type FooterLink = { href: string; label: L; external?: boolean; hardNav?: boolean; rss?: boolean };
+type FooterLink = { href: string; label: L; external?: boolean; hardNav?: boolean };
 
 const columns: { heading: L; links: FooterLink[] }[] = [
   {
@@ -56,7 +59,6 @@ const columns: { heading: L; links: FooterLink[] }[] = [
 
 const copy = {
   en: {
-    closeKicker: "Book proposals",
     closeTitle: "Have a book in progress? Send us the proposal.",
     closeLead: "Monographs, edited volumes and research reports in the humanities and social sciences. Initial editorial screening normally takes two to four weeks.",
     guidelines: "Author guidelines",
@@ -72,7 +74,6 @@ const copy = {
     rss: "RSS feed of new titles",
   },
   "zh-Hant": {
-    closeKicker: "出版計劃書",
     closeTitle: "正在撰寫書稿？歡迎寄來出版計劃書。",
     closeLead: "本社出版人文學科與社會科學的學術專著、編著文集及研究報告。編輯部初審一般需時二至四週。",
     guidelines: "作者投稿指南",
@@ -88,7 +89,6 @@ const copy = {
     rss: "新書 RSS 訂閱",
   },
   "zh-Hans": {
-    closeKicker: "出版计划书",
     closeTitle: "正在撰写书稿？欢迎寄来出版计划书。",
     closeLead: "本社出版人文学科与社会科学的学术专著、编著文集及研究报告。编辑部初审一般需时二至四周。",
     guidelines: "作者投稿指南",
@@ -105,33 +105,16 @@ const copy = {
   },
 } as const;
 
-const linkCls = "draw inline py-1 font-sans text-ui text-on-footer/90 hover:text-on-footer";
+const linkCls = "inline-block py-1 text-ui text-ink-2 hover:text-ink";
 
 /** Pages that already end on the proposal call do not repeat it. */
 const NO_CLOSE = ["/for-authors", "/contact", "/publishing-services"];
 
 function FooterAnchor({ link, locale }: { link: FooterLink; locale: Locale }) {
-  if (link.external) {
-    const internal = link.href.startsWith("/");
-    return (
-      <a href={link.href} {...(internal ? {} : { target: "_blank", rel: "noopener noreferrer" })} className={link.rss ? linkCls.replace("draw inline", "inline-flex items-center gap-2") : linkCls} {...(link.rss ? { type: "application/rss+xml" } : {})}>
-        {link.rss && <RssIcon size={14} />}
-        {link.label[locale]}
-        {link.rss && <span className="sr-only"> (RSS)</span>}
-      </a>
-    );
-  }
-  if (link.hardNav)
-    return (
-      <a href={`${localeHref(link.href, locale)}/`} className={linkCls}>
-        {link.label[locale]}
-      </a>
-    );
-  return (
-    <Link href={localeHref(link.href, locale)} className={linkCls}>
-      {link.label[locale]}
-    </Link>
-  );
+  const label = <span className="draw">{link.label[locale]}</span>;
+  if (link.external) return <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkCls}>{label}</a>;
+  if (link.hardNav) return <a href={`${localeHref(link.href, locale)}/`} className={linkCls}>{label}</a>;
+  return <Link href={localeHref(link.href, locale)} className={linkCls}>{label}</Link>;
 }
 
 export default function Footer() {
@@ -143,45 +126,42 @@ export default function Footer() {
   const showClose = !NO_CLOSE.some((r) => path === r || path.startsWith(`${r}/`));
 
   return (
-    <footer className="band-ink mt-[clamp(4rem,2.5rem+6vw,8rem)]">
+    <footer className="mt-[clamp(4.5rem,3rem+6vw,8.5rem)]">
       {showClose && (
-        <div className="site-container">
-          <div className="pt-16 pb-14 lg:pt-24 lg:pb-20 border-b border-footer-line grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8 items-end">
-            <div className="lg:col-span-8">
-              <p className="kicker mb-5">{t.closeKicker}</p>
-              <p className="type-h1 max-w-[18em]">{t.closeTitle}</p>
-              <p className="mt-5 text-on-footer-2 max-w-[40em]">{t.closeLead}</p>
+        <div className="px-3">
+          <div className="cloth on-cloth mx-auto max-w-[1520px] grid grid-cols-1 lg:grid-cols-2" style={{ "--cloth": "var(--color-night)" } as CSSProperties}>
+            <div className="px-6 py-14 sm:px-12 lg:py-24 lg:pl-[clamp(3rem,calc((100vw-1240px)/2-12px),140px)] lg:pr-12 self-center">
+              <p className="type-h1 max-w-[14em]">{t.closeTitle.split(/(?<=[?？])/).map((s) => <span key={s} className="inline-block whitespace-pre-wrap">{s}</span>)}</p>
+              <p className="mt-5 text-on-night-2 max-w-[36em]">{t.closeLead}</p>
+              <div className="flex flex-wrap gap-3 mt-9">
+                <Link href={localeHref("/for-authors", locale)} className="btn btn-primary">
+                  {t.guidelines}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <a href="mailto:books@panorama-sg.com" className="btn btn-secondary">
+                  <EnvelopeSimple size={16} aria-hidden="true" />
+                  <span>{t.write}</span>
+                </a>
+              </div>
             </div>
-            <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
-              <Link href={localeHref("/for-authors", locale)} className="btn btn-primary">
-                {t.guidelines}
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <a href="mailto:books@panorama-sg.com" className="btn btn-secondary">
-                <EnvelopeSimple size={16} aria-hidden="true" />
-                {t.write}
-              </a>
-            </div>
+            <Photo name="books-lamps" className="!rounded-none min-h-[240px] h-full max-lg:aspect-[3/2] lg:max-h-[30rem]" sizes="(min-width: 1024px) 50vw, 100vw" />
           </div>
         </div>
       )}
 
-      <div className="site-container pt-14 pb-10 lg:pt-20">
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-[14rem_repeat(5,auto)] gap-x-8 gap-y-12">
-          <div className="col-span-2 md:col-span-3 xl:col-span-1">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/books-logo-light-trimmed.svg" alt="Panorama Scholarly Books" width={250} height={300} className="block w-[76px] h-auto -ml-1.5" />
-            <p className="font-sans text-ui text-on-footer-2 leading-relaxed max-w-[30ch] mt-4 keep-words">{t.statement}</p>
-            <dl className="mt-7 space-y-4 font-sans text-ui">
+      <div className="site-container pt-16 lg:pt-20 pb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-12">
+          <div className="lg:col-span-4">
+            <LogoLockup size="lg" locale={locale} />
+            <p className="text-ui text-ink-2 max-w-[32ch] mt-6 keep-words">{t.statement}</p>
+            <dl className="mt-6 space-y-4 text-ui">
               <div>
-                <dt className="text-meta text-on-footer-2">{t.email}</dt>
-                <dd className="mt-1">
-                  <a href="mailto:books@panorama-sg.com" className="draw text-on-footer">books@panorama-sg.com</a>
-                </dd>
+                <dt className="meta">{t.email}</dt>
+                <dd className="mt-0.5"><a href="mailto:books@panorama-sg.com" className="draw text-ink">books@panorama-sg.com</a></dd>
               </div>
               <div>
-                <dt className="text-meta text-on-footer-2">{t.addressLabel}</dt>
-                <dd className="mt-1 text-on-footer-2 leading-relaxed max-w-[34ch] keep-words">
+                <dt className="meta">{t.addressLabel}</dt>
+                <dd className="mt-0.5 text-ink-2 max-w-[34ch] keep-words">
                   {/* Address parts mark where a Chinese address may wrap. */}
                   {t.address.map((part, i) => (
                     <span key={part}>
@@ -194,64 +174,52 @@ export default function Footer() {
             </dl>
           </div>
 
-          {columns.slice(0, 1).map((col) => (
-            <FooterColumn key={col.heading.en} col={col} locale={locale} />
-          ))}
-
-          <nav aria-label={t.seriesHeading}>
-            <p className="font-sans text-meta text-on-footer-2 mb-3">{t.seriesHeading}</p>
-            <ul className="space-y-1.5">
-              {series.map((s) => (
-                <li key={s.id} className="leading-snug keep-words">
-                  <Link href={localeHref(`/book-series/${s.id}`, locale)} className={linkCls}>
-                    {s.title[locale]}
-                  </Link>
-                </li>
+          <div className="lg:col-span-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10">
+              {columns.map((col) => (
+                <nav key={col.heading.en} aria-label={col.heading[locale]}>
+                  <p className="text-ui font-medium text-ink mb-2">{col.heading[locale]}</p>
+                  <ul>
+                    {col.links.map((link) => (
+                      <li key={link.href + link.label.en} className="leading-snug">
+                        <FooterAnchor link={link} locale={locale} />
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
               ))}
-            </ul>
-          </nav>
-
-          {columns.slice(1).map((col) => (
-            <FooterColumn key={col.heading.en} col={col} locale={locale} />
-          ))}
+            </div>
+            <nav aria-label={t.seriesHeading} className="mt-10 pt-6 border-t border-line">
+              <p className="text-ui font-medium text-ink mb-2">{t.seriesHeading}</p>
+              <ul className="grid sm:grid-cols-2 gap-x-6">
+                {series.map((s) => (
+                  <li key={s.id} className="leading-snug keep-words">
+                    <FooterAnchor link={{ href: `/book-series/${s.id}`, label: s.title }} locale={locale} />
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </div>
 
-        <div className="mt-16 pt-6 border-t border-footer-line flex flex-col lg:flex-row lg:items-center justify-between gap-5 font-sans text-caption text-on-footer-2">
+        <div className="mt-14 pt-4 border-t border-line flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-caption text-ink-3">
           <p className="keep-words">
             &copy; {year} Panorama Scholarly Group Limited{locale === "en" ? `, ${t.publisher}. ` : `${t.publisher}。`}{t.rights}</p>
-          <div className="flex flex-wrap items-center gap-4">
-            <div className="flex items-center gap-1">
-            <a href="/feed.xml" type="application/rss+xml" title={t.rss} aria-label={t.rss} className="inline-flex items-center justify-center w-11 h-11 rounded-md transition-transform hover:-translate-y-0.5">
+          <div className="flex items-center gap-1 -ml-3 lg:ml-0">
+            <a href="/feed.xml" type="application/rss+xml" title={t.rss} aria-label={t.rss} className="btn-icon">
               <RssIcon size={20} />
             </a>
             {socialAccounts.map((s) => (
-              <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer me" title={s.label[locale]} aria-label={s.label[locale]} className="inline-flex items-center justify-center w-11 h-11 rounded-md transition-transform hover:-translate-y-0.5">
+              <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer me" title={s.label[locale]} aria-label={s.label[locale]} className="btn-icon">
                 <SocialIcon id={s.id} size={20} />
               </a>
             ))}
-            </div>
-            <a href="#main" className="inline-flex items-center gap-1.5 min-h-[44px] px-2 hover:text-on-footer">
-              <ArrowUp size={14} aria-hidden="true" />
-              {t.top}
+            <a href="#main" className="btn-icon" title={t.top} aria-label={t.top}>
+              <ArrowUp size={18} aria-hidden="true" />
             </a>
           </div>
         </div>
       </div>
     </footer>
-  );
-}
-
-function FooterColumn({ col, locale }: { col: { heading: L; links: FooterLink[] }; locale: Locale }) {
-  return (
-    <nav aria-label={col.heading[locale]}>
-      <p className="font-sans text-meta text-on-footer-2 mb-3">{col.heading[locale]}</p>
-      <ul className="space-y-1.5">
-        {col.links.map((link) => (
-          <li key={link.href + link.label.en} className="leading-snug">
-            <FooterAnchor link={link} locale={locale} />
-          </li>
-        ))}
-      </ul>
-    </nav>
   );
 }

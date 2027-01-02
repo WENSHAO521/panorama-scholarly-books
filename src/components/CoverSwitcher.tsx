@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import SlidingPill from "@/components/motion/SlidingPill";
 import CoverZoom from "@/components/CoverZoom";
 import type { Book } from "@/data/books";
 import type { Locale } from "@/lib/locale";
@@ -14,17 +15,16 @@ export default function CoverSwitcher({ volumes, labels, groupLabel, altPrefix, 
   return (
     <div>
       <CoverZoom books={volumes} index={i} onIndexChange={setI} altPrefix={altPrefix} locale={locale} />
-      <div role="group" aria-label={groupLabel} className="flex flex-wrap gap-2 mt-3">
+      <div role="group" aria-label={groupLabel} className="flex flex-wrap justify-center gap-1 mt-8 p-1 rounded-full bg-black/20 w-fit mx-auto">
         {volumes.map((v, k) => (
           <button
             key={v.slug}
             type="button"
             aria-pressed={k === i}
             onClick={() => setI(k)}
-            className={`min-h-[36px] px-3 font-sans text-meta border rounded-full ${
-              k === i ? "border-ink bg-ink text-paper" : "border-line text-ink-2 hover:border-ink hover:text-ink"
-            }`}
+            className={`relative isolate min-h-9 px-4 text-meta rounded-full transition-colors cursor-pointer ${k === i ? "text-ink" : "text-white/85 hover:text-white"}`}
           >
+            {k === i && <SlidingPill group="volumes" className="bg-white" />}
             {labels[k]}
           </button>
         ))}

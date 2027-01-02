@@ -7,7 +7,7 @@ export const breadcrumbLabel = { en: "Breadcrumb", "zh-Hant": "導覽路徑", "z
 
 export type Crumb = { label: string; href: string; lang?: string };
 
-const crumbLink = "hover:text-seal hover:underline underline-offset-4";
+const crumbLink = "hover:underline underline-offset-4";
 
 /**
  * The one back-trail used on every detail page: "← Parent / … / Current".
@@ -26,8 +26,8 @@ export default function Breadcrumb({
 }) {
   return (
     <Container>
-      <nav aria-label={label} className="pt-6 lg:pt-8">
-        <ol className="flex items-center gap-2 font-sans text-meta text-ink-3 min-w-0">
+      <nav aria-label={label} className="pt-9 lg:pt-10">
+        <ol className="flex items-center gap-2 font-sans text-meta opacity-80 min-w-0">
           {trail.map((c, i) => (
             <li key={c.href} className={i === 0 ? "shrink-0 flex items-center gap-2" : "min-w-0 truncate flex items-center gap-2"}>
               {i > 0 && <span aria-hidden="true">/</span>}
@@ -38,7 +38,7 @@ export default function Breadcrumb({
             </li>
           ))}
           <li aria-hidden="true">/</li>
-          <li className="min-w-0 truncate text-ink-2" aria-current="page" lang={currentLang}>
+          <li className="min-w-0 truncate" aria-current="page" lang={currentLang}>
             {current}
           </li>
         </ol>

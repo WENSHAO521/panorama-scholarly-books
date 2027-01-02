@@ -1,7 +1,8 @@
 "use client";
 
-import Container from "@/components/Container";
-import PageHeader, { Photo } from "@/components/PageHeader";
+import { Check } from "@phosphor-icons/react/dist/ssr";
+import SectionNav, { DocLayout, DocSection } from "@/components/SectionNav";
+import PageHeader from "@/components/PageHeader";
 import { type Locale } from "@/lib/locale";
 
 const copy = {
@@ -130,20 +131,7 @@ const copy = {
   },
 } as const;
 
-const h2 = "type-h2 mb-6 scroll-mt-24";
-const para = "text-body text-ink-2 leading-relaxed";
-
-function RuledList({ items }: { items: readonly string[] }) {
-  return (
-    <ul className="border-t border-line">
-      {items.map((item) => (
-        <li key={item} className={`${para} border-b border-line py-3`}>
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
+const ORDER = "mailto:books@panorama-sg.com?subject=Book%20Order%20Inquiry";
 
 export default function DistributionPageClient({ locale }: { locale: Locale }) {
   const t = copy[locale];
@@ -159,92 +147,60 @@ export default function DistributionPageClient({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.subheading} aside={<Photo name="finland-shelves" ratio="4 / 3" priority />} />
+      <PageHeader title={t.heading} lede={t.subheading} />
 
-      <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 pt-6 pb-8 lg:pt-10">
-          <aside className="lg:col-span-3 mb-12 lg:mb-0">
-            <div className="sticky top-24 p-5 rounded-[var(--radius-lg)] bg-surface border border-line-soft">
-              <p className="eyebrow mb-4">{t.onThisPage}</p>
-              <ul className="flex flex-col gap-2">
-                {sections.map((s) => (
-                  <li key={s.id}>
-                    <a href={`#${s.id}`} className="text-body text-ink-2 hover:text-seal transition-colors">
-                      {s.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <div className="border-t border-line mt-8 pt-8">
-                <p className="font-sans text-meta text-ink-3 mb-1">{t.booksDepartment}</p>
-                <a href="mailto:books@panorama-sg.com?subject=Book Order Inquiry" className="link text-body block mb-4 break-all">
-                  books@panorama-sg.com
-                </a>
-                <a href="mailto:books@panorama-sg.com?subject=Book Order Inquiry" className="btn btn-primary">
-                  {t.orderInquiry}
-                </a>
-              </div>
+      <DocLayout
+        nav={
+          <SectionNav label={t.onThisPage} items={sections}>
+            <a href={ORDER} className="btn btn-primary btn-sm">{t.orderInquiry}</a>
+          </SectionNav>
+        }
+      >
+        <DocSection id="current" title={t.currentStatusHeading} lead={t.currentStatusIntro}>
+          <ul className="records">
+            {t.currentStatusItems.map((item) => (
+              <li key={item} className="flex gap-4 py-4">
+                <Check size={16} weight="bold" aria-hidden="true" className="mt-[0.35em] shrink-0" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="prose-reading mt-6">{t.currentStatusNote}</p>
+        </DocSection>
+
+        <DocSection id="order" title={t.directOrderHeading} lead={t.directOrderBody}>
+          <div className="cloth on-cloth p-6 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div>
+              <p className="meta">{t.booksDepartment}</p>
+              <a href={ORDER} className="draw text-h3 font-medium mt-1 inline-block break-all">books@panorama-sg.com</a>
             </div>
-          </aside>
+            <a href={ORDER} className="btn btn-primary shrink-0">{t.orderInquiry}</a>
+          </div>
+        </DocSection>
 
-          <main className="lg:col-span-8 lg:col-start-5 flex flex-col gap-14 lg:gap-16">
-            <section>
-              <h2 id="current" className={h2}>{t.currentStatusHeading}</h2>
-              <p className={`${para} mb-6`}>{t.currentStatusIntro}</p>
-              <div className="mb-6"><RuledList items={t.currentStatusItems} /></div>
-              <p className={para}>{t.currentStatusNote}</p>
-            </section>
+        <DocSection id="pod" title={t.podHeading}>
+          <div className="prose-reading"><p>{t.podBody1}</p><p>{t.podBody2}</p></div>
+        </DocSection>
 
-            <section>
-              <h2 id="order" className={h2}>{t.directOrderHeading}</h2>
-              <p className={`${para} mb-6`}>{t.directOrderBody}</p>
-              <div className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <p className="font-sans text-meta text-ink-3 mb-1">{t.booksDepartment}</p>
-                  <a href="mailto:books@panorama-sg.com?subject=Book Order Inquiry" className="link font-serif text-lead break-all">
-                    books@panorama-sg.com
-                  </a>
-                </div>
-                <a href="mailto:books@panorama-sg.com?subject=Book Order Inquiry" className="btn btn-primary shrink-0 text-center">
-                  {t.orderInquiry}
-                </a>
-              </div>
-            </section>
+        <DocSection id="ebook" title={t.ebookHeading}>
+          <div className="prose-reading"><p>{t.ebookBody1}</p><p>{t.ebookBody2}</p></div>
+        </DocSection>
 
-            <section>
-              <h2 id="pod" className={h2}>{t.podHeading}</h2>
-              <p className={`${para} mb-4`}>{t.podBody1}</p>
-              <p className={para}>{t.podBody2}</p>
-            </section>
+        <DocSection id="institutional" title={t.institutionalHeading}>
+          <p className="prose-reading">{t.institutionalBody}</p>
+          <a href="mailto:books@panorama-sg.com?subject=Institutional%20Purchase%20Inquiry" className="btn btn-secondary mt-6">{t.institutionalSubmit}</a>
+        </DocSection>
 
-            <section>
-              <h2 id="ebook" className={h2}>{t.ebookHeading}</h2>
-              <p className={`${para} mb-4`}>{t.ebookBody1}</p>
-              <p className={para}>{t.ebookBody2}</p>
-            </section>
+        <DocSection id="future" title={t.futureHeading} lead={t.futureIntro}>
+          <ul className="grid sm:grid-cols-2 gap-x-10 border-t border-line text-ink-2">
+            {t.futureItems.map((item) => <li key={item} className="py-4 border-b border-line">{item}</li>)}
+          </ul>
+        </DocSection>
 
-            <section>
-              <h2 id="institutional" className={h2}>{t.institutionalHeading}</h2>
-              <p className={`${para} mb-6`}>{t.institutionalBody}</p>
-              <a href="mailto:books@panorama-sg.com?subject=Institutional Purchase Inquiry" className="btn btn-secondary">
-                {t.institutionalSubmit}
-              </a>
-            </section>
-
-            <section>
-              <h2 id="future" className={h2}>{t.futureHeading}</h2>
-              <p className={`${para} mb-6`}>{t.futureIntro}</p>
-              <RuledList items={t.futureItems} />
-            </section>
-
-            <section id="notice" className="rounded-[var(--radius-lg)] bg-stone-soft p-6 md:p-8 scroll-mt-6">
-              <h2 className="font-serif text-h4 text-ink font-semibold mb-4">{t.noticeHeading}</h2>
-              <p className={`${para} mb-3`}>{t.noticeP1}</p>
-              <p className={para}>{t.noticeP2}</p>
-            </section>
-          </main>
-        </div>
-      </Container>
+        <DocSection id="notice" title={t.noticeHeading}>
+          <div className="prose-reading"><p>{t.noticeP1}</p><p>{t.noticeP2}</p></div>
+        </DocSection>
+      </DocLayout>
     </>
   );
 }

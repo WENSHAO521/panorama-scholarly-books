@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import Container from "@/components/Container";
 import Breadcrumb from "@/components/Breadcrumb";
-import BookCard from "@/components/BookCard";
+import BookCard, { BookEntry } from "@/components/BookCard";
 import { getSeriesBooks } from "@/data/books";
 import { series as allSeries, seriesTypeLabel, type BookSeries, type SeriesPerson } from "@/data/series";
 import { localeHref, type Locale } from "@/lib/locale";
@@ -23,6 +24,7 @@ const copy = {
     propose: "Submit a proposal to this series",
     guidelines: "Author guidelines",
     others: "Other series",
+    viewBook: "View catalogue record",
   },
   "zh-Hant": {
     series: "書系",
@@ -40,6 +42,7 @@ const copy = {
     propose: "投稿至本書系",
     guidelines: "作者投稿指南",
     others: "其他書系",
+    viewBook: "查看書目詳情",
   },
   "zh-Hans": {
     series: "书系",
@@ -57,6 +60,7 @@ const copy = {
     propose: "投稿至本书系",
     guidelines: "作者投稿指南",
     others: "其他书系",
+    viewBook: "查看书目详情",
   },
 } as const;
 
@@ -90,93 +94,98 @@ export default function SeriesDetailClient({ series: s, locale }: { series: Book
     <>
       <Breadcrumb label={t.breadcrumb} trail={[{ label: t.series, href: localeHref("/book-series", locale) }]} current={s.title[locale]} />
 
-      <section className="pt-8 lg:pt-12">
-        <Container>
-          <p className="kicker mb-4">{s.status[locale]}</p>
-          <h1 className="type-h1 mb-4 max-w-[24em]">{s.title[locale]}</h1>
-          {locale !== "en" && <p className="meta" lang="en">{s.title.en}</p>}
-        </Container>
-      </section>
-
       <Container>
-        <div className="pt-8 pb-12 lg:pt-10 lg:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-14">
-          <div className="lg:col-span-8 grid gap-14 content-start min-w-0">
-            <section aria-labelledby="h-scope">
-              <h2 id="h-scope" className="type-h2 mb-5">{t.aimsScope}</h2>
-              <p className="prose-reading">{s.scope[locale]}</p>
-              <dl className="grid gap-5 mt-6">
-                {!s.closedToProposals && (
-                  <div>
-                    <dt className="meta">{t.types}</dt>
-                    <dd className="font-sans text-ui text-ink mt-1">{s.types.map((ty) => seriesTypeLabel(ty, locale)).join(joiner)}</dd>
-                  </div>
-                )}
-                {s.topics && s.topics.length > 0 && (
-                  <div>
-                    <dt className="meta">{t.topics}</dt>
-                    <dd className="font-sans text-ui text-ink mt-1">{s.topics.map((x) => x[locale] ?? x.en).filter(Boolean).join(joiner)}</dd>
-                  </div>
-                )}
-              </dl>
-            </section>
-
-            {s.editors && s.editors.length > 0 && (
-              <section aria-labelledby="h-editors">
-                <h2 id="h-editors" className="type-h2 mb-5">{t.editors}</h2>
-                <People people={s.editors} locale={locale} />
-              </section>
-            )}
-            {s.board && s.board.length > 0 && (
-              <section aria-labelledby="h-board">
-                <h2 id="h-board" className="type-h2 mb-5">{t.board}</h2>
-                <People people={s.board} locale={locale} />
-              </section>
-            )}
-
-            {[
-              { id: "published", title: t.published, list: published },
-              { id: "forthcoming", title: t.forthcoming, list: forthcoming },
-            ]
-              .filter((sec) => sec.list.length > 0)
-              .map((sec) => (
-                <section key={sec.id} aria-labelledby={`h-${sec.id}`}>
-                  <h2 id={`h-${sec.id}`} className="type-h2 mb-8">{sec.title}</h2>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10">
-                    {sec.list.map((b) => (
-                      <BookCard key={b.slug} book={b} locale={locale} />
-                    ))}
-                  </div>
-                </section>
-              ))}
-            {books.length === 0 && !s.closedToProposals && <p className="text-ink-2 border-t border-line pt-5">{t.none}</p>}
+        <div className="pt-10 pb-12 lg:pt-16 lg:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8 items-start">
+          <div className="lg:col-span-6 enter">
+            <p className="meta">{s.status[locale]}</p>
+            <h1 className="type-h1 mt-2 max-w-[16em]">{s.title[locale]}</h1>
+            {locale !== "en" && <p className="meta mt-3" lang="en">{s.title.en}</p>}
           </div>
+          <section aria-labelledby="h-scope" className="lg:col-span-6 enter-2">
+            <h2 id="h-scope" className="meta mb-2">{t.aimsScope}</h2>
+            <p className="lede max-w-[42em]">{s.scope[locale]}</p>
+            <dl className="grid gap-4 mt-6 text-ui">
+              {!s.closedToProposals && (
+                <div>
+                  <dt className="meta">{t.types}</dt>
+                  <dd className="mt-0.5">{s.types.map((ty) => seriesTypeLabel(ty, locale)).join(joiner)}</dd>
+                </div>
+              )}
+              {s.topics && s.topics.length > 0 && (
+                <div>
+                  <dt className="meta">{t.topics}</dt>
+                  <dd className="mt-0.5">{s.topics.map((x) => x[locale] ?? x.en).filter(Boolean).join(joiner)}</dd>
+                </div>
+              )}
+            </dl>
+          </section>
+        </div>
 
-          <aside className="lg:col-span-4 grid gap-10 content-start">
-            {!s.closedToProposals && (
-            <section aria-labelledby="h-propose" className="rounded-[var(--radius-lg)] bg-stone-soft p-6">
-              <h2 id="h-propose" className="type-h3 mb-3">{t.proposeHeading}</h2>
-              <p className="text-ink-2 mb-5">{t.proposeBody}</p>
-              <div className="flex flex-col gap-3">
-                <a href={`mailto:books@panorama-sg.com?subject=${encodeURIComponent(`Book Proposal: ${s.title.en}`)}`} className="btn btn-ink justify-center">
-                  {t.propose}
-                </a>
-                <Link href={localeHref("/for-authors", locale)} className="link font-sans text-ui">{t.guidelines}</Link>
+        <div className="grid gap-16 lg:gap-24">
+          {[
+            { id: "published", title: t.published, list: published },
+            { id: "forthcoming", title: t.forthcoming, list: forthcoming },
+          ]
+            .filter((sec) => sec.list.length > 0)
+            .map((sec) => (
+              <section key={sec.id} aria-labelledby={`h-${sec.id}`}>
+                <h2 id={`h-${sec.id}`} className="type-h2 mb-8">{sec.title}</h2>
+                {sec.list.length === 1 ? (
+                  <div className="records">
+                    <div className="py-8 lg:py-10"><BookEntry book={sec.list[0]} locale={locale} moreLabel={t.viewBook} /></div>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 sm:gap-x-8 gap-y-12">
+                    {sec.list.map((b) => <BookCard key={b.slug} book={b} locale={locale} />)}
+                  </div>
+                )}
+              </section>
+            ))}
+
+          {((s.editors?.length ?? 0) > 0 || (s.board?.length ?? 0) > 0) && (
+            <div className="grid sm:grid-cols-2 gap-12">
+              {s.editors && s.editors.length > 0 && (
+                <section aria-labelledby="h-editors">
+                  <h2 id="h-editors" className="type-h2 mb-5">{t.editors}</h2>
+                  <People people={s.editors} locale={locale} />
+                </section>
+              )}
+              {s.board && s.board.length > 0 && (
+                <section aria-labelledby="h-board">
+                  <h2 id="h-board" className="type-h2 mb-5">{t.board}</h2>
+                  <People people={s.board} locale={locale} />
+                </section>
+              )}
+            </div>
+          )}
+
+          {!s.closedToProposals && (
+            <section aria-labelledby="h-propose" className="panel p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-5 items-center">
+              <div className="lg:col-span-7">
+                <h2 id="h-propose" className="type-h2">{t.proposeHeading}</h2>
+                {books.length === 0 && <p className="text-ink-2 mt-3">{t.none}</p>}
+                <p className="text-ink-2 mt-2">{t.proposeBody}</p>
+              </div>
+              <div className="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-3">
+                <a href={`mailto:books@panorama-sg.com?subject=${encodeURIComponent(`Book Proposal: ${s.title.en}`)}`} className="btn btn-primary">{t.propose}</a>
+                <Link href={localeHref("/for-authors", locale)} className="btn btn-secondary !bg-white hover:!bg-stone">{t.guidelines}</Link>
               </div>
             </section>
-            )}
-            <nav aria-labelledby="h-others">
-              <h2 id="h-others" className="eyebrow !text-ink-2 mb-3 border-t border-line pt-5">{t.others}</h2>
-              <ul className="grid">
-                {others.map((o) => (
-                  <li key={o.id} className="border-b border-line-soft">
-                    <Link href={localeHref(`/book-series/${o.id}`, locale)} className="keep-words block py-2.5 font-sans text-ui text-ink-2 hover:text-brand">
-                      {o.title[locale]}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </aside>
+          )}
+
+          <nav aria-labelledby="h-others">
+            <h2 id="h-others" className="type-h2 mb-6">{t.others}</h2>
+            <ul className="grid sm:grid-cols-2 gap-x-12 border-t border-line">
+              {others.map((o) => (
+                <li key={o.id} className="border-b border-line">
+                  <Link href={localeHref(`/book-series/${o.id}`, locale)} className="group keep-words flex items-center justify-between gap-4 py-4 text-body">
+                    <span className="draw">{o.title[locale]}</span>
+                    <ArrowRight size={15} aria-hidden="true" className="shrink-0 text-ink-3 transition-transform duration-500 ease-[var(--ease-spring)] group-hover:translate-x-1" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </Container>
     </>

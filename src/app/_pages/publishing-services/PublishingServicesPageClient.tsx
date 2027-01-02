@@ -1,7 +1,10 @@
 "use client";
 
-import Container from "@/components/Container";
-import PageHeader, { Photo } from "@/components/PageHeader";
+import type { ReactNode } from "react";
+import { Check, Minus } from "@phosphor-icons/react/dist/ssr";
+import SpotlightGroup from "@/components/motion/Spotlight";
+import SectionNav, { DocLayout, DocSection, onThisPage } from "@/components/SectionNav";
+import PageHeader from "@/components/PageHeader";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import type { Locale } from "@/lib/locale";
 
@@ -423,27 +426,40 @@ const declinePoints: Bi[] = [
   { en: "Creates an unacceptable legal, ethical, reputational, or operational risk", "zh-Hant": "造成不可接受之法律、倫理、聲譽或營運風險", "zh-Hans": "造成不可接受的法律、伦理、声誉或运营风险" },
 ];
 
-function TableWrapper({ children }: { children: React.ReactNode }) {
+/** Price list: first column names the row; the last stays on one line when it is a price. */
+function PriceTable({ head, rows, nowrapLast = true }: { head: string[]; rows: string[][]; nowrapLast?: boolean }) {
   return (
-    <div className="overflow-x-auto border-t border-line">
-      <table className="w-full border-collapse min-w-[640px]">{children}</table>
+    <div className="overflow-x-auto border-t border-line" tabIndex={0} role="region" aria-label={head[0]}>
+      <table className={`w-full border-collapse text-ui ${head.length > 2 ? "min-w-[600px]" : ""}`}>
+        <thead>
+          <tr>{head.map((h, i) => <th key={i} scope="col" className="text-left text-meta font-normal text-ink-3 align-bottom pr-6 last:pr-0 py-3 border-b border-line">{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className="transition-colors hover:bg-stone-soft">
+              {r.map((c, j) =>
+                j === 0 ? (
+                  <th key={j} scope="row" className="text-left font-medium align-top pr-6 py-3.5 border-b border-line">{c}</th>
+                ) : (
+                  <td key={j} className={`text-ink-2 align-top pr-6 last:pr-0 py-3.5 border-b border-line tabular-nums ${j === r.length - 1 && nowrapLast ? "sm:whitespace-nowrap" : ""}`}>{c}</td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
 
-function Th({ children }: { children: React.ReactNode }) {
+function Sub({ title, intro, note, children }: { title: string; intro?: string; note?: string; children: ReactNode }) {
   return (
-    <th className="text-ink-3 text-left pr-5 py-3 font-sans text-meta font-normal border-b border-line-strong/60">
-      {children}
-    </th>
-  );
-}
-
-function Td({ children }: { children: React.ReactNode }) {
-  return (
-    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top">
-      {children}
-    </td>
+    <div>
+      <h3 className="type-h3">{title}</h3>
+      {intro && <p className="text-ink-2 mt-2 max-w-[44em]">{intro}</p>}
+      <div className="mt-4">{children}</div>
+      {note && <p className="meta mt-3 max-w-[52em]">{note}</p>}
+    </div>
   );
 }
 
@@ -713,7 +729,7 @@ const copy = {
     standaloneHeading: "单独印刷及法定送存服务",
     standaloneFootnote: "“法定送存及递交协调”涵盖资料核对、表格准备、包装、香港本地递交、进度跟进及记录归档。香港书刊注册本身不收取政府费用——此项为出版社的服务及协调费用，绝非“注册费”。",
 
-    additionalCopiesHeading: "追加作者樣書",
+    additionalCopiesHeading: "追加作者样书",
     additionalCopiesIntro: "以下价格适用于与首次印刷同时下单、不超过200页的黑白平装图书。",
     additionalCopiesFootnote: "超过200页、彩色内文、特殊纸张、特殊装帧或后续单独重印，重新报价。",
     copies: "数量",
@@ -724,7 +740,7 @@ const copy = {
     printingRushHeading: "印刷加急服务",
     printingRushIntro: "印刷周期从最终印刷文件和校样正式获批后的下一个工作日起计算，运输时间另计。",
 
-    logisticsHeading: "作者樣書递送和国际物流",
+    logisticsHeading: "作者样书递送和国际物流",
     logisticsIntro: "作者样书运输不包含在出版方案或标准实体出版套餐内。",
     logisticsFormulaLabel: "计价方式：",
     logisticsFormula: "承运商实际运费＋10%物流协调及行政处理费",
@@ -792,644 +808,222 @@ export default function PublishingServicesPageClient({ locale }: { locale: Local
   // Prices are stored in English ("From USD 2,499"); Chinese reads "USD 2,499起".
   const P = (price: string) => (locale === "en" ? price : price.replace(/^From (.+)$/, "$1起"));
 
+  const short = (label: string) => label.replace(/^(\d+\.\s*|[一二三四五六七八九十]+、)/, "");
+  const nav = [
+    { id: "packages", label: short(t.coreHeading) },
+    { id: "compare", label: t.comparisonHeading },
+    { id: "bundles", label: t.bundleHeading },
+    { id: "timeline", label: t.timelineHeading },
+    { id: "print", label: short(t.physicalHeading) },
+    { id: "expedited", label: short(t.rushHeading) },
+    { id: "additional", label: short(t.additionalHeading) },
+    { id: "payment", label: short(t.paymentHeading) },
+    { id: "cancellation", label: t.cancellationHeading },
+    { id: "decline", label: t.declineHeading },
+  ];
+
   return (
     <>
       <AnnouncementBanner locale={locale} />
       {/* Page header */}
-      <PageHeader eyebrow={t.eyebrow} title={t.heading} lede={t.intro1} aside={<Photo name="old-books" ratio="4 / 3" priority />}>
+      <PageHeader title={t.heading} lede={t.intro1}>
         <p className="text-ink-2 max-w-[40em] mt-4">{t.intro2}</p>
       </PageHeader>
 
-      <nav aria-label={t.heading} className="border-b border-line">
-        <Container>
-          <ul className="flex gap-6 sm:gap-8 overflow-x-auto no-scrollbar">
-            {([["packages", t.coreHeading], ["print", t.physicalHeading], ["expedited", t.rushHeading], ["additional", t.additionalHeading], ["payment", t.paymentHeading]] as const).map(([id, label]) => (
-              <li key={id} className="shrink-0">
-                <a href={`#${id}`} className="block py-4 font-sans font-medium text-ui text-ink-2 hover:text-brand whitespace-nowrap transition-colors">
-                  {label.replace(/^(\d+\.\s*|[一二三四五六七八九十]+、)/, "")}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </nav>
-
-      <Container>
-        <div className="py-12 lg:py-16">
-
-          {/* ───────────── 1. Core Packages ───────────── */}
-          <section id="packages" className="mb-16 scroll-mt-6">
-            <h2 className="type-h2 mb-3">
-              {t.coreHeading}
-            </h2>
-            <p className="text-body text-ink-2 mb-8 max-w-[70ch]">
-              {t.packagesIntro}
-            </p>
-
-            {/* Three packages read like columns of a price list: one ink rule
-                above, hairlines between, no boxes, badges or highlighted card. */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {packages.map((pkg) => (
-                <div
-                  key={pkg.id}
-                  className={`card p-6 lg:p-8 flex flex-col ${pkg.featured ? "!border-ink" : ""}`}
-                >
-                  <p className="meta mb-4">
-                    {L(pkg.label)}
-                    {pkg.featured && <span className="text-seal">{locale === "en" ? " · " : "・"}{t.recommended}</span>}
-                  </p>
-
-                  <h3 className="type-h3 mb-3 leading-snug">
-                    {L(pkg.name)}
-                  </h3>
-
-                  <div className="border-t border-b border-line py-4 mb-4">
-                    <p className="font-serif text-h3 leading-tight text-ink tabular-nums">
-                      {P(pkg.price)}
-                    </p>
-                    <p className="font-sans text-meta text-ink-3 mt-1">{L(pkg.unit)}</p>
-                  </div>
-
-                  <p className="text-body text-ink-2 leading-relaxed mb-6">
-                    {L(pkg.desc)}
-                  </p>
-
-                  <ul className="flex flex-col gap-2 mb-6">
-                    {pkg.includes.map((item) => (
-                      <li
-                        key={item.en}
-                        className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2 last:border-0"
-                      >
-                        <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
-                        {L(item)}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mb-8 flex-1">
-                    <p className="eyebrow mb-2">
-                      {t.notIncluded}
-                    </p>
-                    <ul className="flex flex-col gap-1.5">
-                      {pkg.notIncluded.map((item) => (
-                        <li key={item.en} className="font-sans text-meta text-ink-3 flex gap-2">
-                          <span className="mt-[0.7em] h-px w-2.5 bg-line-strong shrink-0" aria-hidden="true" />
-                          {L(item)}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <a
-                    href={`mailto:books@panorama-sg.com?subject=Publishing Inquiry: ${pkg.name.en}`}
-                    className="btn btn-secondary text-center"
-                  >
-                    {t.inquireAbout}{locale === "en" ? " " : ""}{L(pkg.label)}
-                  </a>
-                </div>
-              ))}
-            </div>
-
-            <div className="border-y border-line py-5 mt-5">
-              <p className="text-body text-ink-2 leading-relaxed">
-                <strong className="text-ink font-medium">{t.standardScopeLabel}</strong> {t.standardScopeBody}
-              </p>
-            </div>
-
-            {/* Package comparison */}
-            <h3 className="type-h3 mt-12 mb-4">
-              {t.comparisonHeading}
-            </h3>
-            <TableWrapper>
-              <thead>
-                <tr>
-                  <Th>{t.serviceItem}</Th>
-                  {packages.map((pkg) => (
-                    <Th key={pkg.id}>{L(pkg.label)} / {P(pkg.price)}</Th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {comparisonRows.map(([label, ...vals]) => (
-                  <tr key={label.en}>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top">
-                      {L(label)}
-                    </td>
-                    {vals.map((v, i) => (
-                      <Td key={i}>{L(v)}</Td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-
-            {/* Recommended print bundles */}
-            <h3 className="type-h3 mt-12 mb-3">
-              {t.bundleHeading}
-            </h3>
-            <p className="text-body text-ink-2 mb-6 max-w-[70ch]">
-              {t.bundleIntro}
-            </p>
-            <TableWrapper>
-              <thead>
-                <tr>
-                  <Th>{t.bundleName}</Th>
-                  <Th>{t.bundleIncludes}</Th>
-                  <Th>{t.fee}</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {printBundles.map((b) => (
-                  <tr key={b.name}>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top">
-                      {b.name}
-                    </td>
-                    <Td>{L(b.includes)}</Td>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">
-                      {P(b.price)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-            <p className="font-sans text-meta text-ink-3 leading-relaxed mt-3 max-w-[70ch]">
-              {t.bundleFootnote}
-            </p>
-
-            {/* Standard timeline */}
-            <h3 className="type-h3 mt-12 mb-3">
-              {t.timelineHeading}
-            </h3>
-            <p className="text-body text-ink-2 mb-4 max-w-[70ch]">
-              {t.timelineIntro}
-            </p>
-            <ul className="flex flex-col gap-2 mb-6">
-              {timelinePreconditions.map((item) => (
-                <li key={item.en} className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
-                  <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
-                  {L(item)}
-                </li>
-              ))}
-            </ul>
-            <TableWrapper>
-              <thead>
-                <tr>
-                  <Th>{t.timelinePackage}</Th>
-                  <Th>{t.timelineTarget}</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {timelineRows.map(([pkg, target]) => (
-                  <tr key={pkg.en}>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">
-                      {L(pkg)}
-                    </td>
-                    <Td>{L(target)}</Td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-            <p className="font-sans text-meta text-ink-3 leading-relaxed mt-3 max-w-[70ch]">
-              {t.timelineFootnote}
-            </p>
-          </section>
-
-          {/* ───────────── 2. Physical Publication & Deposit ───────────── */}
-          <section id="print" className="mb-16 scroll-mt-6">
-            <h2 className="type-h2 mb-6">
-              {t.physicalHeading}
-            </h2>
-
-            <div className="border border-line p-6 md:p-8 mb-3 rounded-lg">
-              <div className="flex items-center justify-between mb-2">
-                <h3 className="font-serif text-lead text-ink font-medium">{t.physicalPackName}</h3>
-                <span className="type-h3">{t.physicalPackPrice}</span>
+      {/* Packages, side by side across the page */}
+      <section id="packages" aria-labelledby="h-packages" className="site-container pb-20 lg:pb-28">
+        <h2 id="h-packages" className="type-h2">{t.coreHeading}</h2>
+        <p className="text-ink-2 mt-3 max-w-[44em]">{t.packagesIntro}</p>
+        <SpotlightGroup className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-8">
+          {packages.map((pkg) => (
+            <article key={pkg.id} aria-labelledby={`pkg-${pkg.id}`} className="spot p-6 lg:p-8 flex flex-col">
+              <div className="flex items-center justify-between gap-3 min-h-7">
+                <p className="text-ui font-medium">{L(pkg.label)}</p>
+                {pkg.featured && <span className="tag !bg-ink !text-white">{t.recommended}</span>}
               </div>
-              <p className="text-body text-ink-2 mb-4">{t.physicalPackIntro}</p>
-              <ul className="flex flex-col gap-2 mb-4">
-                {physicalPackIncludes.map((item) => (
-                  <li key={item.en} className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2 last:border-0">
-                    <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
+              <p className="text-[1.75rem] leading-tight font-medium tabular-nums tracking-tight mt-5">{P(pkg.price)}</p>
+              <p className="meta mt-1">{L(pkg.unit)}</p>
+              <h3 id={`pkg-${pkg.id}`} className="type-h3 mt-6">{L(pkg.name)}</h3>
+              <p className="text-ui text-ink-2 mt-2">{L(pkg.desc)}</p>
+              <a href={`mailto:books@panorama-sg.com?subject=${encodeURIComponent(`Publishing Inquiry: ${pkg.name.en}`)}`} className={`btn mt-6 ${pkg.featured ? "btn-primary" : "btn-secondary !bg-white hover:!bg-stone"}`}>
+                {t.inquireAbout}{locale === "en" ? " " : ""}{L(pkg.label)}
+              </a>
+              <ul className="grid gap-2.5 text-ui mt-8 pt-6 border-t border-line flex-1 content-start">
+                {pkg.includes.map((item) => (
+                  <li key={item.en} className="flex gap-3">
+                    <Check size={14} weight="bold" aria-hidden="true" className="mt-[0.3em] shrink-0" />
                     {L(item)}
                   </li>
                 ))}
               </ul>
-              <p className="font-sans text-meta text-ink-3">
-                <strong className="text-ink-2 font-medium">{t.physicalPackNotIncludedLabel}</strong> {L(physicalPackNotIncluded)}
-              </p>
-            </div>
-
-            <h3 className="text-body text-ink font-medium mt-8 mb-3">{t.pageSurchargeHeading}</h3>
-            <TableWrapper>
-              <thead>
-                <tr>
-                  <Th>{t.pageRange}</Th>
-                  <Th>{t.surcharge}</Th>
-                  <Th>{t.packageTotal}</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {pageSurchargeRows.map(([range, surcharge, total]) => (
-                  <tr key={range.en}>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">
-                      {L(range)}
-                    </td>
-                    <Td>{L(surcharge)}</Td>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">
-                      {total || L(surcharge)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-
-            <h3 className="text-body text-ink font-medium mt-10 mb-3">{t.standaloneHeading}</h3>
-            <TableWrapper>
-              <thead>
-                <tr>
-                  <Th>{t.additionalService}</Th>
-                  <Th>{t.fee}</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {standaloneServices.map(([service, fee]) => (
-                  <tr key={service.en}>
-                    <Td><span className="text-ink">{L(service)}</span></Td>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{P(fee)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-            <div className="border-y border-line py-5 mt-3">
-              <p className="text-body text-ink-2 leading-relaxed">{t.standaloneFootnote}</p>
-            </div>
-
-            <h3 className="text-body text-ink font-medium mt-10 mb-3">{t.additionalCopiesHeading}</h3>
-            <p className="text-body text-ink-2 mb-4">{t.additionalCopiesIntro}</p>
-            <TableWrapper>
-              <thead>
-                <tr>
-                  <Th>{t.copies}</Th>
-                  <Th>{t.fee}</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {additionalCopyRows.map(([qty, fee]) => (
-                  <tr key={qty}>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top">{qty}</td>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{P(fee)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-            <p className="font-sans text-meta text-ink-3 leading-relaxed mt-3">{t.additionalCopiesFootnote}</p>
-
-            <h3 className="text-body text-ink font-medium mt-10 mb-3">{t.printUpgradesHeading}</h3>
-            <TableWrapper>
-              <thead>
-                <tr>
-                  <Th>{t.additionalService}</Th>
-                  <Th>{t.fee}</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {printUpgrades.map(([item, fee]) => (
-                  <tr key={item.en}>
-                    <Td><span className="text-ink">{L(item)}</span></Td>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-            <p className="font-sans text-meta text-ink-3 leading-relaxed mt-3">{t.printUpgradesFootnote}</p>
-
-            <h3 className="text-body text-ink font-medium mt-10 mb-3">{t.logisticsHeading}</h3>
-            <p className="text-body text-ink-2 mb-4">{t.logisticsIntro}</p>
-            <dl className="border border-line p-5 mb-8 bg-stone-soft rounded-[var(--radius-lg)] grid sm:grid-cols-2 gap-x-8 gap-y-4">
-              <div>
-                <dt className="eyebrow mb-1">{t.logisticsFormulaLabel}</dt>
-                <dd className="text-body text-ink">{t.logisticsFormula}</dd>
+              <div className="mt-8">
+                <p className="text-meta font-medium mb-2">{t.notIncluded}</p>
+                <ul className="grid gap-1.5 meta">
+                  {pkg.notIncluded.map((item) => (
+                    <li key={item.en} className="flex gap-3">
+                      <Minus size={14} aria-hidden="true" className="mt-[0.25em] shrink-0" />
+                      {L(item)}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div>
-                <dt className="eyebrow mb-1">{t.logisticsMinimumLabel}</dt>
-                <dd className="text-body text-ink">{t.logisticsMinimum}</dd>
+            </article>
+          ))}
+        </SpotlightGroup>
+        <p className="text-ui text-ink-2 mt-8 max-w-[60em]"><strong className="text-ink font-medium">{t.standardScopeLabel}</strong> {t.standardScopeBody}</p>
+      </section>
+
+      <DocLayout nav={<SectionNav label={onThisPage[locale]} items={nav} />}>
+        <DocSection id="compare" title={t.comparisonHeading}>
+          <PriceTable
+            nowrapLast={false}
+            head={[t.serviceItem, ...packages.map((p) => `${L(p.label)} / ${P(p.price)}`)]}
+            rows={comparisonRows.map((r) => r.map(L))}
+          />
+        </DocSection>
+
+        <DocSection id="bundles" title={t.bundleHeading} lead={t.bundleIntro}>
+          <PriceTable head={[t.bundleName, t.bundleIncludes, t.fee]} rows={printBundles.map((b) => [b.name, L(b.includes), P(b.price)])} />
+          <p className="meta mt-3 max-w-[52em]">{t.bundleFootnote}</p>
+        </DocSection>
+
+        <DocSection id="timeline" title={t.timelineHeading} lead={t.timelineIntro}>
+          <ul className="dash-list text-ink-2 mb-8">{timelinePreconditions.map((x) => <li key={x.en}>{L(x)}</li>)}</ul>
+          <PriceTable nowrapLast={false} head={[t.timelinePackage, t.timelineTarget]} rows={timelineRows.map((r) => r.map(L))} />
+          <p className="meta mt-3 max-w-[52em]">{t.timelineFootnote}</p>
+        </DocSection>
+
+        <DocSection id="print" title={t.physicalHeading}>
+          <div className="grid grid-cols-1 gap-14">
+            <div className="panel p-6 sm:p-8">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 className="type-h3 text-lead">{t.physicalPackName}</h3>
+                <p className="text-h3 font-medium tabular-nums">{t.physicalPackPrice}</p>
               </div>
-            </dl>
-            <h4 className="text-body text-ink font-medium mb-3">{t.logisticsOtherHeading}</h4>
-            <TableWrapper>
-              <thead>
-                <tr>
-                  <Th>{t.additionalService}</Th>
-                  <Th>{t.fee}</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {logisticsExtraRows.map(([item, fee]) => (
-                  <tr key={item.en}>
-                    <Td><span className="text-ink">{L(item)}</span></Td>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
-                  </tr>
+              <p className="text-ink-2 mt-2">{t.physicalPackIntro}</p>
+              <ul className="grid sm:grid-cols-2 gap-x-10 gap-y-2.5 text-ui mt-6">
+                {physicalPackIncludes.map((item) => (
+                  <li key={item.en} className="flex gap-3">
+                    <Check size={14} weight="bold" aria-hidden="true" className="mt-[0.3em] shrink-0" />
+                    {L(item)}
+                  </li>
                 ))}
-              </tbody>
-            </TableWrapper>
-            <p className="font-sans text-meta text-ink-3 leading-relaxed mt-3 max-w-[70ch]">{t.logisticsFootnote}</p>
-          </section>
-
-          {/* ───────────── 3. Rush Tiers ───────────── */}
-          <section id="expedited" className="mb-16 scroll-mt-6">
-            <h2 className="type-h2 mb-6">
-              {t.rushHeading}
-            </h2>
-
-            <h3 className="font-serif text-lead text-ink font-medium mb-3">{t.assessmentRushHeading}</h3>
-            <TableWrapper>
-              <thead>
-                <tr>
-                  <Th>{t.level}</Th>
-                  <Th>{t.targetTime}</Th>
-                  <Th>{t.price}</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {assessmentTiers.map(([level, time, price]) => (
-                  <tr key={level.en}>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">{L(level)}</td>
-                    <Td>{L(time)}</Td>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{L(price)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-            <p className="font-sans text-meta text-ink-3 leading-relaxed mt-3">{t.assessmentRushFootnote}</p>
-
-            <h3 className="font-serif text-lead text-ink font-medium mt-10 mb-3">{t.productionRushHeading}</h3>
-
-            <p className="eyebrow mb-2">{t.packageALabel}</p>
-            <TableWrapper>
-              <thead>
-                <tr><Th>{t.level}</Th><Th>{t.targetTime}</Th><Th>{t.price}</Th></tr>
-              </thead>
-              <tbody>
-                {rushPackageA.map(([level, time, price]) => (
-                  <tr key={level.en}>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">{L(level)}</td>
-                    <Td>{L(time)}</Td>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{price}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-            <p className="font-sans text-meta text-ink-3 leading-relaxed mt-2 mb-8">{t.rushPackageAFootnote}</p>
-
-            <p className="eyebrow mb-2">{t.packageBLabel}</p>
-            <TableWrapper>
-              <thead>
-                <tr><Th>{t.level}</Th><Th>{t.targetTime}</Th><Th>{t.price}</Th></tr>
-              </thead>
-              <tbody>
-                {rushPackageB.map(([level, time, price]) => (
-                  <tr key={level.en}>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">{L(level)}</td>
-                    <Td>{L(time)}</Td>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{price}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-            <p className="font-sans text-meta text-ink-3 leading-relaxed mt-2 mb-8">{t.rushPackageBFootnote}</p>
-
-            <p className="eyebrow mb-2">{t.packageCLabel}</p>
-            <TableWrapper>
-              <thead>
-                <tr><Th>{t.level}</Th><Th>{t.price}</Th></tr>
-              </thead>
-              <tbody>
-                {rushPackageC.map(([level, price]) => (
-                  <tr key={level.en}>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">{L(level)}</td>
-                    <Td>{L(price)}</Td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-            <p className="font-sans text-meta text-ink-3 leading-relaxed mt-2">{t.rushPackageCFootnote}</p>
-
-            <h3 className="text-body text-ink font-medium mt-10 mb-3">{t.rushRulesHeading}</h3>
-            <ul className="flex flex-col gap-2 mb-4">
-              {rushRules.map((item) => (
-                <li key={item.en} className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
-                  <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
-                  {L(item)}
-                </li>
-              ))}
-            </ul>
-
-            <h3 className="font-serif text-lead text-ink font-medium mt-10 mb-3">{t.printingRushHeading}</h3>
-            <p className="text-body text-ink-2 mb-4">{t.printingRushIntro}</p>
-            <TableWrapper>
-              <thead>
-                <tr><Th>{t.level}</Th><Th>{t.targetTime}</Th><Th>{t.fee}</Th></tr>
-              </thead>
-              <tbody>
-                {printingRushRows.map(([level, time, fee]) => (
-                  <tr key={level.en}>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">{L(level)}</td>
-                    <Td>{L(time)}</Td>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-            <ul className="flex flex-col gap-2 mt-4">
-              {printingRushNotes.map((item) => (
-                <li key={item.en} className="font-sans text-meta text-ink-3 flex gap-3">
-                  <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
-                  {L(item)}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* ───────────── 4. Additional Services ───────────── */}
-          <section id="additional" className="mb-16 scroll-mt-6">
-            <h2 className="type-h2 mb-6">
-              {t.additionalHeading}
-            </h2>
-
-            <h3 className="font-serif text-lead text-ink font-medium mb-3">{t.editingHeading}</h3>
-            <TableWrapper>
-              <thead>
-                <tr><Th>{t.additionalService}</Th><Th>{t.fee}</Th></tr>
-              </thead>
-              <tbody>
-                {editingServices.map(([service, fee]) => (
-                  <tr key={service.en}>
-                    <Td><span className="text-ink">{L(service)}</span></Td>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-            <p className="font-sans text-meta text-ink-3 leading-relaxed mt-3 max-w-[70ch]">{t.editingFootnote}</p>
-
-            <h3 className="font-serif text-lead text-ink font-medium mt-10 mb-3">{t.additionalFormatsHeading}</h3>
-            <p className="text-body text-ink-2 mb-6 max-w-[70ch]">{t.additionalFormatsIntro}</p>
-            <TableWrapper>
-              <thead>
-                <tr><Th>{t.additionalService}</Th><Th>{t.fee}</Th></tr>
-              </thead>
-              <tbody>
-                {additionalFormatServices.map(([service, fee]) => (
-                  <tr key={service.en}>
-                    <Td><span className="text-ink">{L(service)}</span></Td>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-
-            <h3 className="font-serif text-lead text-ink font-medium mt-10 mb-3">{t.institutionalHeading}</h3>
-            <p className="text-body text-ink-2 mb-6 max-w-[70ch]">{t.institutionalIntro}</p>
-            <TableWrapper>
-              <thead>
-                <tr><Th>{t.projectType}</Th><Th>{t.typicalServices}</Th><Th>{t.fee}</Th></tr>
-              </thead>
-              <tbody>
-                {institutionalRows.map(([type, services, fee]) => (
-                  <tr key={type.en}>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink font-medium align-top whitespace-nowrap">{L(type)}</td>
-                    <Td>{L(services)}</Td>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top whitespace-nowrap">{L(fee)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-
-            <h3 className="font-serif text-lead text-ink font-medium mt-10 mb-3">{t.distributionHeading}</h3>
-            <p className="text-body text-ink-2 mb-6 max-w-[70ch]">{t.distributionIntro}</p>
-            <TableWrapper>
-              <thead>
-                <tr><Th>{t.distributionService}</Th><Th>{t.fee}</Th></tr>
-              </thead>
-              <tbody>
-                {distributionRows.map(([service, fee]) => (
-                  <tr key={service.en}>
-                    <Td><span className="text-ink">{L(service)}</span></Td>
-                    <td className="pr-5 py-4 border-b border-line text-body text-ink-2 align-top">{L(fee)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableWrapper>
-            <div className="border-y border-line py-5 mt-5">
-              <p className="text-body text-ink-2 leading-relaxed">
-                <strong className="text-ink font-medium">{t.importantNoticeLabel}</strong> {t.importantNoticeBody}
-              </p>
+              </ul>
+              <p className="meta mt-6"><strong className="text-ink font-medium">{t.physicalPackNotIncludedLabel}</strong> {L(physicalPackNotIncluded)}</p>
             </div>
-
-            <h3 className="font-serif text-lead text-ink font-medium mt-10 mb-3">{t.isbnHeading}</h3>
-            <p className="text-body text-ink-2 mb-4 max-w-[70ch]">{t.isbnIntro}</p>
-            <ul className="flex flex-col gap-2 mb-6">
-              {isbnRequirements.map((item) => (
-                <li key={item.en} className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
-                  <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
-                  {L(item)}
-                </li>
-              ))}
-            </ul>
-            <div className="border-y border-line py-5 mb-5">
-              <p className="text-body text-ink-2 leading-relaxed mb-3">{t.isbnBody1}</p>
-              <p className="text-body text-ink-2 leading-relaxed">{t.isbnBody2}</p>
-            </div>
-            <p className="text-body text-ink-2 leading-relaxed max-w-[70ch] mb-2">{t.isbnNotConstituteIntro}</p>
-            <ul className="flex flex-col gap-1.5">
-              {isbnNotConstitute.map((item) => (
-                <li key={item.en} className="text-body text-ink-2 flex gap-3">
-                  <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
-                  {L(item)}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* ───────────── 5. Payment & Quotation Rules ───────────── */}
-          <section id="payment" className="mb-16 scroll-mt-6">
-            <h2 className="type-h2 mb-6">
-              {t.paymentHeading}
-            </h2>
-            <ul className="flex flex-col gap-2 mb-4">
-              {paymentRules.map((item, i) => (
-                <li key={item.en} className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
-                  <span className="text-line-strong shrink-0 tabular-nums text-caption pt-0.5">{String(i + 1).padStart(2, "0")}</span>
-                  {L(item)}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* Cancellation and refund */}
-          <section className="mb-16">
-            <h2 className="type-h2 mb-4">
-              {t.cancellationHeading}
-            </h2>
-            <p className="text-body text-ink-2 mb-5 leading-relaxed max-w-[70ch]">
-              {t.cancellationIntro}
-            </p>
-            <ul className="flex flex-col gap-2 mb-5">
-              {cancellationPoints.map((item) => (
-                <li key={item.en} className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
-                  <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
-                  {L(item)}
-                </li>
-              ))}
-            </ul>
-            <p className="font-sans text-meta text-ink-3 leading-relaxed">
-              {t.cancellationFootnote}
-            </p>
-          </section>
-
-          {/* Manuscript review notice */}
-          <section className="mb-16">
-            <h2 className="type-h2 mb-4">
-              {t.declineHeading}
-            </h2>
-            <p className="text-body text-ink-2 mb-5 leading-relaxed max-w-[70ch]">
-              {t.declineIntro}
-            </p>
-            <ul className="flex flex-col gap-2 mb-5">
-              {declinePoints.map((item) => (
-                <li key={item.en} className="text-body text-ink-2 flex gap-3 border-b border-line-soft pb-2.5 last:border-0">
-                  <span className="mt-[0.8em] h-px w-3 bg-accent shrink-0" aria-hidden="true" />
-                  {L(item)}
-                </li>
-              ))}
-            </ul>
-            <div className="border-y border-line py-5">
-              <p className="text-body text-ink-2 leading-relaxed">
-                {t.declineFootnote}
-              </p>
-            </div>
-          </section>
-
-          {/* CTA */}
-          <div className="rounded-[var(--radius-lg)] bg-stone p-8 md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div>
-              <h2 className="type-h2 mb-3">
-                {t.ctaHeading}
-              </h2>
-              <p className="text-ink-2 leading-relaxed max-w-[60ch]">
-                {t.ctaBody}
-              </p>
-            </div>
-            <a
-              href="mailto:books@panorama-sg.com?subject=Publishing Quote Request"
-              className="btn btn-primary btn-lg shrink-0 text-center"
-            >
-              {t.ctaContact}
-            </a>
+            <Sub title={t.pageSurchargeHeading}>
+              <PriceTable head={[t.pageRange, t.surcharge, t.packageTotal]} rows={pageSurchargeRows.map(([range, extra, total]) => [L(range), L(extra), total || L(extra)])} />
+            </Sub>
+            <Sub title={t.standaloneHeading} note={t.standaloneFootnote}>
+              <PriceTable head={[t.additionalService, t.fee]} rows={standaloneServices.map(([x, fee]) => [L(x), P(fee)])} />
+            </Sub>
+            <Sub title={t.additionalCopiesHeading} intro={t.additionalCopiesIntro} note={t.additionalCopiesFootnote}>
+              <PriceTable head={[t.copies, t.fee]} rows={additionalCopyRows.map(([x, fee]) => [x, P(fee)])} />
+            </Sub>
+            <Sub title={t.printUpgradesHeading} note={t.printUpgradesFootnote}>
+              <PriceTable head={[t.additionalService, t.fee]} rows={printUpgrades.map((r) => r.map(L))} />
+            </Sub>
+            <Sub title={t.logisticsHeading} intro={t.logisticsIntro}>
+              <dl className="records">
+                {[[t.logisticsFormulaLabel, t.logisticsFormula], [t.logisticsMinimumLabel, t.logisticsMinimum]].map(([k, v]) => (
+                  <div key={k} className="py-4">
+                    <dt className="meta">{k}</dt>
+                    <dd className="font-medium">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Sub>
+            <Sub title={t.logisticsOtherHeading} note={t.logisticsFootnote}>
+              <PriceTable head={[t.additionalService, t.fee]} rows={logisticsExtraRows.map((r) => r.map(L))} />
+            </Sub>
           </div>
+        </DocSection>
 
+        <DocSection id="expedited" title={t.rushHeading}>
+          <div className="grid grid-cols-1 gap-14">
+            <Sub title={t.assessmentRushHeading} note={t.assessmentRushFootnote}>
+              <PriceTable head={[t.level, t.targetTime, t.price]} rows={assessmentTiers.map((r) => r.map(L))} />
+            </Sub>
+            <div>
+              <h3 className="type-h3">{t.productionRushHeading}</h3>
+              <div className="grid grid-cols-1 gap-9 mt-5">
+                {[
+                  { label: t.packageALabel, head: [t.level, t.targetTime, t.price], rows: rushPackageA.map(([a, b, c]) => [L(a), L(b), c]), note: t.rushPackageAFootnote },
+                  { label: t.packageBLabel, head: [t.level, t.targetTime, t.price], rows: rushPackageB.map(([a, b, c]) => [L(a), L(b), c]), note: t.rushPackageBFootnote },
+                  { label: t.packageCLabel, head: [t.level, t.price], rows: rushPackageC.map((r) => r.map(L)), note: t.rushPackageCFootnote },
+                ].map((x) => (
+                  <div key={x.label}>
+                    <h4 className="text-ui font-medium mb-3">{x.label}</h4>
+                    <PriceTable head={x.head} rows={x.rows} />
+                    <p className="meta mt-3 max-w-[52em]">{x.note}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <Sub title={t.rushRulesHeading}>
+              <ul className="dash-list text-ink-2">{rushRules.map((x) => <li key={x.en}>{L(x)}</li>)}</ul>
+            </Sub>
+            <Sub title={t.printingRushHeading} intro={t.printingRushIntro}>
+              <PriceTable head={[t.level, t.targetTime, t.fee]} rows={printingRushRows.map((r) => r.map(L))} />
+              <ul className="dash-list meta mt-4">{printingRushNotes.map((x) => <li key={x.en}>{L(x)}</li>)}</ul>
+            </Sub>
+          </div>
+        </DocSection>
+
+        <DocSection id="additional" title={t.additionalHeading}>
+          <div className="grid grid-cols-1 gap-14">
+            <Sub title={t.editingHeading} note={t.editingFootnote}>
+              <PriceTable head={[t.additionalService, t.fee]} rows={editingServices.map((r) => r.map(L))} />
+            </Sub>
+            <Sub title={t.additionalFormatsHeading} intro={t.additionalFormatsIntro}>
+              <PriceTable head={[t.additionalService, t.fee]} rows={additionalFormatServices.map((r) => r.map(L))} />
+            </Sub>
+            <Sub title={t.institutionalHeading} intro={t.institutionalIntro}>
+              <PriceTable head={[t.projectType, t.typicalServices, t.fee]} rows={institutionalRows.map((r) => r.map(L))} />
+            </Sub>
+            <Sub title={t.distributionHeading} intro={t.distributionIntro}>
+              <PriceTable nowrapLast={false} head={[t.distributionService, t.fee]} rows={distributionRows.map((r) => r.map(L))} />
+              <p className="text-ui text-ink-2 mt-5"><strong className="text-ink font-medium">{t.importantNoticeLabel}</strong> {t.importantNoticeBody}</p>
+            </Sub>
+            <Sub title={t.isbnHeading} intro={t.isbnIntro}>
+              <ul className="dash-list text-ink-2">{isbnRequirements.map((x) => <li key={x.en}>{L(x)}</li>)}</ul>
+              <div className="prose-reading mt-6">
+                <p>{t.isbnBody1}</p>
+                <p>{t.isbnBody2}</p>
+                <p>{t.isbnNotConstituteIntro}</p>
+              </div>
+              <ul className="dash-list text-ink-2 mt-4">{isbnNotConstitute.map((x) => <li key={x.en}>{L(x)}</li>)}</ul>
+            </Sub>
+          </div>
+        </DocSection>
+
+        <DocSection id="payment" title={t.paymentHeading}>
+          <ol className="records">
+            {paymentRules.map((item, i) => (
+              <li key={item.en} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 py-4 text-ink-2">
+                <span className="text-ink-3 tabular-nums">{i + 1}</span>
+                {L(item)}
+              </li>
+            ))}
+          </ol>
+        </DocSection>
+
+        <DocSection id="cancellation" title={t.cancellationHeading} lead={t.cancellationIntro}>
+          <ul className="dash-list text-ink-2">{cancellationPoints.map((x) => <li key={x.en}>{L(x)}</li>)}</ul>
+          <p className="meta mt-5">{t.cancellationFootnote}</p>
+        </DocSection>
+
+        <DocSection id="decline" title={t.declineHeading} lead={t.declineIntro}>
+          <ul className="dash-list text-ink-2">{declinePoints.map((x) => <li key={x.en}>{L(x)}</li>)}</ul>
+          <p className="text-ui text-ink-2 mt-6 max-w-[52em]">{t.declineFootnote}</p>
+        </DocSection>
+
+        <div className="cloth on-cloth p-6 sm:p-10 lg:p-12">
+          <h2 className="type-h2">{t.ctaHeading}</h2>
+          <p className="text-white/85 mt-3 max-w-[44em]">{t.ctaBody}</p>
+          <a href="mailto:books@panorama-sg.com?subject=Publishing%20Quote%20Request" className="btn btn-primary mt-7">{t.ctaContact}</a>
         </div>
-      </Container>
+      </DocLayout>
     </>
   );
 }

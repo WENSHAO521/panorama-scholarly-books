@@ -15,10 +15,10 @@ export default function SocialIcon({ id, size = 16 }: { id: SocialAccount["id"];
   }
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
-      <rect width="16" height="16" rx="3.5" fill="#fff" />
+      <rect width="16" height="16" rx="3.5" fill="#000" />
       <path
         d="M10.53 3.5h1.66L8.56 7.65l4.27 5.65H9.49L6.87 9.87 3.87 13.3H2.21l3.88-4.44L2 3.5h3.42l2.37 3.13Zm-.58 8.8h.92L4.93 4.44h-.99Z"
-        fill="#000"
+        fill="#fff"
       />
     </svg>
   );
